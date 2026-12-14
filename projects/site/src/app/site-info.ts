@@ -32,5 +32,5 @@ export const INFO = {
   offlineDays: '[number]',
 
   /** Where "Try it for free" goes: the app itself, with no login for now. `welcome` opens its welcome window. */
-  appUrl: (isDevMode() ? 'http://localhost:4317/' : 'https://app.example.com/') + '#/dashboard?welcome',
+  appUrl: (isDevMode() ? 'http://localhost:4317/' : 'app/') + '#/dashboard?welcome',
 };

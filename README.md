@@ -17,7 +17,11 @@ npm start            # the app, http://localhost:4200
 npm run start:site   # the website, http://localhost:4320
 npm test             # tests for both
 npm run build        # builds into dist/web and dist/site
+npm run build:pages  # what GitHub Pages serves, into dist/pages
 ```
+
+Every push to `main` is tested, built and published by `.github/workflows/deploy.yml`: the website at
+https://themayank5.github.io/invoicegen-v3/ and the app under `app/`.
 
 The website's "Try it for free" button expects the app on port 4317 during development, so to use both together start the app with `npm start -- --port 4317`.
 

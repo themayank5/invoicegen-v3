@@ -6,6 +6,7 @@
     "start": "ng serve web",
     "start:site": "ng serve site",
     "build": "ng build web && ng build site",
+    "build:pages": "node tools/build-pages.mjs",
     "build:site": "ng build site",
     "watch": "ng build web --watch --configuration development",
     "test": "ng test web && ng test site"
