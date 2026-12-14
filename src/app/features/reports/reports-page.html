@@ -1,0 +1,167 @@
+<main id="dashboardPage">
+  <div class="dashboard-page-body" id="edBody">
+  <section class="dashboard-card">
+    @if (!database.connected()) {
+      <div class="alert alert-warning" role="status">Connect Database to load your saved invoices.</div>
+    }
+    <div id="reportFilterWrap" [hidden]="type() === 'receivables'">
+      <div class="archive-filter-bar">
+        <label class="archive-filter-label" for="reportRangeSelect">Period</label>
+        <select class="form-select form-select-sm archive-range-select" id="reportRangeSelect" (change)="chooseRange($any($event.target).value)">
+          @for (r of ranges; track r[0]) { <option [value]="r[0]" [selected]="range() === r[0]">{{ r[1] }}</option> }
+        </select>
+        @if (range() === 'custom') {
+          <div class="archive-custom-range">
+            <input type="date" class="form-control form-control-sm" data-report-from [value]="dates()[0]" [max]="dates()[1]" aria-label="From date" (change)="setDate(0, $any($event.target).value)">
+            <span>to</span>
+            <input type="date" class="form-control form-control-sm" data-report-to [value]="dates()[1]" [min]="dates()[0]" aria-label="To date" (change)="setDate(1, $any($event.target).value)">
+          </div>
+        }
+      </div>
+    </div>
+    <div class="archive-tabs rp-types" role="tablist" aria-label="Report">
+      @for (t of types(); track t[0]) {
+        <button type="button" class="archive-tab" [class.is-active]="type() === t[0]" role="tab" [attr.aria-selected]="type() === t[0]" [attr.data-report-type]="t[0]" (click)="chooseType(t[0])">{{ t[1] }}</button>
+      }
+    </div>
+    <div class="kpi-grid" id="reportKpis">
+      @for (c of cards(); track $index) {
+        <div class="kpi-card" [class]="c.color"><span class="kpi-label">{{ c.label }}</span><span class="kpi-value">{{ c.value }}</span><span class="kpi-sub">{{ c.sub }}</span></div>
+      }
+    </div>
+
+    <div id="reportBody">
+      @if (sales(); as s) {
+        <div class="rp-card">
+          <div class="rp-card-head"><strong>Revenue</strong>
+            <div class="rp-toggle" role="group" aria-label="Chart period">
+              <button type="button" class="btn btn-sm" [class]="chartBy() === 'month' ? 'btn-primary' : 'btn-outline-secondary'" data-report-chart="month" (click)="chartBy.set('month')">Monthly</button>&ngsp;
+              <button type="button" class="btn btn-sm" [class]="chartBy() === 'fy' ? 'btn-primary' : 'btn-outline-secondary'" data-report-chart="fy" (click)="chartBy.set('fy')">Financial year</button>
+            </div>
+          </div>
+          @if (s.bars.length) {
+            <div class="rp-chart" role="img" [attr.aria-label]="s.label">
+              @for (b of s.bars; track $index) {
+                <div class="rp-col" [title]="b.title"><span class="rp-val">{{ b.text }}</span><div class="rp-track"><div class="rp-bar" [style.height]="b.height"></div></div><span class="rp-lbl">{{ b.label }}</span></div>
+              }
+            </div>
+            <div class="form-text">Totals of saved invoices. The table below has the exact figures.</div>
+          } @else {
+            <div class="rp-empty">No saved invoices in this period yet.</div>
+          }
+        </div>
+        <div class="rp-two">
+          @for (top of s.tops; track top.title) {
+            <div class="rp-card"><div class="rp-card-head"><strong>{{ top.title }}</strong></div>
+              <ol class="rp-top">
+                @for (r of top.rows; track $index) {
+                  <li class="rp-top-row"><span class="rp-top-rank">{{ $index + 1 }}</span><div class="rp-top-main"><div class="rp-top-name">{{ r.name }}</div><div class="rp-top-meter"><span [style.width]="r.width"></span></div></div><span class="rp-top-value">{{ r.value }}</span></li>
+                } @empty {
+                  <li class="rp-empty">No sales yet.</li>
+                }
+              </ol>
+            </div>
+          }
+        </div>
+      }
+
+      @if (gstHeads(); as heads) {
+        <div class="rp-card"><div class="rp-card-head"><strong>For the whole period, by tax</strong></div>
+          <div class="customer-directory-table-wrap"><table appMobileCards class="table table-sm align-middle rp-gst-heads">
+            <thead><tr><th></th><th class="text-end">CGST</th><th class="text-end">SGST</th><th class="text-end">IGST</th><th class="text-end">Total</th></tr></thead>
+            <tbody>
+              @for (r of heads; track r.label) {
+                <tr [class]="r.cls"><th scope="row">{{ r.label }}</th>@for (v of r.values; track $index) {<td class="text-end">{{ v }}</td>}<td class="text-end"><b>{{ r.total }}</b></td></tr>
+              }
+            </tbody>
+          </table></div>
+          <div class="form-text">In the GST return, IGST credit is used first; CGST credit cannot be used to pay SGST (and the other way round), so the real amount to pay can differ. Your accountant works it out.</div>
+        </div>
+      }
+
+      @if (plBars(); as bars) {
+        <div class="rp-card"><div class="rp-card-head"><strong>Where the money went</strong></div>
+          @for (b of bars; track b.label) {
+            <div class="pl-bar-row"><span class="pl-bar-label">{{ b.label }}</span><div class="pl-bar-track"><div class="pl-bar" [class]="b.cls" [style.width]="b.width"></div></div><span class="pl-bar-value">{{ b.value }}</span></div>
+          }
+        </div>
+      }
+
+      @if (ageing(); as a) {
+        <div class="rp-two rp-receivables">
+          <div class="rp-card"><div class="rp-card-head"><strong>Money owed by how late it is</strong></div>
+            @if (a.total) {
+              <div class="ag-bar" role="img" aria-label="Money owed by how late it is">
+                @for (s of a.bar; track $index) { <span class="ag-seg" [style.width]="s.width" [style.background]="s.color" [title]="s.title"></span> }
+              </div>
+              <ul class="ag-legend">
+                @for (l of a.legend; track l.label) {
+                  <li [class.is-empty]="l.empty"><span class="ag-dot" [style.background]="l.color"></span><span class="ag-label">{{ l.label }}</span><span class="ag-amt">{{ l.amount }}</span><span class="ag-count">{{ l.count }}</span></li>
+                }
+              </ul>
+              <div class="form-text">Invoices without a due date are never counted as late. Set a due date on the invoice to track it.</div>
+            } @else {
+              <div class="rp-empty">Nobody owes you money. Every saved invoice is paid.</div>
+            }
+          </div>
+          <div class="rp-card"><div class="rp-card-head"><strong>Who owes the most</strong></div>
+            <ol class="rp-top">
+              @for (p of a.top; track p.name) {
+                <li class="rp-top-row"><span class="rp-top-rank">{{ $index + 1 }}</span><div class="rp-top-main"><div class="rp-top-name">{{ p.name }}@if (p.overdue) {&ngsp;<span class="due-tag is-overdue d-inline-block mt-0">{{ p.overdue }} overdue</span>}</div><div class="rp-top-meter is-owed"><span [style.width]="p.width"></span></div></div><span class="rp-top-value">{{ p.owed }}</span></li>
+              } @empty {
+                <li class="rp-empty">Nobody owes you money.</li>
+              }
+            </ol>
+          </div>
+        </div>
+      }
+
+      <div class="invoice-archive-heading">
+        <div><strong>{{ table().title }}</strong>@if (table().note) {<div class="form-text">{{ table().note }}</div>}</div>
+        <div class="customer-directory-tools">
+          @if (type() === 'party' && party()) {
+            <button type="button" class="btn btn-sm btn-outline-secondary" data-report-party="" (click)="party.set('')">← All parties</button>
+          }
+          <div class="rp-export" role="group" aria-label="Download this report">
+            <button type="button" class="btn btn-sm btn-outline-primary" data-report-export="csv" [disabled]="!table().rows.length" (click)="download('csv')">CSV</button>&ngsp;
+            <button type="button" class="btn btn-sm btn-outline-primary" data-report-export="xlsx" [disabled]="!table().rows.length" (click)="download('xlsx')">Excel</button>&ngsp;
+            <button type="button" class="btn btn-sm btn-outline-primary" data-report-export="pdf" [disabled]="!table().rows.length" (click)="download('pdf')">PDF</button>
+          </div>
+        </div>
+      </div>
+      @if (type() === 'sales') {
+        <div class="archive-tabs" role="tablist" aria-label="Group sales by">
+          @for (g of groups; track g[0]) {
+            <button type="button" class="archive-tab" [class.is-active]="group() === g[0]" role="tab" [attr.aria-selected]="group() === g[0]" [attr.data-report-group]="g[0]" (click)="group.set(g[0])">{{ g[1] }}</button>
+          }
+        </div>
+      }
+      <div class="customer-directory-table-wrap">
+        <table appMobileCards class="table table-sm table-striped table-hover table-bordered align-middle report-table">
+          <thead><tr><th class="directory-row-number">#</th>@for (c of table().cols; track $index) {<th [class.text-end]="c.kind !== 'text'">{{ c.h }}</th>}</tr></thead>
+          <tbody>
+            @for (row of rows(); track $index) {
+              <tr [class.rp-strong]="row.strong"><th scope="row" class="directory-row-number">{{ $index + 1 }}</th>@for (cell of row.cells; track $index) {<td [class.text-end]="cell.right" [class.text-nowrap]="cell.keep">
+                @if (cell.customer) {<button type="button" class="btn btn-link p-0 report-party-link" title="See the statement" (click)="statementFor.set(cell.customer)">{{ cell.text }}</button>}
+                @else if (cell.party) {<button type="button" class="btn btn-link p-0 report-party-link" [attr.data-report-party]="cell.party" (click)="party.set(cell.party)">{{ cell.text }}</button>}
+                @else if (cell.unknown) {<span class="text-muted" title="Add a purchase price in Item Details">—</span>}
+                @else if (cell.bold) {<strong>{{ cell.text }}</strong>}
+                @else {{{ cell.text }}}
+              </td>}</tr>
+            } @empty {
+              <tr><td [attr.colspan]="table().cols.length + 1" class="customer-directory-empty">{{ table().empty || 'No saved invoices in this period yet.' }}</td></tr>
+            }
+          </tbody>
+          @if (table().foot; as foot) {
+            <tfoot><tr><th></th>@for (v of foot; track $index) {<th [class.text-end]="table().cols[$index].kind !== 'text'">{{ footText(v, table().cols[$index].kind) }}</th>}</tr></tfoot>
+          }
+        </table>
+      </div>
+    </div>
+  </section>
+  </div>
+</main>
+
+@if (statementFor(); as customer) {
+  <app-customer-statement [customer]="customer" (closed)="statementFor.set(null)" />
+}

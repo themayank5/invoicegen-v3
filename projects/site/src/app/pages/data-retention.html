@@ -1,0 +1,21 @@
+<section class="container narrow page py-5">
+  <h1 class="fw-bold mb-3">Data Retention &amp; Export</h1>
+  <p class="small text-secondary">Last updated: {{ info.updated }}</p>
+
+  <h2>Your business records</h2>
+  <p>They are on your computer, so you decide how long they stay. We do not delete them, and ending your plan or closing your account does not remove them.</p>
+  <p>GST law (section 36 of the CGST Act) asks you to keep records for 72 months from the due date of the annual return for that year. Keep a second copy on a pen drive or cloud drive.</p>
+  <p>Customers, items, drafts and quotations that you delete go to the Trash in your browser for 30 days. Numbered invoices are cancelled rather than deleted, so the number series has no gaps.</p>
+
+  <h2>Taking your data with you</h2>
+  <ul>
+    <li><b>The files themselves:</b> your data folder already holds CSV files that open in Excel.</li>
+    <li><b>One-file backup:</b> download a ZIP (or a password-locked file) from Backup &amp; Restore.</li>
+    <li><b>Reports:</b> download as Excel, CSV or PDF. Invoices can be printed or saved as PDF.</li>
+    <li><b>After your plan ends:</b> you can still open the app to view and export.</li>
+  </ul>
+
+  <h2>Your account data</h2>
+  <p>We keep it while your account is open. After you ask us to close the account, we delete it within <app-fill [v]="info.accountDeleteDays" /> days. Records we must keep by law, such as our invoices to you and payment records, are kept for the legal period and then deleted.</p>
+  <p>To get a copy of your account data or to close your account, write to <app-fill [v]="info.email" />.</p>
+</section>

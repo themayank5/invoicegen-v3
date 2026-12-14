@@ -1,0 +1,37 @@
+/* Guide page extras on top of Tailwind + daisyUI (lib/landing.tailwind.css). */
+html[lang="hi"] body { line-height: 1.75; }
+html { scroll-behavior: smooth; }
+
+.lp-hero { background: linear-gradient(135deg, #eff6ff 0%, #ffffff 55%, #ecfeff 100%); }
+
+.lp-tick {
+  display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 9999px;
+  background: #dcfce7; color: #15803d; font-size: 12px; font-weight: 800;
+}
+
+.lp-icon {
+  display: inline-grid; place-items: center; width: 52px; height: 52px; border-radius: 16px;
+  background: #dbeafe; color: #2563eb;
+}
+
+.lp-num {
+  display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 9999px;
+  background: #2563eb; color: #fff; font-weight: 800; box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
+}
+
+.lp-stamp {
+  position: absolute; top: 48%; left: 50%; transform: translate(-50%, -50%) rotate(-24deg);
+  padding: 2px 22px; border: 5px solid #16a34a; border-radius: 12px; color: #16a34a; opacity: 0.18;
+  font-size: 64px; font-weight: 900; letter-spacing: 0.08em; pointer-events: none;
+}
+
+.lp-qr {
+  width: 54px; height: 54px; border-radius: 8px; border: 3px solid #0f172a;
+  background: conic-gradient(#0f172a 25%, #fff 0 50%, #0f172a 0 75%, #fff 0) 0 0 / 12px 12px;
+}
+
+.lp-cta { background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 55%, #0ea5e9 100%); }
+
+@media (max-width: 640px) {
+  .lp-stamp { font-size: 46px; }
+}

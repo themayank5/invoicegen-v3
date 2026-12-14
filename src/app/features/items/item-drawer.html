@@ -1,0 +1,63 @@
+<div class="customer-drawer-backdrop no-print is-open" (click)="closed.emit()"></div>
+<aside class="customer-drawer profile-drawer add-drawer is-open no-print" role="dialog" aria-modal="true" aria-labelledby="itemFormTitle">
+  <form class="customer-drawer-form add-drawer-form" novalidate (submit)="save($event)">
+    <header class="customer-drawer-header">
+      <div>
+        <h2 id="itemFormTitle">{{ item() ? 'Edit item details' : 'Add an item' }}</h2>
+        <p>{{ item() ? 'Changes will be saved to items.csv.' : 'Saved to your item list, ready to pick on any invoice.' }}</p>
+      </div>
+      <button type="button" class="btn-close" aria-label="Close" (click)="closed.emit()"></button>
+    </header>
+    <div class="customer-drawer-body">
+      <div class="profile-drawer-grid">
+        <label class="customer-drawer-field">Item name
+          <input #first class="form-control" autocomplete="off" [formField]="fields.name" placeholder="Enter product or service name">
+        </label>
+        @if (tax().askHsn) {
+          <app-hsn-field [value]="hsn()" (valueChange)="setHsn($event)" [bigTurnover]="tax().bigTurnover" [mustFill]="tax().taxMode === 'gst'" [suggestions]="tax().askGst" (rate)="chartRate($event)" />
+        }
+        <label class="customer-drawer-field">Purchase price
+          <input class="form-control" type="number" step="any" autocomplete="off" [formField]="fields.cost" appRange placeholder="Optional – what you pay for it">
+        </label>
+        <label class="customer-drawer-field">Retail price
+          <input class="form-control" type="number" step="any" autocomplete="off" [formField]="fields.rate" appRange placeholder="Price per unit for retail customers">
+        </label>
+        <label class="customer-drawer-field">Wholesale price
+          <input class="form-control" type="number" step="any" autocomplete="off" [formField]="fields.wholesaleRate" appRange [placeholder]="item() ? 'Blank = retail rate' : 'Optional'" title="Used for customers on the Wholesale price list">
+        </label>
+        <label class="customer-drawer-field">{{ item() ? 'Stock on hand' : 'Opening stock' }}
+          <input class="form-control" type="number" step="any" autocomplete="off" [formField]="fields.stock" title="Leave blank to not track stock for this item"
+            [placeholder]="item() ? 'Blank = not tracked' : 'Optional – blank means not tracked'">
+        </label>
+        <label class="customer-drawer-field">Unit
+          <select class="form-select" [formField]="fields.unit">
+            @for (unit of units; track unit) { <option [value]="unit">{{ unit }}</option> }
+          </select>
+        </label>
+        @if (tax().askGst) {
+          <label class="customer-drawer-field">GST %
+            <select class="form-select" [formField]="fields.gst">
+              @for (rate of gstChoices(); track rate) { <option [value]="'' + rate">{{ label(rate) }}</option> }
+            </select>
+          </label>
+        }
+        @if (tax().askFee) {
+          <label class="customer-drawer-field">{{ tax().feeName }} %
+            <input class="form-control" type="number" step="any" autocomplete="off" [formField]="fields.fee" appRange="100" placeholder="For example 1 or 1.05">
+          </label>
+        }
+      </div>
+      @if (!item()) {
+        <app-csv-import noun="items" pickTitle="Choose an item CSV file to import" [help]="importHelp()"
+          (template)="template.emit()" (file)="importFile.emit($event)" />
+      }
+      @if (error()) {
+        <div class="alert alert-danger small mt-3 mb-0" role="alert">{{ error() }}</div>
+      }
+    </div>
+    <footer class="customer-drawer-footer">
+      <button type="button" class="btn btn-outline-secondary" (click)="closed.emit()">Cancel</button>
+      <button type="submit" class="btn btn-primary" [disabled]="busy()">{{ item() ? 'Save changes' : 'Add Item' }}</button>
+    </footer>
+  </form>
+</aside>

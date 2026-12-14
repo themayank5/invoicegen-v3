@@ -1,0 +1,90 @@
+<div class="customer-drawer-backdrop no-print supplier-purch-backdrop is-open" (click)="closed.emit()"></div>
+<aside class="customer-drawer supplier-purch-drawer is-open no-print" role="dialog" aria-modal="true" aria-labelledby="spdTitle">
+  <div class="customer-drawer-form">
+    <header class="customer-drawer-header">
+      <div>
+        <h2 id="spdTitle">{{ supplier()?.name }}</h2>
+        <p>{{ intro() }}</p>
+      </div>
+      <button type="button" class="btn-close" aria-label="Close" (click)="closed.emit()"></button>
+    </header>
+    <div class="customer-drawer-body" id="spdBody">
+      @let f = figures();
+      <div class="item-detail-grid">
+        <div class="item-detail-cell"><span>Not billed yet</span><strong>{{ f.unbilledCount ? f.unbilledCount + (f.unbilledCount === 1 ? ' supply' : ' supplies') : 'None' }}</strong><small class="text-muted">{{ f.unbilledCount ? money(f.unbilledValue) : 'Every supply is billed' }}</small></div>
+        <div class="item-detail-cell"><span>Paid in advance</span><strong>{{ f.advance ? money(f.advance) : '—' }}</strong>@if (f.advance) { <small class="text-muted">On supplies not billed yet</small> }</div>
+        @if (f.owed < 0) {
+          <div class="item-detail-cell"><span>Supplier owes you</span><strong><span class="text-success">{{ money(-f.owed) }}</span></strong><small class="text-muted">For goods returned</small></div>
+        } @else {
+          <div class="item-detail-cell"><span>You owe</span><strong>@if (f.owed > 0) { <span class="text-danger">{{ money(f.owed) }}</span> } @else { <span class="text-success">Nil</span> }</strong><small class="text-muted">Bills and supplies</small></div>
+        }
+        <div class="item-detail-cell"><span>Last supply</span><strong>{{ f.last ? date(f.last) : '—' }}</strong>@if (f.all) { <small class="text-muted">{{ f.all }} suppl{{ f.all === 1 ? 'y' : 'ies' }} in all</small> }</div>
+      </div>
+      <div class="spd-share"><span class="spd-share-label">Send to the supplier (PDF)</span>
+        <button type="button" class="btn btn-sm btn-outline-primary" [disabled]="!chosen().length"
+          [title]="chosen().length ? 'The ticked challans with their items, to check before the supplier makes the bill' : 'Tick the challans to put in the summary'" (click)="summary()">Challan summary{{ chosen().length ? ' (' + chosen().length + ')' : '' }}</button>
+        <button type="button" class="btn btn-sm btn-outline-primary" title="Every bill, challan and payment with the balance you owe" (click)="statement()">Statement of account</button>
+      </div>
+
+      @if (bills().length) {
+        <h3 class="item-detail-heading">Final bills</h3>
+        <div class="spd-bills">
+          @for (row of bills(); track row.b) {
+            @let b = row.b;
+            @let p = row.pay;
+            <div class="spd-bill">
+              <div><b>{{ b.billNo }}</b>&ngsp;<span class="text-muted">· {{ date(b.billDate) }}{{ b.fromSupplies.length ? ' · for ' + b.fromSupplies.length + (b.fromSupplies.length === 1 ? ' supply' : ' supplies') : ' · one delivery' }}</span></div>
+              <div class="spd-bill-right"><b>{{ money(b.total) }}</b>
+                @if (row.returned) { <span class="badge pay-badge-sm is-notpaid">− {{ money(row.returned) }} returned</span> }
+                @if (p.state === 'paid') { <span class="badge pay-badge-sm is-paid">{{ p.excess > 0 ? 'Supplier owes you ' + money(p.excess) : 'Paid' }}</span> }
+                @else { <span class="badge pay-badge-sm" [class.is-part]="p.state === 'part'" [class.is-notpaid]="p.state !== 'part'">{{ money(p.due) }} due</span> }
+                <button type="button" class="btn btn-sm btn-outline-primary" (click)="editBill.emit(b.id)">Open</button>
+                <button type="button" class="btn btn-sm btn-outline-secondary" title="Goods sent back to the supplier (debit note)" (click)="giveBack.emit(b.id)">Return</button>
+                @if (p.due > 0) { <button type="button" class="btn btn-sm btn-outline-success" (click)="pay.emit(b.id)">+ Pay</button> }
+                @else if (p.excess > 0) { <button type="button" class="btn btn-sm btn-outline-success" title="The supplier gave the money back" (click)="pay.emit(b.id)">Record refund</button> }
+              </div>
+            </div>
+          }
+        </div>
+      }
+
+      <div class="spd-head" [class.spd-head-gap]="bills().length"><h3 class="item-detail-heading">Supplies (challans)</h3><button type="button" class="btn btn-sm btn-outline-primary" title="Goods came with a challan. Stock is added now; the bill comes later." (click)="newSupply.emit()">+ Challan (bill later)</button></div>
+      @for (section of sections(); track section.s.id) {
+        @let s = section.s;
+        <details class="supply" [class.is-billed]="section.billed" [open]="section.open">
+          <summary>
+            @if (section.billed) { <span class="supply-tick is-done" title="Already billed">✓</span> }
+            @else { <input type="checkbox" class="form-check-input supply-tick" [checked]="section.ticked" [attr.aria-label]="'Include challan ' + s.challanNo + ' in the final bill'" title="Include in the final bill" (change)="tick(s.id, $any($event.target).checked)"> }
+            <span class="supply-no">Supply {{ section.number }}</span><b>Challan {{ s.challanNo }}</b><span class="text-muted">{{ date(s.date) }}</span><span class="supply-count">{{ s.lines.length }} item{{ s.lines.length === 1 ? '' : 's' }}</span>
+            <b class="supply-total">{{ money(s.total) }}</b>
+            @if (section.billed) { <span class="badge pay-badge-sm is-paid">Billed in {{ section.billed.billNo }}</span> } @else { <span class="badge pay-badge-sm is-notbilled">Not billed</span> }
+            @if (!section.billed && section.advance) { <span class="badge pay-badge-sm is-part">{{ money(section.advance) }} advance</span> }
+          </summary>
+          <div class="bill-lines supply-body">
+            <div class="bl-row bl-head"><span>Item</span><span>Qty</span><span>Rate (before GST)</span><span>GST</span><span>Amount</span></div>
+            @for (l of s.lines; track $index) {
+              <div class="bl-row"><span class="bl-name">{{ l.name }}</span><span class="bl-qty">{{ qty(+l.qty) }} {{ l.unit || 'Nos' }}</span><span class="bl-rate"><span class="bl-x">× </span>{{ money(+l.rate) }}</span><span class="bl-gst"><span class="bl-x">GST </span>{{ +l.gst || 0 }}%</span><span class="bl-amt">{{ money(amount(l)) }}</span></div>
+            }
+            <div class="bl-total">Taxable {{ money(s.taxable) }} + GST {{ money(gstOf(s)) }} = <b>{{ money(s.total) }}</b>{{ section.advance ? ' · Paid in advance ' + money(section.advance) : '' }}</div>
+            @if (s.note) { <div class="bill-lines-note">Note: {{ s.note }}</div> }
+            <div class="supply-actions">
+              @if (section.billed) {
+                <button type="button" class="btn btn-sm btn-outline-primary" (click)="editBill.emit(section.billed.id)">Open bill {{ section.billed.billNo }}</button>
+              } @else {
+                <button type="button" class="btn btn-sm btn-outline-primary" (click)="editSupply.emit(s.id)">Edit supply</button>
+                @if (section.due > 0) { <button type="button" class="btn btn-sm btn-outline-success" (click)="pay.emit(s.id)">+ Pay in advance</button> }
+                <button type="button" class="btn btn-sm btn-outline-danger" (click)="deleteSupply.emit(s.id)">Delete</button>
+              }
+            </div>
+          </div>
+        </details>
+      } @empty {
+        <p class="text-muted small">No supplies from this supplier yet. Add one with “+ New supply” when goods arrive with a challan.</p>
+      }
+    </div>
+    <footer class="customer-drawer-footer">
+      <button type="button" class="btn btn-outline-secondary" (click)="closed.emit()">Close</button>
+      <button type="button" class="btn btn-primary" id="spdMakeBill" [disabled]="!chosen().length" (click)="make()">{{ makeLabel() }}</button>
+    </footer>
+  </div>
+</aside>

@@ -1,0 +1,7 @@
+﻿id,name,gstin,phone,email,address,state,active
+"S-SAMPLE-1","Agarwal Wholesale","07AAFFA1234B1Z9","9810012345","orders@agarwal-wholesale.example","4521 Naya Bazar, Old Delhi 110006","07","yes"
+"S-SAMPLE-2","Coastal FMCG Distributors","27AACCC5678D1ZM","9820045678","sales@coastalfmcg.example","Unit 12, Bhiwandi Logistics Park, Thane 421302","27","yes"
+"S-SAMPLE-3","Ganga Edible Oils","09AAGFG4321E1ZQ","9415098765","","Fazalganj Industrial Area, Kanpur 208012","09","yes"
+"S-SAMPLE-4","Tiruppur Knits","33AAHFT8765K1ZK","9443012345","tiruppurknits@example.com","Avinashi Road, Tiruppur 641603","33","yes"
+"S-SAMPLE-5","Bright Electricals","07AAJPB2468L1ZK","9871122334","","Bhagirath Palace, Chandni Chowk, Delhi 110006","07","yes"
+"S-SAMPLE-6","Ramesh Packaging","","9899011223","","Shop 7, Sadar Bazar, Delhi 110006","07","yes"

@@ -1,0 +1,2 @@
+﻿id,bill_no,bill_date,supplier_id,supplier,taxable,cgst,sgst,igst,total,lines,note,created,due_date,payments,from_supplies,returns,credit_blocked
+"B1","7","","","","10.01","0.00","0.00","0.00","0.00","[{""a"":1}]","","","","[{""id"":""Q1"",""date"":"""",""amount"":5,""mode"":""cash"",""reference"":"""",""note"":""""}]","[]","[{""id"":""R"",""lines"":[]}]","yes"

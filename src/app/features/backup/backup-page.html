@@ -1,0 +1,135 @@
+<main id="dashboardPage">
+  <div class="dashboard-page-body">
+  <section class="dashboard-card">
+  <div class="backup-page">
+    @if (!database.connected()) { <div class="alert alert-warning" role="status">Connect the database first (Database, bottom of the left menu). Backup and restore work on the connected CSV files.</div> }
+    <div class="backup-info backup-wide">
+      <div class="backup-info-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+      <div>
+        <h2>Keep your records for 72 months</h2>
+        <p>GST law (Section 36) says you must keep your invoices, credit and debit notes, purchase bills and other records for 72 months (6 years) after the due date of the annual return for that year. A tax officer can ask for any invoice in this period.</p>
+        <p>Your records are only on this computer. Keep a backup copy on a pen drive or a cloud drive too, and do not throw old backups away.</p>
+      </div>
+    </div>
+    <div class="backup-hero backup-wide is-{{ state()[0] }}" id="backupHero">
+      <div class="backup-hero-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></div>
+      <div class="backup-hero-main">
+        <div class="backup-hero-top"><h2>Back up your data</h2><span class="backup-pill is-{{ state()[0] }}" id="backupPill">{{ state()[1] }}</span></div>
+        <p class="backup-hero-text">One backup file holds your customers, items, sellers, bank details, terms, invoices, payments, purchases, expenses and settings.</p>
+        <p class="backup-last" id="backupLastText">{{ last() }}</p>
+        <label class="backup-protect"><input type="checkbox" class="form-check-input" data-backup-protect [checked]="backup.meta().protect" (change)="backup.change({ protect: $any($event.target).checked })"><span><strong>Protect the backup with a password</strong><small>Recommended when the backup is kept on a pen drive, a shared computer or an email. It can then be opened only with this app and your password. If you forget the password, nobody can open the backup.</small></span></label>
+        <button type="button" class="btn btn-primary backup-hero-btn" data-backup-now [disabled]="!database.connected() || backup.busy()" (click)="backUpNow()">Download backup (ZIP)</button>
+      </div>
+    </div>
+
+    <div class="backup-card backup-wide backup-auto" id="autoBackupBox">
+      @let meta = backup.meta();
+      @let directory = auto.directory();
+      @let ready = auto.supported && !sample && database.connected() && directory !== undefined;
+      <div class="backup-auto-top">
+        <div class="backup-auto-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 11v5"/><path d="M9.5 13.5L12 16l2.5-2.5"/></svg></div>
+        <div class="backup-auto-title"><h2>Automatic copy to another folder</h2>@if (ready) {@if (!meta.autoOn) {<span class="backup-pill is-off">Off</span>} @else if (!directory) {<span class="backup-pill is-due">Needs a folder</span>} @else {<span class="backup-pill is-{{ pill()[0] }}">{{ pill()[1] }}</span>}}</div>
+        @if (ready) {
+          <label class="backup-auto-switch"><span>{{ meta.autoOn ? 'Automatic backup is on' : 'Automatic backup is off' }}</span><input class="form-check-input" type="checkbox" role="switch" data-auto-switch [checked]="meta.autoOn" (change)="auto.setOn($any($event.target).checked)"></label>
+        }
+      </div>
+
+      @if (!auto.supported) {
+        <p class="backup-auto-intro">This needs Chrome or Edge on a computer.</p>
+      } @else if (sample) {
+        <p class="backup-auto-intro">Not available while the sample data is connected.</p>
+      } @else if (!database.connected()) {
+        <p class="backup-auto-intro">Connect the database first.</p>
+      } @else if (ready) {
+        @if (!meta.autoOn) {
+          <ng-container [ngTemplateOutlet]="intro" />
+          @if (directory) {
+            <div class="backup-auto-folder-row"><span class="backup-auto-folder-icon"><ng-container [ngTemplateOutlet]="folderIcon" /></span><span>Folder:</span>&ngsp;<strong>{{ directory.name }}</strong></div>
+            <p class="backup-note">The chosen folder is kept for when you turn automatic backup on again.</p>
+          }
+        } @else {
+          <div class="backup-auto-grid">
+            <div class="backup-auto-panel"><h3>Backup folder</h3>
+              @if (!directory) {
+                <ng-container [ngTemplateOutlet]="intro" />
+                @if (auto.problem()) { <p class="backup-auto-problem">{{ auto.problem() }}</p> }
+                <div class="backup-auto-actions"><button type="button" class="btn btn-primary" data-auto-choose (click)="auto.chooseFolder()">Choose backup folder</button></div>
+              } @else {
+                <div class="backup-auto-folder-row"><span class="backup-auto-folder-icon"><ng-container [ngTemplateOutlet]="folderIcon" /></span><strong>{{ directory.name }}</strong></div>
+                <p class="backup-auto-last">{{ lastCopy() }}</p>
+                @if (auto.problem()) { <p class="backup-auto-problem">{{ auto.problem() }}</p> }
+                @if (auto.needsPermission()) { <p class="backup-auto-problem is-soft">The browser needs your OK before the app can use this folder again. Press Allow access.</p> }
+                @else if (auto.waitingForPassword()) { <p class="backup-auto-problem is-soft">Automatic backup is waiting for your password. Press Enter password.</p> }
+                <div class="backup-auto-actions">
+                  <button type="button" class="btn btn-primary" data-auto-now (click)="auto.run(true)">{{ auto.needsPermission() ? 'Allow access' : auto.waitingForPassword() ? 'Enter password' : 'Copy now' }}</button>&ngsp;
+                  <button type="button" class="btn btn-outline-secondary" data-auto-choose (click)="auto.chooseFolder()">Change folder</button>&ngsp;
+                  <button type="button" class="btn btn-outline-danger" data-auto-stop (click)="auto.removeFolder()">Remove folder</button>
+                </div>
+              }
+            </div>
+            <div class="backup-auto-panel"><h3>Kind of copies</h3>
+              <div class="backup-auto-tiles">
+                <label class="backup-auto-choice"><input type="radio" class="form-check-input" name="autoLock" value="normal" data-auto-lock [checked]="!meta.autoLock" (change)="auto.setLock(false)"><strong>Normal copies</strong><small>No password. Fully automatic.</small></label>
+                <label class="backup-auto-choice"><input type="radio" class="form-check-input" name="autoLock" value="locked" data-auto-lock [checked]="meta.autoLock" (change)="auto.setLock(true)"><strong>Locked copies</strong><small>Safer on a pen drive that is carried around. The password is asked once each time you open the app.</small></label>
+              </div>
+              @if (directory) {
+                <div class="backup-auto-settings">
+                  <label><span>Save a copy</span><select class="form-select form-select-sm" data-auto-days aria-label="How often" (change)="backup.change({ autoDays: +$any($event.target).value })">
+                    @for (d of autoDays; track d[0]) { <option [value]="d[0]" [selected]="d[0] === meta.autoDays">{{ d[1] }}</option> }
+                  </select></label>
+                  <label><span>Keep the newest</span><select class="form-select form-select-sm" data-auto-keep aria-label="How many copies to keep" (change)="backup.change({ autoKeep: +$any($event.target).value })">
+                    @for (k of autoKeep; track k) { <option [value]="k" [selected]="k === meta.autoKeep">{{ k }} copies</option> }
+                  </select></label>
+                </div>
+              }
+            </div>
+          </div>
+          @if (directory) { <p class="backup-note"><span>Only the copies this app made are ever removed from this folder.</span>&ngsp;<span>Copies are saved only while the app is open.</span>&ngsp;<span>If a copy cannot be saved, you will see a reminder at the top.</span></p> }
+        }
+      }
+      <ng-template #intro><p class="backup-auto-intro">Never forget a backup: choose a folder once and the app saves a backup copy into it by itself while it is open. Pick a folder on another drive, such as a pen drive, an external disk, or a OneDrive or Google Drive folder on this computer. The copies cannot go in your data folder.</p></ng-template>
+      <ng-template #folderIcon><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></ng-template>
+    </div>
+
+    <div class="backup-card" id="backupRestoreCard" [class.backup-restore]="!automatic()">
+      <h2>Restore from a backup</h2>
+      <p>Choose a backup made by this app (a ZIP, or a locked .igbackup file). It replaces the data in the connected CSV files.</p>
+      <label class="upload-drop backup-drop" for="backupRestoreFile" [class.is-disabled]="!database.connected()" [class.is-over]="dragging()"
+        (dragover)="$event.preventDefault(); dragging.set(true)" (dragleave)="dragging.set(false)" (drop)="drop($event, alsoTemplates.checked)"><input type="file" class="upload-input" id="backupRestoreFile" accept=".zip,.igbackup,application/zip" data-backup-restore [disabled]="!database.connected()" aria-label="Choose backup ZIP" (change)="restore($any($event.target), alsoTemplates.checked)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><strong>Choose a backup file</strong><span>or drop it here</span></label>
+      <ol class="backup-steps">
+        <li>The backup is checked before anything is written.</li>
+        <li>Your current data is saved as a safety copy first.</li>
+        <li>If a file cannot be written, your current files are put back.</li>
+      </ol>
+      <div class="form-check mt-2"><input class="form-check-input" type="checkbox" id="backupRestoreSettings" checked #alsoTemplates><label class="form-check-label" for="backupRestoreSettings">Also restore my template settings (default template, colours)</label></div>
+      <p class="backup-note">Invoice numbering is never taken from a backup. The next numbers follow the highest number already used, so a number is never given twice.</p>
+    </div>
+    @if (!automatic()) {
+      <div class="backup-card" id="backupReminderCard">
+        <h2>Backup reminder</h2>
+        <p>Show a reminder at the top of the app when the last backup is older than:</p>
+        <select class="form-select form-select-sm backup-reminder-select" data-backup-reminder-days aria-label="Backup reminder" (change)="setReminder($any($event.target).value)">
+          @for (c of reminderChoices; track c[0]) { <option [value]="c[0]" [selected]="c[0] === backup.meta().reminderDays">{{ c[1] }}</option> }
+        </select>
+        <p class="backup-note">We suggest keeping this reminder on: your records are only safe when a copy is kept somewhere else.</p>
+      </div>
+    }
+    <div class="backup-card backup-unlock">
+      <div class="backup-unlock-head"><div class="backup-sample-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg></div><h2>Look inside a locked backup</h2></div>
+      <p>Have a locked .igbackup file and want to see the data without restoring it? Unlock it with its password to get a plain ZIP. Open its CSV files in Excel or send them to your accountant. Your data in the app is not changed.</p>
+      <p class="backup-note">The unlocked ZIP has no password, so keep it safe and delete it when you are done.</p>
+      <label class="btn btn-outline-primary upload-btn backup-unlock-btn"><input type="file" class="upload-input" accept=".igbackup" data-backup-unlock aria-label="Choose a locked backup to unlock" (change)="unlock($any($event.target))"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><span>Unlock a backup…</span></label>
+    </div>
+    <div class="backup-card backup-wide backup-sample">
+      <div class="backup-sample-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 18l-5-9V3"/></svg></div>
+      <div class="backup-sample-text">
+        <h2>Sample data</h2>
+        <p>Want to see every feature with example data? Download the sample folder, unzip it and connect it. It has a sample business, customers, items, invoices, quotations and drafts, all made up.</p>
+        <p class="backup-note">The sample is a separate folder: connecting it does not change your own data folder. Disconnect it to come back here.</p>
+      </div>
+      <a class="btn btn-outline-primary" href="sample-data/InvoiceGen-sample-data.zip" download>⬇ Download sample data (.zip)</a>
+    </div>
+  </div>
+  </section>
+  </div>
+</main>

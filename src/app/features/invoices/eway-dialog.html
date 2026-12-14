@@ -1,0 +1,64 @@
+@let d = form();
+@let b = built();
+<dialog class="eway-dialog no-print" #dialog (cancel)="$event.preventDefault(); closed.emit()">
+  <form class="eway-form" novalidate (submit)="save($event)">
+    <div class="eway-head">
+      <div><h3>E-way bill details</h3><p class="eway-sub">{{ record().invoiceNo || 'This invoice' }} · {{ money(b.total) }}</p></div>
+      <button type="button" class="btn-close" aria-label="Close" (click)="closed.emit()"></button>
+    </div>
+    <p class="eway-help">The e-way bill is made on the government portal. Fill in what the portal asks for, copy it across (or download the file for the portal's bulk upload), then keep the number it gives you here.</p>
+    <div class="eway-issues" role="status">
+      @if (b.problems.length) {
+        <div class="eway-problems"><strong>Still needed for the portal file:</strong><ul>@for (x of b.problems; track $index) { <li>{{ x }}</li> }</ul></div>
+      } @else {
+        <div class="eway-ready">Everything the portal file needs is filled in.</div>
+      }
+      @if (b.warnings.length) { <div class="eway-warnings"><strong>Check:</strong><ul>@for (x of b.warnings; track $index) { <li>{{ x }}</li> }</ul></div> }
+    </div>
+    <h4>Places</h4>
+    <div class="eway-grid">
+      <label class="eway-field">Pincode, goods go from<input class="form-control form-control-sm" name="fromPincode" inputmode="numeric" maxlength="6" [value]="d.fromPincode" (input)="set('fromPincode', $any($event.target).value)"></label>
+      <label class="eway-field">Place, goods go from<input class="form-control form-control-sm" name="fromPlace" maxlength="50" [value]="d.fromPlace" (input)="set('fromPlace', $any($event.target).value)"></label>
+      <label class="eway-field">Pincode, goods go to<input class="form-control form-control-sm" name="toPincode" inputmode="numeric" maxlength="6" [value]="d.toPincode" (input)="set('toPincode', $any($event.target).value)"></label>
+      <label class="eway-field">Place, goods go to<input class="form-control form-control-sm" name="toPlace" maxlength="50" [value]="d.toPlace" (input)="set('toPlace', $any($event.target).value)"></label>
+    </div>
+    <h4>Transport</h4>
+    <div class="eway-grid">
+      <label class="eway-field">Mode<select class="form-select form-select-sm" name="mode" (change)="set('mode', +$any($event.target).value)">
+        @for (m of modes; track m[0]) { <option [value]="m[0]" [selected]="+d.mode === m[0]">{{ m[1] }}</option> }
+      </select></label>
+      <label class="eway-field">Distance (km)<input class="form-control form-control-sm" name="distance" inputmode="numeric" maxlength="4" [value]="d.distance" (input)="set('distance', $any($event.target).value)"></label>
+      <label class="eway-field">Vehicle number<input class="form-control form-control-sm" name="vehicleNo" maxlength="15" placeholder="for example KA12AB1234" [value]="d.vehicleNo" (input)="set('vehicleNo', $any($event.target).value)"></label>
+      <label class="eway-field">Vehicle type<select class="form-select form-select-sm" name="vehicleType" (change)="set('vehicleType', $any($event.target).value)">
+        <option value="R" [selected]="d.vehicleType !== 'O'">Regular</option><option value="O" [selected]="d.vehicleType === 'O'">Over dimensional cargo</option>
+      </select></label>
+      <label class="eway-field">Transporter ID (GSTIN)<input class="form-control form-control-sm" name="transporterId" maxlength="15" [value]="d.transporterId" (input)="set('transporterId', $any($event.target).value)"></label>
+      <label class="eway-field">Transporter name<input class="form-control form-control-sm" name="transporterName" maxlength="25" [value]="d.transporterName" (input)="set('transporterName', $any($event.target).value)"></label>
+      <label class="eway-field">Transport document no. (rail, air, ship)<input class="form-control form-control-sm" name="transDocNo" maxlength="16" [value]="d.transDocNo" (input)="set('transDocNo', $any($event.target).value)"></label>
+      <label class="eway-field">Transport document date<input class="form-control form-control-sm" type="date" name="transDocDate" [value]="d.transDocDate || ''" (input)="set('transDocDate', $any($event.target).value)"></label>
+    </div>
+    <label class="eway-check"><input type="checkbox" class="form-check-input" name="send4" [checked]="d.send4" (change)="set('send4', $any($event.target).checked)">&ngsp;<span>Send only the first 4 digits for an HSN code that has 6 digits <small>Use this only if the portal refuses 6-digit codes. Check one bill first.</small></span></label>
+    <h4>What is being moved</h4>
+    <div class="eway-table-wrap">
+      <table class="eway-table">
+        <thead><tr><th>#</th><th>Item</th><th>HSN</th><th>Quantity</th><th>Taxable</th><th>GST</th></tr></thead>
+        <tbody class="eway-lines">
+          @for (l of b.lines; track $index) { <tr><td>{{ $index + 1 }}</td><td>{{ l.name }}</td><td>{{ l.hsn || '—' }}</td><td>{{ l.qty }} {{ l.unit }}</td><td>{{ money(l.taxable) }}</td><td>{{ l.g }}%</td></tr> }
+          @empty { <tr><td colspan="6">No goods on this invoice.</td></tr> }
+        </tbody>
+      </table>
+    </div>
+    <div class="eway-actions-row">
+      <button type="button" class="btn btn-sm btn-outline-secondary" data-eway-copy (click)="copy()">Copy the details</button>&ngsp;<a class="btn btn-sm btn-outline-primary" [href]="portal" target="_blank" rel="noopener noreferrer">Open the e-way bill portal ↗</a>@if (current()) {<span class="eway-note">Save the invoice first to download the file.</span>} @else {<button type="button" class="btn btn-sm btn-primary" data-eway-download [disabled]="b.problems.length > 0" (click)="download()">Download file for the portal</button>}
+    </div>
+    <h4>The e-way bill you made</h4>
+    <div class="eway-grid">
+      <label class="eway-field">E-way bill number (12 digits)<input class="form-control form-control-sm" name="no" inputmode="numeric" maxlength="12" [value]="d.no" (input)="set('no', $any($event.target).value)"></label>
+      <label class="eway-field">Made on<input class="form-control form-control-sm" type="date" name="date" [value]="d.date || ''" (input)="set('date', $any($event.target).value)"></label>
+    </div>
+    <p class="eway-note eway-keep">Type the number the portal gave you: the app cannot check that it is real. Keep the portal's printout (or its PDF) with the invoice. The driver needs both.</p>
+    <label class="eway-field eway-limit">Show the notice above this invoice value (₹) <input class="form-control form-control-sm" name="limit" inputmode="numeric" [value]="limit()" (input)="limit.set($any($event.target).value)"><small>The limit is different in some states: check yours.</small></label>
+    @if (error()) { <div class="eway-error" role="alert">{{ error() }}</div> }
+    <div class="eway-footer"><button type="button" class="btn btn-outline-secondary" (click)="closed.emit()">Close</button><button type="submit" class="btn btn-primary" [disabled]="busy()">Save details</button></div>
+  </form>
+</dialog>

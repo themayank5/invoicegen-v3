@@ -1,0 +1,213 @@
+<!-- The original index.html (guide page), laid out with Bootstrap. Change words in home-text.ts. -->
+<!-- Hero -->
+<section class="lp-hero">
+  <div class="container py-5">
+    <div class="row align-items-center g-5 py-lg-4">
+      <div class="col-lg-6">
+        <span class="badge rounded-pill text-bg-light border border-primary-subtle text-primary fs-6 fw-semibold" [innerHTML]="t().heroBadge"></span>
+        <h1 class="display-5 fw-bolder mt-4" [innerHTML]="t().heroTitle"></h1>
+        <p class="lead text-secondary mt-3" [innerHTML]="t().heroText"></p>
+
+        <div class="d-flex flex-wrap gap-3 mt-4">
+          <button type="button" class="btn btn-primary btn-lg shadow" (click)="install()">
+            <svg class="me-1 align-text-bottom" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
+            <span [innerHTML]="t().btnInstall"></span>
+          </button>
+          <a class="btn btn-outline-primary btn-lg" [href]="info.appUrl" [innerHTML]="t().btnOpen"></a>
+        </div>
+        @if (installAsked()) {<div class="alert alert-info mt-3 small" role="status">{{ t().siteInstallHint }}</div>}
+
+        <ul class="list-unstyled d-flex flex-wrap column-gap-4 row-gap-2 mt-4 mb-0 small">
+          <li class="d-flex align-items-center gap-2"><span class="lp-tick">✓</span><span [innerHTML]="t().chip1"></span></li>
+          <li class="d-flex align-items-center gap-2"><span class="lp-tick">✓</span><span [innerHTML]="t().chip2"></span></li>
+          <li class="d-flex align-items-center gap-2"><span class="lp-tick">✓</span><span [innerHTML]="t().chip3"></span></li>
+        </ul>
+      </div>
+
+      <!-- Decorative app preview -->
+      <div class="col-lg-6" aria-hidden="true">
+        <div class="card lp-mockup mx-auto shadow-lg">
+          <div class="card-header bg-white lp-dots"><span></span><span></span><span></span></div>
+          <div class="card-body p-4 position-relative">
+            <div class="lp-stamp">PAID</div>
+            <div class="d-flex justify-content-between align-items-start">
+              <div>
+                <div class="small fw-bolder text-uppercase text-primary">Tax Invoice</div>
+                <div class="lp-bar mt-2" style="width: 112px"></div>
+                <div class="lp-bar mt-1" style="width: 80px"></div>
+              </div>
+              <div class="text-end small text-secondary">INV/26-27/001<br>23 Nov 2026</div>
+            </div>
+            <div class="lp-lines mt-4 pb-2 border-bottom border-2 small fw-bold text-uppercase text-secondary"><span>Item</span><span>Qty</span><span class="text-end">Amount</span></div>
+            <div class="lp-lines py-2 border-bottom small"><span>Wheat Flour (Atta)</span><span class="text-secondary">2 Kg</span><span class="text-end">₹ 90.01</span></div>
+            <div class="lp-lines py-2 border-bottom small"><span>Basmati Rice 5 kg</span><span class="text-secondary">1</span><span class="text-end">₹ 504.00</span></div>
+            <div class="lp-lines py-2 border-bottom small"><span>Detergent</span><span class="text-secondary">3</span><span class="text-end">₹ 424.80</span></div>
+            <div class="d-flex justify-content-between align-items-center rounded-3 bg-primary-subtle text-primary px-3 py-2 mt-3"><span class="small fw-semibold">Total</span><strong class="fs-5">₹ 1,018.81</strong></div>
+            <div class="d-flex align-items-center gap-3 mt-3">
+              <div class="lp-qr"></div>
+              <div class="flex-grow-1"><div class="lp-bar"></div><div class="lp-bar mt-1 w-75"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Numbers -->
+<section class="border-top border-bottom bg-white">
+  <div class="container py-4">
+    <div class="row row-cols-2 row-cols-md-4 g-4 text-center">
+      <div class="col"><div class="display-6 fw-bolder text-primary">0</div><div class="small text-secondary" [innerHTML]="t().st1"></div></div>
+      <div class="col"><div class="display-6 fw-bolder text-primary">5</div><div class="small text-secondary" [innerHTML]="t().st2"></div></div>
+      <div class="col"><div class="display-6 fw-bolder text-primary">5</div><div class="small text-secondary" [innerHTML]="t().st3"></div></div>
+      <div class="col"><div class="display-6 fw-bolder text-primary">2</div><div class="small text-secondary" [innerHTML]="t().st4"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Features -->
+<section id="features" class="lp-band">
+  <div class="container py-5">
+    <h2 class="text-center lp-section-title" [innerHTML]="t().featTitle"></h2>
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4 mt-2">
+      <div class="col"><div class="card lp-card h-100 shadow-sm"><div class="card-body p-4">
+        <span class="lp-icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4M10 12h6M10 16h6"/></svg></span>
+        <h3 class="h6 fw-semibold mt-3" [innerHTML]="t().f1Title"></h3>
+        <p class="small text-secondary mb-0" [innerHTML]="t().f1Text"></p>
+      </div></div></div>
+      <div class="col"><div class="card lp-card h-100 shadow-sm"><div class="card-body p-4">
+        <span class="lp-icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><path d="M16 11a3 3 0 100-6M18 15c2 .6 3 2.2 3 5"/></svg></span>
+        <h3 class="h6 fw-semibold mt-3" [innerHTML]="t().f2Title"></h3>
+        <p class="small text-secondary mb-0" [innerHTML]="t().f2Text"></p>
+      </div></div></div>
+      <div class="col"><div class="card lp-card h-100 shadow-sm"><div class="card-body p-4">
+        <span class="lp-icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg></span>
+        <h3 class="h6 fw-semibold mt-3" [innerHTML]="t().f3Title"></h3>
+        <p class="small text-secondary mb-0" [innerHTML]="t().f3Text"></p>
+      </div></div></div>
+      <div class="col"><div class="card lp-card h-100 shadow-sm"><div class="card-body p-4">
+        <span class="lp-icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h9M8.5 3v2M6 5c1 4 3 7 6 9M12 5c-1 4-3 7-7 9M13 21l4-10 4 10M14.5 18h5"/></svg></span>
+        <h3 class="h6 fw-semibold mt-3" [innerHTML]="t().f4Title"></h3>
+        <p class="small text-secondary mb-0" [innerHTML]="t().f4Text"></p>
+      </div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Two ways -->
+<section class="border-top border-bottom bg-white">
+  <div class="container py-5" style="max-width: 1024px">
+    <h2 class="text-center lp-section-title" [innerHTML]="t().waysTitle"></h2>
+    <div class="row g-4 mt-2">
+      <div class="col-md-6"><div class="card h-100 border-2 border-primary lp-recommended shadow"><div class="card-body p-4 d-flex flex-column align-items-start">
+        <span class="badge text-bg-primary" [innerHTML]="t().recommended"></span>
+        <h3 class="h5 fw-semibold mt-3" [innerHTML]="t().installTitle"></h3>
+        <p class="text-secondary" [innerHTML]="t().installText"></p>
+        <button type="button" class="btn btn-primary mt-auto" (click)="install()" [innerHTML]="t().btnInstall"></button>
+      </div></div></div>
+      <div class="col-md-6"><div class="card h-100 shadow-sm"><div class="card-body p-4 d-flex flex-column align-items-start">
+        <span class="badge border text-body" [innerHTML]="t().noInstall"></span>
+        <h3 class="h5 fw-semibold mt-3" [innerHTML]="t().browserTitle"></h3>
+        <p class="text-secondary" [innerHTML]="t().browserText"></p>
+        <a class="btn btn-outline-primary mt-auto" [href]="info.appUrl" [innerHTML]="t().btnOpen"></a>
+      </div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Steps -->
+<section id="steps" class="lp-band">
+  <div class="container py-5" style="max-width: 896px">
+    <h2 class="text-center lp-section-title" [innerHTML]="t().stepsTitle"></h2>
+    <p class="text-center text-secondary" [innerHTML]="t().stepsSub"></p>
+    <ol class="list-unstyled lp-timeline mt-5 mb-0">
+      <li>
+        <span class="lp-num">1</span>
+        <h3 class="h5 fw-bold" [innerHTML]="t().s1Title"></h3>
+        <p class="small text-secondary mb-0" [innerHTML]="t().s1Text"></p>
+      </li>
+      <li>
+        <span class="lp-num">2</span>
+        <h3 class="h5 fw-bold" [innerHTML]="t().s2Title"></h3>
+        <p class="small text-secondary mb-0" [innerHTML]="t().s2Text"></p>
+      </li>
+      <li>
+        <span class="lp-num">3</span>
+        <h3 class="h5 fw-bold" [innerHTML]="t().s3Title"></h3>
+        <p class="small text-secondary mb-0" [innerHTML]="t().s3Text"></p>
+      </li>
+      <li>
+        <span class="lp-num">4</span>
+        <h3 class="h5 fw-bold" [innerHTML]="t().s4Title"></h3>
+        <p class="small text-secondary mb-0" [innerHTML]="t().s4Text"></p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- Sample data -->
+<section id="sample" class="border-top lp-band">
+  <div class="container py-5" style="max-width: 1024px">
+    <div class="text-center">
+      <span class="badge rounded-pill border border-success text-success" [innerHTML]="t().sampleBadge"></span>
+      <h2 class="lp-section-title mt-3" [innerHTML]="t().sampleTitle"></h2>
+      <p class="text-secondary mx-auto" style="max-width: 42rem" [innerHTML]="t().sampleSub"></p>
+    </div>
+    <div class="row g-4 mt-2">
+      <div class="col-lg-5"><div class="card h-100 shadow-sm"><div class="card-body p-4">
+        <h3 class="h5 fw-semibold" [innerHTML]="t().sampleBoxTitle"></h3>
+        <ul class="list-unstyled small mt-3">
+          <li class="d-flex align-items-center gap-2 mb-2"><span class="lp-tick">&#10003;</span><span [innerHTML]="t().sampleIn1"></span></li>
+          <li class="d-flex align-items-center gap-2 mb-2"><span class="lp-tick">&#10003;</span><span [innerHTML]="t().sampleIn2"></span></li>
+          <li class="d-flex align-items-center gap-2 mb-2"><span class="lp-tick">&#10003;</span><span [innerHTML]="t().sampleIn3"></span></li>
+          <li class="d-flex align-items-center gap-2 mb-2"><span class="lp-tick">&#10003;</span><span [innerHTML]="t().sampleIn4"></span></li>
+        </ul>
+        <a class="btn btn-primary w-100 mt-3" href="sample-data/InvoiceGen-sample-data.zip" download [innerHTML]="t().sampleBtn"></a>
+        <p class="small text-secondary mt-2 mb-0" [innerHTML]="t().sampleNote"></p>
+      </div></div></div>
+      <div class="col-lg-7"><div class="card h-100 shadow-sm"><div class="card-body p-4">
+        <h3 class="h5 fw-semibold" [innerHTML]="t().sampleHowTitle"></h3>
+        <ol class="list-unstyled small mt-3">
+          <li class="d-flex gap-3 mb-3"><span class="lp-num lp-num-small">1</span><span [innerHTML]="t().sampleH1"></span></li>
+          <li class="d-flex gap-3 mb-3"><span class="lp-num lp-num-small">2</span><span [innerHTML]="t().sampleH2"></span></li>
+          <li class="d-flex gap-3 mb-3"><span class="lp-num lp-num-small">3</span><span [innerHTML]="t().sampleH3"></span></li>
+          <li class="d-flex gap-3 mb-3"><span class="lp-num lp-num-small">4</span><span [innerHTML]="t().sampleH4"></span></li>
+          <li class="d-flex gap-3 mb-3"><span class="lp-num lp-num-small">5</span><span [innerHTML]="t().sampleH5"></span></li>
+        </ol>
+        <div role="alert" class="alert alert-warning small mb-0"><span [innerHTML]="t().sampleWarn"></span></div>
+      </div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Good to know -->
+<section id="faq" class="border-top bg-white">
+  <div class="container narrow py-5">
+    <h2 class="text-center lp-section-title" [innerHTML]="t().goodTitle"></h2>
+    <div class="accordion mt-4">
+      @for (item of questions; track item.n) {
+        <div class="accordion-item">
+          <h3 class="accordion-header">
+            <button type="button" class="accordion-button fw-semibold" [class.collapsed]="openQuestion() !== item.n" [attr.aria-expanded]="openQuestion() === item.n" [attr.aria-controls]="'faq' + item.n" (click)="openQuestion.set(openQuestion() === item.n ? 0 : item.n)" [innerHTML]="t()[item.q]"></button>
+          </h3>
+          <div class="accordion-collapse collapse" [class.show]="openQuestion() === item.n" [id]="'faq' + item.n">
+            <div class="accordion-body small text-secondary" [innerHTML]="t()[item.a]"></div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Closing call to action -->
+<section class="lp-cta text-white">
+  <div class="container narrow py-5 text-center">
+    <h2 class="lp-section-title" [innerHTML]="t().ctaTitle"></h2>
+    <p class="opacity-75" [innerHTML]="t().ctaText"></p>
+    <div class="d-flex flex-wrap justify-content-center gap-3 mt-4">
+      <button type="button" class="btn btn-light btn-lg text-primary" (click)="install()" [innerHTML]="t().btnInstall"></button>
+      <a class="btn btn-outline-light btn-lg" [href]="info.appUrl" [innerHTML]="t().btnOpen"></a>
+    </div>
+  </div>
+</section>

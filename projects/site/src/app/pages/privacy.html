@@ -1,0 +1,40 @@
+<section class="container narrow page py-5">
+  <h1 class="fw-bold mb-3">Privacy Policy</h1>
+  <p class="small text-secondary">Last updated: {{ info.updated }}</p>
+  <p><app-fill [v]="info.company" /> ("we") runs {{ info.product }}. This policy says what personal data we handle and why.</p>
+
+  <h2>What we collect</h2>
+  <ul>
+    <li><b>Account:</b> your name, email address, phone number and business name.</li>
+    <li><b>Plan and payments:</b> the plan you chose, dates, amounts and the payment reference from our payment partner. We do not receive or store your card number, UPI PIN or bank password.</li>
+    <li><b>Messages:</b> what you send us when you ask for help.</li>
+    <li><b>Technical:</b> basic server logs such as IP address, browser type and time, used to run and protect the service.</li>
+  </ul>
+
+  <h2>What we do not collect</h2>
+  <p>The records you make in the app, including your customers' names, addresses, phone numbers and GSTINs, are saved in a folder on your computer and are not sent to us. You are responsible for how you use your customers' details.</p>
+
+  <h2>Why we use it</h2>
+  <p>To create your account and sign you in, provide your plan, take payment, send service messages, answer you, keep the service safe and meet legal duties. We do not sell your data and we show no advertising.</p>
+
+  <h2>Who helps us</h2>
+  <p>We use service providers for login and database hosting (Supabase), payments (Razorpay) and website hosting. They handle data only to do that work. We may also share data when the law requires it.</p>
+
+  <h2>Browser storage</h2>
+  <p>The app stores your login session and your settings in your browser so that it can work. This website does not use advertising or tracking cookies.</p>
+
+  <h2>Links to other services</h2>
+  <p>Buttons that open WhatsApp or a government GST portal take you to those services, which have their own policies. Nothing is sent to them unless you click.</p>
+
+  <h2>Your rights</h2>
+  <p>You may ask to see, correct or delete your personal data, withdraw consent, name someone to act for you, or complain, as the Digital Personal Data Protection Act, 2023 provides. Write to <app-fill [v]="info.email" /> or to our <a routerLink="/contact" fragment="grievance">Grievance Officer</a>.</p>
+
+  <h2>How long we keep it</h2>
+  <p>See <a routerLink="/data-retention">Data Retention &amp; Export</a>.</p>
+
+  <h2>Children</h2>
+  <p>The service is for businesses and is not meant for anyone under 18.</p>
+
+  <h2>Changes</h2>
+  <p>We will post changes here with a new date, and tell you by email if they are important.</p>
+</section>

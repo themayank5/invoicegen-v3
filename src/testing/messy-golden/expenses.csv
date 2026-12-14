@@ -1,0 +1,2 @@
+﻿id,date,category,paid_to,bill_no,gstin,taxable,gst_rate,cgst,sgst,igst,total,pay_mode,reference,note,created,credit_blocked
+"E1","2026-01-01","Other","Airtel","","07AAACB2894G1ZP","100.00","18","9.00","9.00","0.00","118.00","cash","","","","yes"

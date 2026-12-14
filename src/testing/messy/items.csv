@@ -1,0 +1,6 @@
+Item Name,HSN,Price,UOM,GST %,Stock,Active,Wholesale Price,Fee,Cost
+"Rice","1006","1,250.50",kgs,5%,"1,000",yes,"1,100",2.5,900
+"Soap","3401",40,pieces,12,,no,0,200,-5
+"Odd","99",10,furlong,7,abc,0,,,
+"No HSN","",10,,,,,,,
+"Minus","1",-3,,,,,,,

@@ -1,0 +1,67 @@
+@let m = model();
+<div class="customer-drawer-backdrop no-print is-open" (click)="closed.emit()"></div>
+<aside class="customer-drawer profile-drawer add-drawer is-open no-print" role="dialog" aria-modal="true" aria-labelledby="billItemTitle">
+  <form id="itemAddForm" class="customer-drawer-form add-drawer-form" (submit)="save($event)">
+    <header class="customer-drawer-header">
+      <div>
+        <h2 id="billItemTitle">{{ item() ? 'Edit ' + item()!.name : 'Add a new item' }}</h2>
+        <p>{{ item() ? 'Changes are saved to Item Details and used on every bill and invoice.' : 'From bill ' + (billNo() || '(new)') + '. Saved to Item Details, ready to pick on any invoice.' }}</p>
+      </div>
+      <button type="button" class="btn-close" aria-label="Close" (click)="closed.emit()"></button>
+    </header>
+    <div class="customer-drawer-body">
+      <div class="profile-drawer-grid">
+        <label class="customer-drawer-field">Item name
+          <input class="form-control" data-field="name" autocomplete="off" maxlength="200" required placeholder="Enter product or service name" [class.is-invalid]="wrong() === 'name'"
+            [class.pb-stock-readonly]="item()" [readOnly]="item()" [attr.tabindex]="item() ? -1 : null" [value]="m.name" (input)="set({ name: $any($event.target).value })">
+          @if (item()) { <small class="form-text">Rename it on the Item Details page.</small> }
+        </label>
+        @if (tax().askHsn) {
+          <app-hsn-field [value]="m.hsn" (valueChange)="set({ hsn: $event })" [bigTurnover]="tax().bigTurnover" [mustFill]="tax().taxMode === 'gst'" [suggestions]="tax().askGst" (rate)="chartRate($event)" />
+        }
+        <label class="customer-drawer-field">Purchase price
+          <input class="form-control" type="number" min="0" step="any" autocomplete="off" placeholder="Optional – what you pay for it" [value]="m.cost" (input)="set({ cost: $any($event.target).value })">
+        </label>
+        <label class="customer-drawer-field">Retail price
+          <input class="form-control" type="number" min="0" step="any" autocomplete="off" data-field="rate" required placeholder="Price per unit for retail customers" [class.is-invalid]="wrong() === 'rate'" [value]="m.rate" (input)="set({ rate: $any($event.target).value })">
+        </label>
+        <label class="customer-drawer-field">Wholesale price
+          <input class="form-control" type="number" min="0" step="any" autocomplete="off" placeholder="Optional" title="Used for customers on the Wholesale price list" [value]="m.wholesaleRate" (input)="set({ wholesaleRate: $any($event.target).value })">
+        </label>
+        @if (item()) {
+          <label class="customer-drawer-field">In stock now
+            <input class="form-control pb-stock-readonly" readonly tabindex="-1" placeholder="Stock is not tracked" [value]="m.stock">
+            <small class="form-text">Bills and invoices change it. To correct it, use Edit on the Item Details page.</small>
+          </label>
+        } @else {
+          <label class="customer-drawer-field">Quantity bought (stock)
+            <input class="form-control pb-stock-from-bill" inputmode="decimal" autocomplete="off" placeholder="Quantity on this bill" [value]="line().qty" (input)="onQuantity($event)">
+            <small class="form-text">The same as the quantity on the bill line: change it here or on the bill. It goes into stock once, when you save the bill.</small>
+          </label>
+        }
+        <label class="customer-drawer-field">Unit
+          <select class="form-select" (change)="set({ unit: $any($event.target).value })">
+            @for (unit of units; track unit) { <option [value]="unit" [selected]="unit === m.unit">{{ unit }}</option> }
+          </select>
+        </label>
+        @if (tax().askGst) {
+          <label class="customer-drawer-field">GST %
+            <select class="form-select" (change)="set({ gst: $any($event.target).value })">
+              @for (rate of gstChoices(); track rate) { <option [value]="'' + rate" [selected]="'' + rate === m.gst">{{ label(rate) }}</option> }
+            </select>
+          </label>
+        }
+        @if (tax().askFee) {
+          <label class="customer-drawer-field">{{ tax().feeName }} %
+            <input class="form-control" type="number" min="0" max="100" step="any" autocomplete="off" placeholder="For example 1 or 1.05" [value]="m.fee" (input)="set({ fee: $any($event.target).value })">
+          </label>
+        }
+      </div>
+      @if (error()) { <div class="customer-drawer-error" role="alert">{{ error() }}</div> }
+    </div>
+    <footer class="customer-drawer-footer">
+      <button type="button" class="btn btn-outline-secondary" (click)="closed.emit()">Cancel</button>
+      <button type="submit" class="btn btn-primary" [disabled]="busy()">{{ item() ? 'Save item' : 'Add item to the bill' }}</button>
+    </footer>
+  </form>
+</aside>

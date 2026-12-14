@@ -1,0 +1,48 @@
+<main id="dashboardPage">
+  <div class="dashboard-page-body">
+  <section class="dashboard-card">
+  <div class="invoice-archive-heading">
+    <div>
+      <strong>Trash</strong>
+      <div class="form-text">Deleted things stay here for {{ days }} days. This list is kept in this browser. Restoring puts the item back in your data folder.</div>
+    </div>
+    <div class="customer-directory-tools">
+      <button type="button" class="btn btn-sm btn-outline-primary" [disabled]="!trash.count() || !database.connected()" (click)="restore(trash.entries())">Restore all trash</button>
+      <button type="button" class="btn btn-sm btn-outline-danger" [disabled]="!trash.count()" (click)="emptyAll()">Empty all trash</button>
+    </div>
+  </div>
+  <div class="archive-tabs" role="tablist" aria-label="Deleted items">
+    @for (t of tabs; track t[0]) {
+      <button type="button" class="archive-tab" role="tab" [class.is-active]="tab() === t[0]" [attr.aria-selected]="tab() === t[0]" (click)="tab.set(t[0])">
+        {{ t[1] }} <span class="badge text-bg-secondary">{{ count(t[0]) }}</span>
+      </button>
+    }
+  </div>
+  @if (!database.connected() && trash.count()) {
+    <div class="alert alert-info py-2">Connect your data folder to restore.</div>
+  }
+  <div class="customer-directory-table-wrap">
+    <table appMobileCards class="table table-sm table-striped table-hover table-bordered align-middle">
+      <thead><tr><th>Name</th><th>Deleted</th><th>Kept for</th><th>Action</th></tr></thead>
+      <tbody>
+        @for (entry of list(); track entry.id) {
+          <tr>
+            <td><strong>{{ entry.label }}</strong><div class="form-text m-0">{{ detail(entry) }}</div></td>
+            <td>{{ deletedOn(entry) }}</td>
+            <td>{{ daysLeft(entry) }} day{{ daysLeft(entry) === 1 ? '' : 's' }}</td>
+            <td class="directory-row-actions">
+              <div class="invoice-archive-actions">
+                <button type="button" class="btn btn-sm btn-outline-primary" [disabled]="!database.connected()" (click)="restoreOne(entry)">Restore</button>
+                <button type="button" class="btn btn-sm btn-outline-danger" (click)="purge(entry)">Delete forever</button>
+              </div>
+            </td>
+          </tr>
+        } @empty {
+          <tr><td colspan="4" class="customer-directory-empty">Nothing here. Deleted invoices, customers and items stay in the trash for {{ days }} days so you can bring them back.</td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  </section>
+  </div>
+</main>

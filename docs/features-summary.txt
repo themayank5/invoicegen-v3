@@ -1,0 +1,167 @@
+InvoiceGen - Features (short summary)
+=====================================
+Offline GST invoice, purchase and expense app for small businesses. Works in Chrome / Edge, installs like a desktop app.
+All data stays on your own computer, in CSV files in a folder you choose.
+
+
+1. GETTING STARTED
+------------------
+- Welcome window on the first visit: "Set up my business" or "Try it with sample data"
+- Create a data folder in 3 steps: data folder > your business > payment details
+- "I already have a data folder" for a new browser or computer; the folder reconnects by itself later
+- Sample data as a downloadable folder (zip); a yellow bar shows while it is connected, with "Disconnect sample data"
+- Guide page (English and Hindi) with install steps and the sample download
+- Installable app, starts offline, checks for a new version on every start, Refresh button in the installed app
+
+
+2. INVOICES AND QUOTATIONS
+--------------------------
+- GST tax invoices and quotations (quotation can be turned into an invoice)
+- 5 invoice layouts: Classic, Modern, Minimal, Corporate, Elegant
+- CGST + SGST or IGST worked out from the place of supply
+- Price mode: GST added on top, or GST included in the rate
+- Discount in % or Rs (taken off before GST), round off total
+- Paid / Not paid stamp, Draft stamp for drafts
+- UPI QR code (optionally with the invoice amount)
+- Ship to: same as billing, a saved shipping address, or another address
+- Paper sizes A4 to 58 mm receipts, number of copies, Original / Duplicate labels
+- Print, save as PDF, share on WhatsApp
+- Save as draft; Save & Print
+- Invoice numbers by financial year (INV/26-27/001, QTN/26-27/001): fixed format, read-only, never reused or skipped
+- Amount in words, tax breakdown, stock limit (cannot sell more than in stock)
+
+
+3. BUSINESS SETUP
+-----------------
+- Several seller profiles, each with its own logo and signature
+- Tax type for each seller: GST, No tax (plain bill or bill of supply), Composition scheme, or your own tax or fee (for example a mandi fee)
+- "Last year's turnover" question (above Rs 5 crore or not) at setup, also on the Invoice Details tab
+- Bank & UPI profiles, sets of terms and conditions
+- Add / Edit in drawers from the right; CSV import inside the drawer
+- Invoice templates page; invoice details and numbering settings
+
+
+4. CUSTOMERS
+------------
+- Customer list with summary cards (total, active, top customer, new, inactive, missing details)
+- Several contacts and shipping addresses per customer
+- Retail or wholesale price list per customer
+- Active / inactive, filters, search, sorting, bulk actions, CSV import and export
+- Customer detail panel with billing history; start an invoice for a customer
+
+
+5. ITEMS AND STOCK
+------------------
+- Item list with summary cards (best seller, top revenue, not sold, low stock, missing details)
+- HSN/SAC, unit, GST %, purchase price, retail price, wholesale price (the same names everywhere)
+- Margin shown under the retail and the wholesale price
+- Stock tracking with Low / Very low / Out badges; stock goes down when an invoice is saved and up with purchases
+- CSV import with a one-row template; unknown units or GST rates are reported, not changed silently
+- Filters (low stock, not sold in 90 days, missing / invalid HSN, old GST rate, duplicates), sorting, CSV import
+
+
+6. CHECKS THAT CATCH MISTAKES
+-----------------------------
+- GSTIN: format, state code and check character; "May be wrong" + Verify on the GST portal
+- GSTIN state must match the seller state
+- HSN/SAC: 4, 6 or 8 digits (6 or 8 when turnover is above Rs 5 crore); link to the official GST HSN/SAC search
+- GST invoice is not saved with a wrong invoice number or missing buyer details (Rule 46)
+- Phone numbers: letters cannot be typed; 10-digit Indian number (or with country code)
+- Email addresses: must look like name@example.com
+- IFSC, account number and UPI ID checks
+- Saved-invoice check: lists saved invoices that may have been issued wrongly
+
+
+7. VIEW ALL INVOICES
+--------------------
+- Tabs: Saved invoices, Draft invoices, Quotations, Credit notes, Debit notes (newest first)
+- Payment column (Paid / Part paid / Not paid) with Due soon / Overdue tags, sortable, with a status filter
+- Summary cards (total invoiced, this month, average, money owed), period filter, search
+- View, Cancel / Restore, Share; a saved invoice is never deleted (only drafts and quotations are); cancelled rows look cancelled
+- Open a quotation or convert it to an invoice
+
+
+8. PAYMENTS AND STATEMENTS
+--------------------------
+- Record payments received: amount, date, cash / UPI / bank / cheque / card, reference no.; part payments
+- Due date per invoice; Overdue tag after it
+- Money owed per customer in Customer Details
+- Customer statement (invoices, payments, credit notes, running balance) as a PDF to download or share
+
+
+9. CREDIT NOTES AND CANCELLED INVOICES
+--------------------------------------
+- Credit note (CN/26-27/001) against a saved invoice: goods returned, rate difference or other adjustment
+- Debit note (DN/26-27/001) to add to an invoice: rate too low or an item not billed
+- Returned goods go back into stock; money refunded or kept as the customer's credit
+- Customer credit is offered on the customer's next invoice
+- Cancel an invoice or a note with a reason (kept with a Cancelled stamp, stock comes back), restore it; the reason and date are kept
+- A month marked "filed" on the GST Return page is locked against changes
+
+
+10. PURCHASES AND SUPPLIERS
+---------------------------
+- Suppliers with GSTIN, phone and address; CSV import
+- Purchase bills: stock goes up, purchase price updated, GST paid recorded as input tax credit
+- Due dates and payments to suppliers; You Owe total and overdue bills
+- Add a new item straight from a bill line
+- Challans: each delivery adds stock now; advances can be paid; at month end the ticked challans become one final bill
+- Challan and bill numbers filled in with the supplier's next number
+- Supplier drawer: final bills and every challan with its items
+- Challan summary and supplier statement as PDFs to send to the supplier
+- Returns to a supplier (debit note DN/26-27/001): stock down, bill and GST credit down; refund, take it off another
+  bill, or keep it as owed to you; PDF for the supplier
+- Items bought: what came from which supplier, how much and at what price
+
+
+11. EXPENSES
+------------
+- Rent, electricity, salaries, transport, phone and more, by category (or your own)
+- Amount, date, paid to, how it was paid, note
+- GST bill: the GST inside the amount is worked out; with the supplier's GSTIN it counts as GST credit
+- Cards for this month, this year, GST credit and the biggest category; spending-by-category cards to filter by
+
+
+12. REPORTS
+-----------
+- Sales by customer, by item and by month, revenue chart, top customers and items
+- Profit & loss: sales - cost of the goods sold - expenses = net profit
+- GST to pay: GST collected - GST credit on purchases and expenses, by month and by CGST / SGST / IGST
+- GST by rate, profit by item, day book, party-wise totals, receivables (who owes and how late)
+- Every report downloads as CSV, Excel or PDF
+- GST Return page: GSTR-1 help with problem checks and CSV files for the GST Offline Tool (nothing is filed)
+
+
+13. DATA SAFETY
+--------------
+- Trash: deleted invoices, customers and items kept for 30 days; Undo, Restore all, Empty all
+- Restored records go back to their original position
+- Backup & Restore as one ZIP (all data files, including purchases and expenses), with a backup reminder
+- Reminder that GST law needs records kept for 72 months (6 years); with automatic backup on, the reminder setting is hidden and works quietly as a 7-day safety net
+- Optional password lock for backup files (a .igbackup file, AES-256); a forgotten password cannot be recovered
+- Backup & Restore page: the 72-month note at the top, then the status card with the download button and password tick, the automatic copy card, restore, reminder and unlock
+- "Unlock a backup": turns a locked backup into a plain ZIP to look at its CSV files, without restoring
+- Automatic copy to another folder (pen drive, disk, OneDrive / Google Drive folder), with an On / Off switch (off by default): choose it once, then copies are saved by themselves while the app is open (every day, 3, 7, 15 or 30 days), newest 5 / 10 / 20 kept; normal (no password) or locked copies, chosen on the card; a quiet notice asks for the password, never a pop-up
+- Settings saved in the data folder (app-settings.json); pictures saved in the folder's images/
+
+
+14. LANGUAGE AND DEVICES
+------------------------
+- English and Hindi (whole app and the printed invoice labels)
+- Phone layout: cards instead of tables, folding sections, total bar at the bottom
+- Works offline after the first visit
+
+
+15. GST RULES THE APP FOLLOWS
+-----------------------------
+- Saved invoices are cancelled, never deleted; corrections use credit and debit notes
+- Fixed invoice number format of at most 16 characters; buyer name and address on larger or registered sales
+- 6-digit HSN when last year's turnover was above Rs 5 crore
+- Composition scheme sellers: bill of supply with the required line, no GST, no sale to another state
+- Plain notice when turnover is above Rs 5 crore: e-invoicing is needed and the app cannot do it
+- GSTR-3B check sheet (tables 3.1 and 3.2): the app's figures next to the portal's, with the difference; sales side only
+- GSTR-1 checks an HSN/SAC code against the GST HSN list and suggests the closest real codes
+- E-way bill help: a notice above the limit, an E-way Bills tab beside Saved Invoices (needs one / ready / done), the details to copy, the portal's bulk-upload file, the number kept and printed on the invoice
+- HSN code list with GST rates: typing in the HSN/SAC box drops down the GST portal's official codes (goods and services) with the rate from the rate chart as amended up to 31 March 2026; pick one to fill the HSN and GST %; a code with more than one rate shows the chart's rows to choose from
+- Not covered: e-invoice IRN, making an e-way bill inside the app, reverse charge field, receipt vouchers, GSTR-3B / 2B, CMP-08 / GSTR-4
+- A chartered accountant should confirm these rules before real users rely on them

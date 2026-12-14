@@ -1,0 +1,19 @@
+<section class="container narrow page py-5">
+  <h1 class="fw-bold mb-3">Contact Us</h1>
+  <div class="row g-3">
+    <div class="col-md-6"><article class="card h-100"><div class="card-body">
+      <h2>Support</h2>
+      <p>Email: <app-fill [v]="info.email" /><br>Phone: <app-fill [v]="info.phone" /><br>Hours: <app-fill [v]="info.hours" /></p>
+    </div></article></div>
+    <div class="col-md-6"><article class="card h-100"><div class="card-body">
+      <h2>Office</h2>
+      <p><app-fill [v]="info.company" /><br><app-fill [v]="info.address" /><br>GSTIN: <app-fill [v]="info.gstin" /></p>
+    </div></article></div>
+  </div>
+
+  <h2 id="grievance">Grievance Officer</h2>
+  <p>If you have a complaint about the service, your data or a payment, write to our Grievance Officer.</p>
+  <p>Name: <app-fill [v]="info.grievanceName" /><br>Email: <app-fill [v]="info.grievanceEmail" /><br>Phone: <app-fill [v]="info.grievancePhone" /><br>Address: <app-fill [v]="info.address" /></p>
+  <p>We acknowledge a complaint within 48 hours and aim to resolve it within one month of receiving it.</p>
+  <p>Please include your account email, what happened, when it happened and any payment reference. Do not send us passwords.</p>
+</section>

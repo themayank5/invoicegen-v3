@@ -1,0 +1,3 @@
+﻿name,gstin,address,mobile,email,state,logo,signature,signature_name,show_gstin,tax_type,tax_name,bill_title
+"Shop A","","Pune","9876543210","","27","","","","true","composition","",""
+"Shop B","","Delhi","","","07","","","","true","gst","",""

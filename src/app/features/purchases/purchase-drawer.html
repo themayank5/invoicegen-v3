@@ -1,0 +1,144 @@
+@let d = draft();
+<div class="customer-drawer-backdrop no-print is-open" (click)="closed.emit()"></div>
+<aside class="customer-drawer purchase-drawer is-open no-print" role="dialog" aria-modal="true" aria-labelledby="purchaseDrawerTitle">
+  <form id="purchaseForm" class="customer-drawer-form" novalidate (submit)="save($event)" (keydown.enter)="noSubmit($event)">
+    <header class="customer-drawer-header">
+      <div>
+        <h2 id="purchaseDrawerTitle">{{ title() }}</h2>
+        <p>{{ intro() }}</p>
+      </div>
+      <button type="button" class="btn-close" aria-label="Close" (click)="closed.emit()"></button>
+    </header>
+    <div class="customer-drawer-body" id="purchaseBody">
+      <div class="profile-drawer-grid">
+        <label class="customer-drawer-field">Supplier
+          <select class="form-select" data-field="supplier" [class.is-invalid]="wrong() === 'supplier'" [disabled]="fromSupplies()" (change)="chooseSupplier($any($event.target).value)">
+            <option value="" [selected]="!d.supplierId">Choose the supplier…</option>
+            @for (s of suppliers(); track s.id) { <option [value]="s.id" [selected]="s.id === d.supplierId">{{ s.name }}{{ s.gstin ? ' · ' + s.gstin : '' }}</option> }
+          </select>
+          @if (!fromSupplies()) { <button type="button" class="btn btn-link btn-sm p-0 align-self-start" (click)="newSupplier()">+ New supplier</button> }
+        </label>
+        <label class="customer-drawer-field">{{ isSupply() ? 'Challan no.' : "Supplier's bill no." }}
+          <input class="form-control" data-field="billNo" maxlength="40" [class.is-invalid]="wrong() === 'billNo'" [placeholder]="isSupply() ? 'As printed on the challan' : 'As printed on their bill'"
+            [value]="d.billNo" (focus)="selectAuto($event)" (input)="set({ billNo: $any($event.target).value, autoNo: false })">
+          @if (!editing()) { <div class="cn-sub pb-no-hint">{{ hint() }}</div> }
+        </label>
+        <label class="customer-drawer-field">{{ isSupply() ? 'Supply date' : 'Bill date' }}
+          <input class="form-control" type="date" data-field="date" [class.is-invalid]="wrong() === 'date'" [max]="today" [value]="d.date" (input)="set({ date: $any($event.target).value })">
+        </label>
+        @if (!isSupply()) {
+          <label class="customer-drawer-field">Pay by (due date) <small class="text-muted">optional</small>
+            <input class="form-control" type="date" data-field="due" [class.is-invalid]="wrong() === 'due'" [min]="d.date" [value]="d.dueDate" (input)="set({ dueDate: $any($event.target).value })">
+          </label>
+        }
+      </div>
+      @if (fromSupplies()) {
+        <p class="cn-hint pb-from-note">Check the rates and GST against the supplier's bill. Quantities come from the supplies. You can add a line for extra charges such as transport.</p>
+      }
+      <datalist id="pbItemNames">@for (name of itemNames(); track $index) { <option [value]="name"></option> }</datalist>
+      <div class="pb-lines-wrap">
+        <table class="table table-sm pb-lines">
+          <thead><tr><th>Item</th><th class="pb-col-hsn">HSN/SAC</th><th class="pb-col-qty text-end">Qty</th><th class="pb-col-rate text-end">Rate (before GST)</th><th class="pb-col-gst">GST</th><th class="text-end">Amount</th><th></th></tr></thead>
+          <tbody>
+            @for (row of rows(); track $index; let i = $index) {
+              @let l = row.line;
+              <tr>
+                <td data-label="Item">
+                  <input class="form-control form-control-sm" list="pbItemNames" placeholder="Item name" aria-label="Item" [attr.data-field]="'line:' + i + ':name'" [class.is-invalid]="wrong() === 'line:' + i + ':name'"
+                    [value]="l.name" (input)="onName(i, $any($event.target).value)">
+                  <div class="cn-sub" [class.text-warning-emphasis]="!row.item || row.extra">{{ row.note }}@if (row.item && !row.extra) {&ngsp;· <button type="button" class="pb-edit-item" (click)="editItem(i, row.item)">Edit item</button>}</div>
+                  @if (row.isNew) { <button type="button" class="pb-new-item" (click)="newItem(i)">+ Add “{{ l.name.trim() }}” as a new item</button> }
+                </td>
+                <td data-label="HSN/SAC"><input class="form-control form-control-sm" placeholder="HSN" aria-label="HSN/SAC" [value]="l.hsn" (input)="onHsn(i, $any($event.target).value)"></td>
+                <td data-label="Qty">
+                  <input class="form-control form-control-sm text-end" inputmode="decimal" placeholder="0" aria-label="Quantity" [attr.data-field]="'line:' + i + ':qty'" [class.is-invalid]="wrong() === 'line:' + i + ':qty'"
+                    [class.pb-locked]="row.locked" [readOnly]="row.locked" [attr.tabindex]="row.locked ? -1 : null" [attr.title]="row.locked ? 'From the supplies. Change it on the supply.' : null"
+                    [value]="l.qty" (input)="onNumber(i, 'qty', $event)">
+                  <div class="cn-sub text-end">{{ l.unit || 'Nos' }}</div>
+                </td>
+                <td data-label="Rate (before GST)">
+                  <input class="form-control form-control-sm text-end" inputmode="decimal" placeholder="0.00" aria-label="Rate before GST" [attr.data-field]="'line:' + i + ':rate'" [class.is-invalid]="wrong() === 'line:' + i + ':rate'"
+                    [value]="l.rate" (input)="onNumber(i, 'rate', $event)">
+                </td>
+                <td data-label="GST">
+                  <select class="form-select form-select-sm" aria-label="GST %" (change)="onGst(i, $any($event.target).value)">
+                    @for (g of rates; track g) { <option [value]="g" [selected]="g === l.gst">{{ g }}%</option> }
+                  </select>
+                </td>
+                <td class="text-end text-nowrap" data-label="Amount" data-pb-amount>{{ money(amount(l)) }}</td>
+                <td class="pb-remove-cell"><button type="button" class="btn btn-sm btn-outline-danger pb-remove" title="Remove this line" aria-label="Remove this line" [disabled]="d.lines.length === 1 || row.locked" (click)="removeLine(i)">✕</button></td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <button type="button" class="btn btn-sm btn-outline-primary" (click)="addLine()">+ Add line</button>
+      @if (!isSupply()) {
+        <label class="cn-check mt-3"><input type="checkbox" class="form-check-input" [checked]="d.blocked" (change)="set({ blocked: $any($event.target).checked })"> Credit not allowed (section 17(5)): tick this for food and drink, outdoor catering, cars (up to 13 seats), club or gym fees, health or beauty services, building work for yourself, or personal use. The GST then counts as part of the cost.</label>
+      }
+      <label class="cn-check mt-3"><input type="checkbox" class="form-check-input" [checked]="d.updateCost" (change)="set({ updateCost: $any($event.target).checked })"> Update the purchase price in Item Details to these rates</label>
+
+      <div id="pbTotals">
+        @let t = totals();
+        <div class="cn-sum-card pb-totals">
+          <div><span>Taxable value</span><b>{{ money(t.taxable) }}</b></div>
+          @if (intra()) {
+            <div><span>CGST</span><b>{{ money(t.cgst) }}</b></div>
+            <div><span>SGST</span><b>{{ money(t.sgst) }}</b></div>
+          } @else {
+            <div><span>IGST</span><b>{{ money(t.igst) }}</b></div>
+          }
+          <div class="is-total"><span>{{ isSupply() ? 'Supply value' : 'Bill total' }}</span><b>{{ money(t.total) }}</b></div>
+        </div>
+        @if (isSupply()) {
+          <div class="pb-itc">The GST is claimed on the supplier's final bill, when you make it from the supplies.</div>
+        } @else {
+          <div class="pb-itc">GST you paid on this bill: <b>{{ money(t.tax) }}</b>@if (noGstin()) {&ngsp;<span class="text-danger">(the supplier has no GSTIN, so you cannot claim it)</span>} @else {&ngsp;— counted as input tax credit.}@if (noState()) { <br><small>The supplier's state is not known, so CGST + SGST is assumed. Set the state on the Suppliers page.</small> }</div>
+        }
+      </div>
+
+      @if (editing()) {
+        @if (paidSoFar()) { <p class="cn-hint">{{ isSupply() ? 'Paid in advance' : 'Paid so far' }}: <b>{{ money(paidSoFar()) }}</b>. Record or delete payments with <b>+ Pay</b>.</p> }
+      } @else {
+        @if (advance()) { <p class="cn-hint">Already paid in advance on these supplies: <b>{{ money(advance()) }}</b>. It counts on this bill.</p> }
+        <div class="pb-pay">
+          <span class="pp-label">{{ isSupply() ? 'Paid now (advance)' : advance() ? 'Paid now (besides the advance)' : 'Payment' }}</span>
+          <span class="disc-seg">
+            <button type="button" class="disc-seg-btn" [class.is-active]="d.payStatus === 'notpaid'" [attr.aria-pressed]="d.payStatus === 'notpaid'" data-pb-pay="notpaid" (click)="choosePay('notpaid')">Not paid</button>
+            <button type="button" class="disc-seg-btn" [class.is-active]="d.payStatus === 'paid'" [attr.aria-pressed]="d.payStatus === 'paid'" data-pb-pay="paid" (click)="choosePay('paid')">Paid in full</button>
+            <button type="button" class="disc-seg-btn" [class.is-active]="d.payStatus === 'part'" [attr.aria-pressed]="d.payStatus === 'part'" data-pb-pay="part" (click)="choosePay('part')">Part paid</button>
+          </span>
+          @if (d.payStatus === 'part') {
+            <label class="pb-pay-field">Paid now ₹<input class="form-control form-control-sm" inputmode="decimal" placeholder="0.00" data-field="paidAmount" [class.is-invalid]="wrong() === 'paidAmount'" [value]="d.paidAmount" (input)="onPaidAmount($event)"></label>
+          }
+          @if (d.payStatus !== 'notpaid') {
+            <label class="pb-pay-field">by<select class="form-select form-select-sm" (change)="set({ payMode: $any($event.target).value })">
+              @for (m of modes; track m[0]) { <option [value]="m[0]" [selected]="m[0] === d.payMode">{{ m[1] }}</option> }
+            </select></label>
+            <label class="pb-pay-field">Ref.<input class="form-control form-control-sm" maxlength="60" placeholder="Optional" [value]="d.payRef" (input)="set({ payRef: $any($event.target).value })"></label>
+          }
+        </div>
+      }
+      <label class="customer-drawer-field cn-note">Note <small class="text-muted">(optional)</small>
+        <input class="form-control" maxlength="200" [value]="d.note" (input)="set({ note: $any($event.target).value })">
+      </label>
+      @if (error()) { <div class="customer-drawer-error" role="alert">{{ error() }}</div> }
+    </div>
+    <footer class="customer-drawer-footer">
+      <button type="button" class="btn btn-outline-secondary" (click)="closed.emit()">Cancel</button>
+      <button type="submit" class="btn btn-primary" id="purchaseSubmit" [disabled]="busy()">{{ submitLabel() }}</button>
+    </footer>
+  </form>
+</aside>
+
+@if (overlay(); as top) {
+  <div id="pbItemHost">
+    @if (top.kind === 'item') {
+      @if (overlayLine(); as line) {
+        <app-bill-item-drawer [line]="line" [item]="top.item" [billNo]="d.billNo" (quantity)="onItemQty($event)" (saved)="onItemSaved($event)" (closed)="overlay.set(null)" />
+      }
+    } @else {
+      <app-supplier-drawer (closed)="overlay.set(null)" (saved)="onSupplierSaved($event)" (imported)="overlay.set(null)" />
+    }
+  </div>
+}

@@ -1,0 +1,106 @@
+<main id="dashboardPage">
+  <div class="dashboard-page-body">
+  <section class="dashboard-card">
+    <div class="template-page-intro">
+      <strong>Choose how your invoice looks.</strong> Each template changes the layout of the top (company, invoice details, customer) and the bottom (bank, QR, signature, terms). The items table is the same in every template. The default template is used for every new invoice.
+    </div>
+    <div class="template-grid">
+      @for (t of tiles(); track t.key) {
+        <article class="template-tile" [class.is-default]="t.isDefault" [attr.data-template-tile]="t.key">
+          <div class="template-tile-preview" role="button" tabindex="0" [attr.data-template-open]="t.key" [attr.aria-label]="'Preview and style the ' + t.label + ' template'"
+            (click)="show(t.key, $event)" (keydown.enter)="show(t.key, $event)" (keydown.space)="show(t.key, $event)">
+            <span class="template-thumb" appFitPreview><span class="template-thumb-inner tpl-preview">@if (t.model; as model) {<section [appSheet]="model"></section>}</span></span>
+            <span class="template-tile-hint">Click to preview &amp; style</span>
+          </div>
+          <div class="template-tile-footer">
+            <div class="template-tile-info">
+              <strong>{{ t.label }}</strong>@if (t.key === 'classic') {<span class="badge text-bg-dark ms-2">Default</span>}
+              <small>{{ t.description }}</small>
+            </div>
+            @if (t.isDefault) {
+              <button type="button" class="btn btn-success template-tile-btn" disabled>Active template</button>
+            } @else {
+              <button type="button" class="btn btn-primary template-tile-btn" [attr.data-template-default]="t.key" (click)="makeDefault(t.key)">Use this template</button>
+            }
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+  </div>
+</main>
+
+@if (open(); as t) {
+  <div class="customer-drawer-backdrop no-print is-open" id="templateDrawerBackdrop" (click)="close()"></div>
+  <aside class="customer-drawer template-drawer is-open no-print" id="templateDrawer" role="dialog" aria-modal="true" aria-labelledby="templateDrawerTitle">
+    <div class="customer-drawer-form">
+      <header class="customer-drawer-header">
+        <div>
+          <h2 id="templateDrawerTitle">{{ t.label }} template</h2>
+          <p id="templateDrawerIntro">{{ t.description }}</p>
+        </div>
+        @if (t.isDefault) { <span class="badge text-bg-success align-self-center ms-auto me-3" id="templateDrawerBadge">Active</span> }
+        <button type="button" class="btn-close" aria-label="Close" (click)="close()"></button>
+      </header>
+      <div class="template-drawer-body">
+        <div class="template-drawer-preview-col">
+          <div class="template-drawer-stage" appFitPreview><div class="tpl-preview" id="templateDrawerPreview">@if (t.model; as model) {<section [appSheet]="model"></section>}</div></div>
+        </div>
+        <div class="template-drawer-options">
+          <div class="template-opt-section">
+            <div class="template-opt-label">Accent colour</div>
+            <div class="accent-swatches">
+              @for (a of accents; track a[0]) {
+                <button type="button" class="accent-swatch" [class.is-selected]="a[0] === t.style.accent.toLowerCase()" [attr.data-tpl-accent]="a[0]" [style.background]="a[0]"
+                  [attr.aria-label]="a[1]" [title]="a[1]" (click)="setOption(t.key, 'accent', a[0])"></button>
+              }
+              <label class="accent-custom" title="Pick any colour"><input type="color" data-tpl-opt="accent" aria-label="Custom accent colour"
+                [value]="t.style.accent" (input)="setOption(t.key, 'accent', $any($event.target).value)"></label>
+            </div>
+          </div>
+          <div class="template-opt-section">
+            <label class="form-check form-switch template-compact-switch">
+              <input class="form-check-input" type="checkbox" role="switch" data-tpl-opt="compact" [checked]="t.style.compact" (change)="setOption(t.key, 'compact', $any($event.target).checked)">
+              <span class="form-check-label"><strong>Compact layout</strong><small>Smaller text and tighter spacing, so more items fit on a page.</small></span>
+            </label>
+          </div>
+          <div class="template-opt-section template-opt-row">
+            <label>Text size
+              <select class="form-select form-select-sm" data-tpl-opt="fontSize" (change)="setOption(t.key, 'fontSize', $any($event.target).value)">
+                <option value="sm" [selected]="t.style.fontSize === 'sm'">Small</option>
+                <option value="md" [selected]="t.style.fontSize === 'md'">Normal</option>
+                <option value="lg" [selected]="t.style.fontSize === 'lg'">Large</option>
+              </select>
+            </label>
+            <label>Logo position
+              <select class="form-select form-select-sm" data-tpl-opt="logoPosition" (change)="setOption(t.key, 'logoPosition', $any($event.target).value)">
+                <option value="right" [selected]="t.style.logoPosition === 'right'">Right</option>
+                <option value="left" [selected]="t.style.logoPosition === 'left'">Left</option>
+              </select>
+            </label>
+          </div>
+          <div class="template-opt-section template-opt-row template-paper-row">
+            <label>Paper size (all templates)
+              <select class="form-select form-select-sm" data-paper-default (change)="setPaper($any($event.target).value)">
+                @for (p of papers; track p[0]) { <option [value]="p[0]" [selected]="p[0] === settings().paper">{{ p[1] }}</option> }
+              </select>
+            </label>
+            <p class="template-opt-note">Used when printing, saving as PDF or sharing. Thermal sizes print a compact receipt. You can still change it for a single invoice on the Generate Invoice page.</p>
+          </div>
+          <div class="template-opt-section">
+            <div class="template-opt-label">Show on invoice</div>
+            @for (s of shown; track s[0]) {
+              <label class="form-check"><input class="form-check-input" type="checkbox" [attr.data-tpl-opt]="s[0]" [checked]="t.style[s[0]]" (change)="setOption(t.key, s[0], $any($event.target).checked)"><span class="form-check-label">{{ s[1] }}</span></label>
+            }
+            <p class="template-opt-note">Invoice number, dates, GSTIN, HSN, tax breakup and place of supply always stay on the invoice.</p>
+          </div>
+          <button type="button" class="btn btn-sm btn-outline-secondary" data-tpl-reset (click)="reset(t.key)">Reset styling</button>
+        </div>
+      </div>
+      <footer class="customer-drawer-footer">
+        <button type="button" class="btn btn-outline-secondary" (click)="close()">Close</button>
+        <button type="button" class="btn btn-primary" id="btnTemplateSetDefault" [disabled]="t.isDefault" (click)="makeDefault(t.key)">{{ t.isDefault ? 'This is the active template' : 'Use this template' }}</button>
+      </footer>
+    </div>
+  </aside>
+}

@@ -1,0 +1,3 @@
+﻿bank,account,ifsc,branch,upi,include_invoice_total
+"State Demo Bank","000000000001","SAMP0000001","Main Branch, New Delhi","sunrise@demobank","true"
+"City Demo Bank","000000000002","SAMP0000002","Harbour Branch, Mumbai","oceanmart@citybank","false"

@@ -1,0 +1,80 @@
+@if (!profile()) {
+  <div class="customer-drawer-backdrop no-print is-open" id="profileDrawerBackdrop" (click)="closed.emit()"></div>
+  <aside class="customer-drawer profile-drawer add-drawer is-open no-print" id="profileDrawer" role="dialog" aria-modal="true" aria-labelledby="profileDrawerTitle">
+    <form id="profileAddForm" class="customer-drawer-form profile-drawer-form add-drawer-form" [attr.data-profile-form]="kind()" (submit)="save($event)">
+      <header class="customer-drawer-header">
+        <div><h2 id="profileDrawerTitle">Add a {{ words().title }}</h2><p>{{ words().intro }}</p></div>
+        <button type="button" class="btn-close" aria-label="Close" (click)="closed.emit()"></button>
+      </header>
+      <div class="customer-drawer-body">
+        <div class="customer-import-status" id="profileStatus" role="status" aria-live="polite"></div>
+        <div class="profile-drawer-grid"><ng-container [ngTemplateOutlet]="fields" /></div>
+        <app-csv-import [noun]="words().many" pickTitle="Choose a CSV file to import" [help]="words().help" (template)="template()" (file)="importFile($event)" />
+      </div>
+      <footer class="customer-drawer-footer">
+        <button type="button" class="btn btn-outline-secondary" (click)="closed.emit()">Cancel</button>
+        <button type="submit" class="btn btn-primary" [disabled]="busy()">Add {{ words().button }}</button>
+      </footer>
+    </form>
+  </aside>
+} @else {
+  <div class="customer-drawer-backdrop no-print is-open" id="directoryDrawerBackdrop" (click)="closed.emit()"></div>
+  <aside class="customer-drawer profile-drawer is-open no-print" id="directoryDrawer" role="dialog" aria-modal="true" aria-labelledby="directoryDrawerTitle">
+    <form id="directoryDrawerForm" class="customer-drawer-form" (submit)="save($event)">
+      <header class="customer-drawer-header">
+        <div><h2 id="directoryDrawerTitle">{{ words().edit }}</h2><p id="directoryDrawerIntro">Changes will be saved to {{ kind() }}.csv.</p></div>
+        <button type="button" class="btn-close" aria-label="Close" (click)="closed.emit()"></button>
+      </header>
+      <div class="customer-drawer-body">
+        <div id="directoryDrawerFields" class="profile-drawer-grid"><ng-container [ngTemplateOutlet]="fields" /></div>
+        @if (error()) { <div class="customer-drawer-error" id="directoryDrawerError" role="alert">{{ error() }}</div> }
+      </div>
+      <footer class="customer-drawer-footer">
+        <button type="button" class="btn btn-outline-secondary" (click)="closed.emit()">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="directoryDrawerSubmit" [disabled]="busy()">Save changes</button>
+      </footer>
+    </form>
+  </aside>
+}
+
+<ng-template #fields>
+  @let small = !profile();
+  @if (kind() === 'seller') {
+    @let s = seller();
+    <label class="customer-drawer-field" data-field="name">Business name<input class="form-control" [class.form-control-sm]="small" type="text" name="name" [value]="s?.name ?? ''" placeholder="Enter business name" aria-label="Business name" required autocomplete="off"></label>
+    <label class="customer-drawer-field" data-field="gstin">GSTIN<input class="form-control" [class.form-control-sm]="small" type="text" name="gstin" [value]="s?.gstin ?? ''" placeholder="Enter GSTIN (optional)" aria-label="GSTIN" autocomplete="off"
+      [class.is-invalid]="gstinCheck().status === 'error'" [class.gstin-warn]="gstinCheck().status === 'warn'"
+      [title]="gstinCheck().status === 'error' || gstinCheck().status === 'warn' ? gstinCheck().message : ''" (input)="gstin.set($any($event.target).value)"></label>
+    <label class="customer-drawer-field profile-drawer-wide" data-field="taxMode">Tax type<select class="form-select" name="taxMode" (change)="taxMode.set($any($event.target).value)">
+      @for (m of taxModes; track m[0]) { <option [value]="m[0]" [selected]="m[0] === taxMode()">{{ m[1] }}</option> }
+    </select><small class="form-text" [hidden]="taxMode() !== 'composition'">Your bill is printed as a Bill of Supply with the line "{{ wording }}". You cannot charge GST or sell to another state.</small><small class="form-text" [hidden]="taxMode() !== 'none'">Use No tax with a GSTIN only if everything you sell is exempt from GST. Taxable items need the GST tax type and a tax invoice. Your No tax sales still go into the GSTR-1 exempt and HSN tables.</small><small class="form-text" [hidden]="taxMode() !== 'none' && taxMode() !== 'composition'">If you enter a GSTIN above, it is printed on the bill together with the HSN/SAC codes and your customer's GSTIN: a GST-registered seller's bill of supply must show them.</small></label>
+    <label class="customer-drawer-field profile-drawer-wide" data-field="taxName" [hidden]="taxMode() !== 'own'">Name of your tax or fee<input class="form-control" [class.form-control-sm]="small" type="text" name="taxName" [value]="s?.taxName ?? ''" placeholder="For example Mandi fee" aria-label="Name of your tax or fee" autocomplete="off"></label>
+    <label class="customer-drawer-field profile-drawer-wide" data-field="billTitle" [hidden]="taxMode() === 'gst' || taxMode() === 'composition'">Title printed on the bill<input class="form-control" [class.form-control-sm]="small" type="text" name="billTitle" [value]="s?.billTitle ?? ''" placeholder="For example BILL or Cash memo. With a GSTIN the bill always says Bill of Supply." aria-label="Title printed on the bill" autocomplete="off"></label>
+    <label class="customer-drawer-field" data-field="addr">Address<input class="form-control" [class.form-control-sm]="small" type="text" name="addr" [value]="s?.addr ?? ''" placeholder="Enter business address" aria-label="Address" required autocomplete="off"></label>
+    <label class="customer-drawer-field" data-field="mobile">Mobile<input class="form-control" [class.form-control-sm]="small" type="tel" name="mobile" appContact="phone" [value]="s?.mobile ?? ''" placeholder="Enter mobile number" aria-label="Mobile" autocomplete="off"></label>
+    <label class="customer-drawer-field" data-field="email">Email<input class="form-control" [class.form-control-sm]="small" type="text" inputmode="email" name="email" appContact="email" [value]="s?.email ?? ''" placeholder="Enter email address" aria-label="Email" autocomplete="off"></label>
+    <label class="customer-drawer-field" data-field="state">Seller state<select class="form-select" [class.form-select-sm]="small" name="state" aria-label="Seller state">
+      <option value="" disabled [selected]="!s?.state">Select a state</option>
+      @for (st of states; track st[0]) { <option [value]="st[0]" [selected]="st[0] === s?.state">{{ st[0] }}-{{ st[1] }}</option> }
+    </select></label>
+    <app-picture-field name="logo" label="Logo image" [current]="store.picture(s?.logo ?? '')" />
+    <app-picture-field name="sig" label="Signature image" [current]="store.picture(s?.sig ?? '')" />
+    <label class="customer-drawer-field" data-field="signName">Name shown below signature<input class="form-control" [class.form-control-sm]="small" type="text" name="signName" [value]="s?.signName ?? ''" placeholder="Leave empty to use the business name" aria-label="Name shown below signature" autocomplete="off"></label>
+  } @else if (kind() === 'bank') {
+    @let b = bank();
+    <label class="customer-drawer-field" data-field="bank">Bank name<input class="form-control" [class.form-control-sm]="small" type="text" name="bank" [value]="b?.bank ?? ''" placeholder="Enter bank name" aria-label="Bank name" required autocomplete="off"></label>
+    <label class="customer-drawer-field" data-field="acc">Account number<input class="form-control" [class.form-control-sm]="small" type="text" name="acc" [value]="b?.acc ?? ''" placeholder="Enter account number" aria-label="Account number" autocomplete="off"></label>
+    <label class="customer-drawer-field" data-field="ifsc">IFSC<input class="form-control" [class.form-control-sm]="small" type="text" name="ifsc" [value]="b?.ifsc ?? ''" placeholder="Enter IFSC code" aria-label="IFSC" autocomplete="off"></label>
+    <label class="customer-drawer-field" data-field="branch">Branch<input class="form-control" [class.form-control-sm]="small" type="text" name="branch" [value]="b?.branch ?? ''" placeholder="Enter bank branch" aria-label="Branch" autocomplete="off"></label>
+    <label class="customer-drawer-field" data-field="upi">UPI ID<input class="form-control" [class.form-control-sm]="small" type="text" name="upi" [value]="b?.upi ?? ''" placeholder="Enter UPI ID" aria-label="UPI ID" autocomplete="off"></label>
+    @if (small) {
+      <label class="form-check profile-drawer-check" data-field="qrAmt"><input class="form-check-input" type="checkbox" name="qrAmt" aria-label="Include invoice total in QR"><span class="form-check-label">Include invoice total in QR</span></label>
+    } @else {
+      <div class="form-check mb-3 profile-drawer-check" data-field="qrAmt"><input class="form-check-input" id="profileDrawer-qrAmt" type="checkbox" name="qrAmt" [checked]="b?.qrAmt"><label class="form-check-label" for="profileDrawer-qrAmt">Include invoice total in QR</label></div>
+    }
+  } @else {
+    @let t = set();
+    <label class="customer-drawer-field" data-field="profileName">Set name<input class="form-control" [class.form-control-sm]="small" type="text" name="profileName" [value]="t?.profileName ?? ''" placeholder="Enter a name for this set" aria-label="Set name" required autocomplete="off"></label>
+    <label class="customer-drawer-field profile-drawer-wide" data-field="terms">Terms (one per line)<textarea class="form-control" name="terms" [rows]="small ? 3 : 5" placeholder="Enter one term or condition per line" [attr.aria-label]="small ? 'Terms (one per line)' : null" required [value]="t ? t.terms.join('\n') : ''"></textarea></label>
+  }
+</ng-template>

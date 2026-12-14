@@ -1,0 +1,3 @@
+﻿name,address,phone,email,gstin,active,price_list,contacts,shipping_addresses
+"Asha","12, MG Road","98765 43210","","","no","wholesale","","[{""label"":""Shipping address"",""address"":""Godown 4"",""phone"":"""",""email"":""""}]"
+"'=Formula","Pune","'+91 9876543210","","","no","retail","","[{""label"":""Shop"",""address"":""Lane 2"",""phone"":"""",""email"":""""}]"

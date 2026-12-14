@@ -1,0 +1,3 @@
+﻿payment_id,date,invoice_no,customer_name,amount,mode,reference,note,auto
+"P1","2026-01-01","1","A","10.46","upi","","","yes"
+"P2","2026-01-01","1","A","5.00","other","","",""

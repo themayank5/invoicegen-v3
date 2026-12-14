@@ -1,0 +1,158 @@
+@let c = customer();
+@let i = info();
+<div class="customer-drawer-backdrop no-print is-open" (click)="closed.emit()"></div>
+<aside class="customer-drawer item-detail-drawer customer-detail-drawer is-open no-print" role="dialog" aria-modal="true" aria-labelledby="customerDetailTitle">
+  <div class="customer-drawer-form">
+    <header class="customer-drawer-header">
+      <div>
+        <h2 id="customerDetailTitle">{{ c.name }}
+          <span class="badge align-middle ms-1" [class.text-bg-success]="c.active" [class.text-bg-secondary]="!c.active">{{ c.active ? 'Active' : 'Inactive' }}</span>
+        </h2>
+        <p>{{ c.gstin ? 'GSTIN ' + c.gstin : 'Customer details' }}</p>
+      </div>
+      <button type="button" class="btn-close" aria-label="Close" (click)="closed.emit()"></button>
+    </header>
+    <div class="customer-drawer-body">
+      <div class="cd-actions">
+        <a class="btn btn-sm btn-success" [class.disabled]="!i.whatsapp" [attr.href]="i.whatsapp ? 'https://wa.me/' + i.whatsapp : null" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn btn-sm btn-outline-primary" [class.disabled]="!c.phone" [attr.href]="c.phone ? 'tel:' + tel(c.phone) : null">Call</a>
+        <a class="btn btn-sm btn-outline-primary" [class.disabled]="!c.email" [attr.href]="c.email ? 'mailto:' + c.email : null">Email</a>
+        <button type="button" class="btn btn-sm btn-outline-success" (click)="statement.emit()">Statement</button>
+      </div>
+      @if (i.missing.length) {
+        <div class="alert alert-warning py-2 px-3 small mb-3"><ul class="mb-0 ps-3">@for (note of i.missing; track note) { <li>{{ note }}</li> }</ul></div>
+      }
+
+      <h3 class="item-detail-heading">Contact &amp; tax details</h3>
+      <div class="cd-rows">
+        <div class="cd-row"><span class="cd-label">Phone</span><span class="cd-value">
+          @if (c.phone) { {{ c.phone }} } @else { <span class="text-muted">—</span> }
+          @if (c.phone) {
+            <button type="button" class="copy-btn" [class.is-copied]="copied() === c.phone" [title]="copied() === c.phone ? 'Copied!' : 'Copy'" aria-label="Copy" (click)="copy(c.phone)"><svg width="13" height="13" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M8 2a2 2 0 00-2 2v1H5a2 2 0 00-2 2v9a2 2 0 002 2h7a2 2 0 002-2v-1h1a2 2 0 002-2V6.4a2 2 0 00-.59-1.41l-2.4-2.4A2 2 0 0013.6 2H8zm0 2h5v3a1 1 0 001 1h2v6h-1V9.4a2 2 0 00-.59-1.4L12 5.4A2 2 0 0010.6 5H8V4zM5 7h5v3a1 1 0 001 1h2v6H5V7z"/></svg></button>
+          }
+        </span></div>
+        <div class="cd-row"><span class="cd-label">Email</span><span class="cd-value">
+          @if (c.email) { {{ c.email }} } @else { <span class="text-muted">—</span> }
+          @if (c.email) {
+            <button type="button" class="copy-btn" [class.is-copied]="copied() === c.email" [title]="copied() === c.email ? 'Copied!' : 'Copy'" aria-label="Copy" (click)="copy(c.email)"><svg width="13" height="13" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M8 2a2 2 0 00-2 2v1H5a2 2 0 00-2 2v9a2 2 0 002 2h7a2 2 0 002-2v-1h1a2 2 0 002-2V6.4a2 2 0 00-.59-1.41l-2.4-2.4A2 2 0 0013.6 2H8zm0 2h5v3a1 1 0 001 1h2v6h-1V9.4a2 2 0 00-.59-1.4L12 5.4A2 2 0 0010.6 5H8V4zM5 7h5v3a1 1 0 001 1h2v6H5V7z"/></svg></button>
+          }
+        </span></div>
+        <div class="cd-row"><span class="cd-label">GSTIN</span><span class="cd-value">
+          @if (c.gstin) { {{ c.gstin }} } @else { <span class="text-muted">—</span> }
+          @if (c.gstin) {
+            <button type="button" class="copy-btn" [class.is-copied]="copied() === c.gstin" [title]="copied() === c.gstin ? 'Copied!' : 'Copy'" aria-label="Copy" (click)="copy(c.gstin)"><svg width="13" height="13" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M8 2a2 2 0 00-2 2v1H5a2 2 0 00-2 2v9a2 2 0 002 2h7a2 2 0 002-2v-1h1a2 2 0 002-2V6.4a2 2 0 00-.59-1.41l-2.4-2.4A2 2 0 0013.6 2H8zm0 2h5v3a1 1 0 001 1h2v6h-1V9.4a2 2 0 00-.59-1.4L12 5.4A2 2 0 0010.6 5H8V4zM5 7h5v3a1 1 0 001 1h2v6H5V7z"/></svg></button>
+          }
+        </span></div>
+        @if (c.gstin) {
+          <div class="cd-row"><span class="cd-label">GSTIN check</span><span class="cd-value"><div class="gstin-check-block"><app-gstin-status [value]="c.gstin" /></div></span></div>
+        }
+        @if (i.gstin.pan) {
+        <div class="cd-row"><span class="cd-label">PAN</span><span class="cd-value">
+          @if (i.gstin.pan) { {{ i.gstin.pan }} } @else { <span class="text-muted">—</span> }
+          @if (i.gstin.pan) {
+            <button type="button" class="copy-btn" [class.is-copied]="copied() === i.gstin.pan" [title]="copied() === i.gstin.pan ? 'Copied!' : 'Copy'" aria-label="Copy" (click)="copy(i.gstin.pan)"><svg width="13" height="13" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M8 2a2 2 0 00-2 2v1H5a2 2 0 00-2 2v9a2 2 0 002 2h7a2 2 0 002-2v-1h1a2 2 0 002-2V6.4a2 2 0 00-.59-1.41l-2.4-2.4A2 2 0 0013.6 2H8zm0 2h5v3a1 1 0 001 1h2v6h-1V9.4a2 2 0 00-.59-1.4L12 5.4A2 2 0 0010.6 5H8V4zM5 7h5v3a1 1 0 001 1h2v6H5V7z"/></svg></button>
+          }
+        </span></div>
+        }
+        @if (i.gstin.holderType) {
+        <div class="cd-row"><span class="cd-label">Registered as</span><span class="cd-value">
+          @if (i.gstin.holderType) { {{ i.gstin.holderType }} } @else { <span class="text-muted">—</span> }
+        </span></div>
+        }
+        <div class="cd-row"><span class="cd-label">State</span><span class="cd-value">
+          @if (i.state) { {{ i.state }} } @else { <span class="text-muted">—</span> }
+        </span></div>
+        <div class="cd-row"><span class="cd-label">Tax on invoices</span><span class="cd-value">
+          @if (i.tax) { {{ i.tax }} } @else { <span class="text-muted">—</span> }
+        </span></div>
+        <div class="cd-row"><span class="cd-label">Billing address</span><span class="cd-value" style="white-space: pre-line">{{ c.billing }}
+          <button type="button" class="copy-btn" [class.is-copied]="copied() === c.billing" title="Copy" aria-label="Copy" (click)="copy(c.billing)"><svg width="13" height="13" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M8 2a2 2 0 00-2 2v1H5a2 2 0 00-2 2v9a2 2 0 002 2h7a2 2 0 002-2v-1h1a2 2 0 002-2V6.4a2 2 0 00-.59-1.41l-2.4-2.4A2 2 0 0013.6 2H8zm0 2h5v3a1 1 0 001 1h2v6h-1V9.4a2 2 0 00-.59-1.4L12 5.4A2 2 0 0010.6 5H8V4zM5 7h5v3a1 1 0 001 1h2v6H5V7z"/></svg></button>
+        </span></div>
+      </div>
+
+      <h3 class="item-detail-heading">Other contacts</h3>
+      @for (p of c.contacts; track $index) {
+        <div class="cd-list-item">
+          <div><strong>{{ p.name || 'Unnamed contact' }}</strong>@if (p.role) { <span class="text-muted"> · {{ p.role }}</span> }</div>
+          <div class="cd-list-sub">
+            @if (p.phone || p.email) { {{ p.phone }}{{ p.phone && p.email ? ' · ' : '' }}{{ p.email }} } @else { <span class="text-muted">No phone or email</span> }
+          </div>
+          <div class="cd-list-actions">
+            @if (wa(p.phone); as number) { <a class="btn btn-sm btn-outline-success py-0" [href]="'https://wa.me/' + number" target="_blank" rel="noopener">WhatsApp</a> }
+            @if (p.phone) { <a class="btn btn-sm btn-outline-primary py-0" [href]="'tel:' + tel(p.phone)">Call</a> }
+            @if (p.email) { <a class="btn btn-sm btn-outline-primary py-0" [href]="'mailto:' + p.email">Email</a> }
+          </div>
+        </div>
+      } @empty {
+        <p class="text-muted small">No extra contacts. Add them with Edit.</p>
+      }
+      <h3 class="item-detail-heading">Shipping addresses</h3>
+      @for (a of c.shippingAddresses; track $index) {
+        <div class="cd-list-item">
+          <div><strong>{{ a.label || 'Address ' + ($index + 1) }}</strong></div>
+          <div class="cd-list-sub" style="white-space: pre-line">{{ a.address }}</div>
+          @if (a.phone || a.email) { <div class="cd-list-sub">{{ a.phone }}{{ a.phone && a.email ? ' · ' : '' }}{{ a.email }}</div> }
+        </div>
+      } @empty {
+        <p class="text-muted small">No saved shipping addresses. Add them with Edit.</p>
+      }
+
+      <h3 class="item-detail-heading">Billing summary</h3>
+      <div class="item-detail-grid">
+        <div class="item-detail-cell"><span>Total billed</span><strong>{{ i.saved ? money(i.total) : '—' }}</strong><small class="text-muted">{{ i.saved ? i.saved + (i.saved === 1 ? ' invoice' : ' invoices') : 'No saved invoices' }}</small></div>
+        <div class="item-detail-cell"><span>Average invoice</span><strong>{{ i.saved ? money(i.total / i.saved) : '—' }}</strong></div>
+        <div class="item-detail-cell"><span>Customer since</span><strong>{{ i.first ? date(i.first) : '—' }}</strong><small class="text-muted">{{ i.first ? ago(i.first) : '' }}</small></div>
+        <div class="item-detail-cell"><span>Last invoice</span><strong>{{ i.last ? date(i.last) : '—' }}</strong><small class="text-muted">{{ i.last ? ago(i.last) : '' }}</small></div>
+        <div class="item-detail-cell"><span>GST collected</span><strong>{{ i.saved ? money(i.gst) : '—' }}</strong></div>
+        <div class="item-detail-cell"><span>Drafts</span><strong>{{ i.drafts }}</strong><small class="text-muted">{{ i.drafts ? 'Not counted in totals' : '' }}</small></div>
+        <div class="item-detail-cell"><span>Received</span><strong>{{ i.saved ? money(i.received) : '—' }}</strong><small class="text-muted">{{ i.saved ? i.receivedPercent + '% of billed' : '' }}</small></div>
+        <div class="item-detail-cell"><span>Money owed</span>
+          <strong>@if (i.saved) { <span [class.text-danger]="i.owed > 0" [class.text-success]="!(i.owed > 0)">{{ money(i.owed) }}</span> } @else { — }</strong>
+          @if (i.saved) {
+            <small class="text-muted">{{ i.overdue ? i.overdue + ' overdue · ' : '' }}<button type="button" class="btn btn-link btn-sm p-0 align-baseline" (click)="statement.emit()">View statement</button></small>
+          }
+        </div>
+      </div>
+
+      <h3 class="item-detail-heading">Invoice history</h3>
+      @if (i.history.length) {
+        <table class="table table-sm item-detail-table">
+          <thead><tr><th>Invoice</th><th>Date</th><th class="text-end">Amount</th><th>Status</th><th></th></tr></thead>
+          <tbody>
+            @for (r of i.history.slice(0, 10); track $index) {
+              <tr>
+                <td>@if (r.status === 'draft') { <span class="badge text-bg-warning">Draft</span> } @else { {{ r.invoiceNo }} }</td>
+                <td>{{ r.invoiceDate ? date(r.invoiceDate) : '—' }}</td>
+                <td class="text-end">{{ money(r.total) }}</td>
+                <td><span class="badge" [class]="status[r.status][1]">{{ status[r.status][0] }}</span></td>
+                <td class="text-end"><button type="button" class="btn btn-sm btn-outline-primary py-0" (click)="view.emit(r)">View</button></td>
+              </tr>
+            }
+          </tbody>
+        </table>
+        @if (i.history.length > 10) { <p class="text-muted small">Showing the latest 10 of {{ i.history.length }} invoices.</p> }
+      } @else {
+        <p class="text-muted small">No invoices for this customer yet.</p>
+      }
+
+      <h3 class="item-detail-heading">Top items bought</h3>
+      @if (i.items.length) {
+        <table class="table table-sm item-detail-table">
+          <thead><tr><th>Item</th><th class="text-end">Qty</th><th class="text-end">Amount</th></tr></thead>
+          <tbody>
+            @for (item of i.items.slice(0, 5); track item.name) {
+              <tr><td>{{ item.name }}</td><td class="text-end">{{ qty(item.qty) }} {{ item.unit }}</td><td class="text-end">{{ money(item.amount) }}</td></tr>
+            }
+          </tbody>
+        </table>
+        <p class="text-muted small">{{ i.items.length }} different item{{ i.items.length === 1 ? '' : 's' }} bought in total.</p>
+      } @else {
+        <p class="text-muted small">No items billed to this customer yet.</p>
+      }
+    </div>
+    <footer class="customer-drawer-footer">
+      <button type="button" class="btn btn-outline-secondary" (click)="edit.emit()">Edit customer</button>
+      <button type="button" class="btn btn-primary" (click)="invoice.emit()">New invoice for this customer</button>
+    </footer>
+  </div>
+</aside>

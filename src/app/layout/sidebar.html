@@ -1,0 +1,198 @@
+<aside class="sidebar no-print" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <path d="M7 8h10M7 12h10M7 16h6" stroke="#fff" stroke-width="2.2" stroke-linecap="round" />
+        </svg>
+      </div>
+      <div>
+        <div class="brand-name">InvoiceGen</div>
+        <div class="brand-sub">Get Free GST Invoice</div>
+      </div>
+    </div>
+
+    <div class="sidebar-scroll">
+    <div class="sidebar-section-label">Workspace</div>
+    <nav class="sidebar-nav" aria-label="Workspace pages">
+      <a class="nav-item" routerLink="/dashboard" routerLinkActive="active" ariaCurrentWhenActive="page" id="nav-home" (click)="navigated.emit()">
+        <svg class="nav-icon-svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path d="M3 3h6v6H3V3zm8 0h6v4h-6V3zM3 11h6v6H3v-6zm8-2h6v8h-6V9z" />
+        </svg>
+        Dashboard
+      </a>
+      <a class="nav-item" routerLink="/generate" routerLinkActive="active" ariaCurrentWhenActive="page" id="nav-generate" (click)="navigated.emit()">
+        <svg class="nav-icon-svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path d="M3 2h14a1 1 0 011 1v14a1 1 0 01-1 1H3a1 1 0 01-1-1V3a1 1 0 011-1zm2 3v2h10V5H5zm0 4v2h10V9H5zm0 4v2h6v-2H5z" />
+        </svg>
+        Generate Invoice
+      </a>
+      <a class="nav-item" routerLink="/invoices" routerLinkActive="active" ariaCurrentWhenActive="page" id="nav-invoice-archive" (click)="navigated.emit()">
+        <svg class="nav-icon-svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path d="M3 2h14a1 1 0 011 1v3H2V3a1 1 0 011-1zm-1 5h16v10a1 1 0 01-1 1H3a1 1 0 01-1-1V7zm5 3v2h6v-2H7z" />
+        </svg>
+        View All Invoices
+      </a>
+      <div>
+        <button class="nav-item d-flex" type="button" id="nav-reports-menu" (click)="toggleMenu('reports')" [attr.aria-expanded]="openMenu() === 'reports'" aria-controls="reportsSubmenu">
+          <svg class="nav-icon-svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path d="M3 3a1 1 0 011 1v12h13a1 1 0 110 2H3a1 1 0 01-1-1V4a1 1 0 011-1zm4 7a1 1 0 011 1v3a1 1 0 11-2 0v-3a1 1 0 011-1zm4-4a1 1 0 011 1v7a1 1 0 11-2 0V7a1 1 0 011-1zm4 2a1 1 0 011 1v5a1 1 0 11-2 0V9a1 1 0 011-1z" />
+          </svg>
+          <span class="text-nowrap">Reports &amp; GST</span>
+          <svg class="ms-auto" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" />
+          </svg>
+        </button>
+        <div class="collapse ms-3 border-start border-secondary ps-2" id="reportsSubmenu" [class.show]="openMenu() === 'reports'">
+          <a class="nav-item" routerLink="/reports" routerLinkActive="active" ariaCurrentWhenActive="page" id="nav-reports" (click)="navigated.emit()">
+            <svg class="nav-icon-svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M3 3a1 1 0 011 1v12h13a1 1 0 110 2H3a1 1 0 01-1-1V4a1 1 0 011-1zm4 7a1 1 0 011 1v3a1 1 0 11-2 0v-3a1 1 0 011-1zm4-4a1 1 0 011 1v7a1 1 0 11-2 0V7a1 1 0 011-1zm4 2a1 1 0 011 1v5a1 1 0 11-2 0V9a1 1 0 011-1z" />
+            </svg>
+            Reports
+          </a>
+          <a class="nav-item" routerLink="/gst-return" routerLinkActive="active" ariaCurrentWhenActive="page" id="nav-gstr" (click)="navigated.emit()">
+            <svg class="nav-icon-svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M4 2h8l5 5v11a1 1 0 01-1 1H4a1 1 0 01-1-1V3a1 1 0 011-1zm7 1.5V8h4.5L11 3.5zM6 11v1.6h8V11H6zm0 3.4V16h5v-1.6H6z" />
+            </svg>
+            GST Return
+          </a>
+        </div>
+      </div>
+      <div class="sidebar-group-label">Customer &amp; Item Management</div>
+      <a class="nav-item" routerLink="/customers" routerLinkActive="active" ariaCurrentWhenActive="page" id="nav-customer-directory" (click)="navigated.emit()">
+        <svg class="nav-icon-svg" viewBox="0 0 20 20" fill="currentColor">
+          <path d="M7 2a3 3 0 100 6 3 3 0 000-6zM1 16a6 6 0 1112 0v2H1v-2zm14-8a2.5 2.5 0 100-5 2.5 2.5 0 000 5zm1.5 2c-.9 0-1.73.25-2.43.68A7.9 7.9 0 0116 16v2h3v-2a6 6 0 00-2.5-6z" />
+        </svg>
+        Customer Details
+      </a>
+      <a class="nav-item" routerLink="/items" routerLinkActive="active" ariaCurrentWhenActive="page" id="nav-item-directory" (click)="navigated.emit()">
+        <svg class="nav-icon-svg" viewBox="0 0 20 20" fill="currentColor">
+          <path d="M3 2h14a1 1 0 011 1v14a1 1 0 01-1 1H3a1 1 0 01-1-1V3a1 1 0 011-1zm2 3v2h10V5H5zm0 4v2h10V9H5zm0 4v2h6v-2H5z" />
+        </svg>
+        Item Details
+      </a>
+      <div class="sidebar-group-label">Buying &amp; Spending</div>
+      <div>
+        <button class="nav-item d-flex" type="button" id="nav-purchases-menu" (click)="toggleMenu('purchases')" [attr.aria-expanded]="openMenu() === 'purchases'" aria-controls="purchasesSubmenu">
+          <svg class="nav-icon-svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path d="M3 3a1 1 0 000 2h1.2l1.7 8.1A2 2 0 007.9 15H15a1 1 0 100-2H7.9l-.2-1H15a1 1 0 00.97-.76l1.5-6A1 1 0 0016.5 4H6.2l-.25-1.2A1 1 0 005 2H3zm5 14.5a1.5 1.5 0 103 0 1.5 1.5 0 00-3 0zm6 0a1.5 1.5 0 103 0 1.5 1.5 0 00-3 0z" />
+          </svg>
+          <span class="text-nowrap">Purchases &amp; Expenses</span>
+          <svg class="ms-auto" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" />
+          </svg>
+        </button>
+        <div class="collapse ms-3 border-start border-secondary ps-2" id="purchasesSubmenu" [class.show]="openMenu() === 'purchases'">
+          <a class="nav-item" routerLink="/purchases" routerLinkActive="active" ariaCurrentWhenActive="page" id="nav-purchases" (click)="navigated.emit()">
+            <svg class="nav-icon-svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M3 3a1 1 0 000 2h1.2l1.7 8.1A2 2 0 007.9 15H15a1 1 0 100-2H7.9l-.2-1H15a1 1 0 00.97-.76l1.5-6A1 1 0 0016.5 4H6.2l-.25-1.2A1 1 0 005 2H3zm5 14.5a1.5 1.5 0 103 0 1.5 1.5 0 00-3 0zm6 0a1.5 1.5 0 103 0 1.5 1.5 0 00-3 0z" />
+            </svg>
+            Purchase Bills
+          </a>
+          <a class="nav-item" routerLink="/suppliers" routerLinkActive="active" ariaCurrentWhenActive="page" id="nav-suppliers" (click)="navigated.emit()">
+            <svg class="nav-icon-svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M2 6.5 10 2l8 4.5V8H2V6.5zM3 9h2v6H3V9zm4 0h2v6H7V9zm4 0h2v6h-2V9zm4 0h2v6h-2V9zM2 16h16v2H2v-2z" />
+            </svg>
+            Suppliers
+          </a>
+          <a class="nav-item" routerLink="/expenses" routerLinkActive="active" ariaCurrentWhenActive="page" id="nav-expenses" (click)="navigated.emit()">
+            <svg class="nav-icon-svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M4 2h12a1 1 0 011 1v15l-2.5-1.5L12 18l-2-1.5L8 18l-2.5-1.5L3 18V3a1 1 0 011-1zm2 4v2h8V6H6zm0 4v2h5v-2H6z" />
+            </svg>
+            Expenses
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="sidebar-section-label">Settings</div>
+    <nav class="sidebar-nav sidebar-settings-nav" aria-label="Settings">
+      <a class="nav-item" routerLink="/setup" routerLinkActive="active" ariaCurrentWhenActive="page" id="nav-setup" (click)="navigated.emit()">
+        <svg class="nav-icon-svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path d="M3 17h14v-2H3v2zm2-4h2V7H5v6zm4 0h2V3H9v10zm4 0h2V9h-2v4z" />
+        </svg>
+        Business &amp; Invoice Setup
+      </a>
+      <a class="nav-item" routerLink="/templates" routerLinkActive="active" ariaCurrentWhenActive="page" id="nav-invoice-templates" (click)="navigated.emit()">
+        <svg class="nav-icon-svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path d="M3 3a1 1 0 011-1h5a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1V3zm9 0a1 1 0 011-1h3a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1V3zM3 13a1 1 0 011-1h5a1 1 0 011 1v4a1 1 0 01-1 1H4a1 1 0 01-1-1v-4zm9-4a1 1 0 011-1h3a1 1 0 011 1v8a1 1 0 01-1 1h-3a1 1 0 01-1-1V9z" />
+        </svg>
+        Invoice Templates
+      </a>
+      <a class="nav-item" routerLink="/backup" routerLinkActive="active" ariaCurrentWhenActive="page" id="nav-backup" (click)="navigated.emit()">
+        <svg class="nav-icon-svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path d="M10 2a1 1 0 011 1v8.59l2.3-2.3a1 1 0 011.4 1.42l-4 4a1 1 0 01-1.4 0l-4-4a1 1 0 111.4-1.42L9 11.59V3a1 1 0 011-1zM4 15a1 1 0 011 1v1h10v-1a1 1 0 112 0v1a2 2 0 01-2 2H5a2 2 0 01-2-2v-1a1 1 0 011-1z" />
+        </svg>
+        Backup &amp; Restore
+      </a>
+      <a class="nav-item" routerLink="/trash" routerLinkActive="active" ariaCurrentWhenActive="page" id="nav-trash" (click)="navigated.emit()">
+        <svg class="nav-icon-svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path fill-rule="evenodd" d="M9 2a1 1 0 00-.89.55L7.38 4H4a1 1 0 100 2h1v10a2 2 0 002 2h6a2 2 0 002-2V6h1a1 1 0 100-2h-3.38l-.73-1.45A1 1 0 0011 2H9zM8 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm4-1a1 1 0 00-1 1v6a1 1 0 102 0V8a1 1 0 00-1-1z" clip-rule="evenodd" />
+        </svg>
+        Trash
+        @if (trash.count()) {
+          <span class="nav-badge">{{ trash.count() }}</span>
+        }
+      </a>
+    </nav>
+    <!-- on a phone these stand in for the top bar buttons -->
+    <div class="sidebar-settings">
+      <div class="sidebar-mobile-links">
+        <a class="sidebar-mobile-link" href="guide/index.html?guide=1" target="_blank" rel="noopener">How to use</a>
+        @if (pwa.canInstall()) { <button type="button" class="sidebar-mobile-link" (click)="pwa.install()">Install app</button> }
+        @if (pwa.installed()) { <button type="button" class="sidebar-mobile-link" (click)="pwa.refresh()">↻ Refresh</button> }
+      </div>
+    </div>
+
+    </div>
+
+    <div class="sidebar-actions">
+      <div class="dropdown sidebar-db-dropdown">
+        <button class="action-btn action-secondary sidebar-db-toggle dropdown-toggle" id="btnDatabaseMenu" type="button" [class.is-connected]="database.connected()"
+          [class.show]="databaseMenuOpen()" [attr.aria-expanded]="databaseMenuOpen()" [attr.title]="database.folderName() || null"
+          (click)="databaseMenuOpen.set(!databaseMenuOpen()); $event.stopPropagation()">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path d="M10 2 2 6v2h16V6l-8-4zm-6 7v7H2v2h16v-2h-2V9h-2v7h-3V9H9v7H6V9H4z" />
+          </svg>
+          Database
+          <span class="db-state" id="dbStateLabel"><span id="dbStateText">{{ database.connected() ? 'Connected' : 'Not connected' }}</span></span>
+        </button>
+        <ul class="dropdown-menu sidebar-db-menu" [class.show]="databaseMenuOpen()" aria-labelledby="btnDatabaseMenu">
+          <li>
+            <button class="dropdown-item db-item-connect" id="btnConnectAllCsv" type="button" [disabled]="database.connected()" [class.is-current]="database.connected()" (click)="ask('help')">
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path d="M10 2 2 6v2h16V6l-8-4zm-6 7v7H2v2h16v-2h-2V9h-2v7h-3V9H9v7H6V9H4z" />
+              </svg>
+              <span id="dbConnectLabel">{{ database.connected() ? 'Database' : 'Connect Database' }}</span>
+              @if (database.connected()) {
+                <span class="db-item-badge db-badge-ok" id="dbConnectBadge">
+                  <svg width="12" height="12" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10.5 4 4 8-9" /></svg>
+                  Connected
+                </span>
+              }
+            </button>
+          </li>
+          <li>
+            <button class="dropdown-item db-item-disconnect" id="btnDisconnectDatabase" type="button" [disabled]="!database.connected()" (click)="ask('disconnect')">
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path d="M8 3a1 1 0 011-1h2a1 1 0 011 1v1h3a1 1 0 110 2h-1v9a3 3 0 01-3 3H8a3 3 0 01-3-3V6H4a1 1 0 110-2h4V3zm2 1h0v0zm-3 2v9a1 1 0 001 1h3a1 1 0 001-1V6H7zm2 2a1 1 0 012 0v5a1 1 0 11-2 0V8z" />
+              </svg>
+              <span id="dbDisconnectLabel">{{ database.connected() ? 'Disconnect Database' : 'Database' }}</span>
+              @if (!database.connected()) { <span class="db-item-badge db-badge-off" id="dbDisconnectBadge">Not connected</span> }
+            </button>
+          </li>
+          <li>
+            <button class="dropdown-item db-item-clear" id="btnClearBrowserData" type="button" title="Testing only: forget everything this browser keeps for the app" (click)="clearBrowserData()">
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path d="M10 3a7 7 0 106.3 4h-2.4A5 5 0 1110 5v3l5-4-5-4v3z" />
+              </svg>
+              <span>Clear browser data (testing)</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+</aside>
+
+@if (dialog(); as open) {
+  @defer (on immediate) { <app-database-dialogs [open]="open" (closed)="dialog.set(null)" /> }
+}

@@ -1,0 +1,66 @@
+/* Bootstrap 5 does the layout and components (see angular.json). Only what it lacks is here. */
+:root { --bs-body-font-family: Inter, 'Noto Sans Devanagari', system-ui, sans-serif; --bs-body-color: #1e293b; --bs-link-color-rgb: 29, 78, 216; --bs-primary: #2563eb; --bs-primary-rgb: 37, 99, 235; }
+html[lang="hi"] body { line-height: 1.75; }
+h1, h2, h3 { color: #0f172a; }
+
+.btn-primary { --bs-btn-bg: #2563eb; --bs-btn-border-color: #2563eb; --bs-btn-hover-bg: #1d4ed8; --bs-btn-hover-border-color: #1d4ed8; --bs-btn-active-bg: #1e40af; --bs-btn-active-border-color: #1e40af; }
+.btn-outline-primary { --bs-btn-color: #2563eb; --bs-btn-border-color: #2563eb; --bs-btn-hover-bg: #2563eb; --bs-btn-hover-border-color: #2563eb; --bs-btn-active-bg: #1d4ed8; --bs-btn-active-border-color: #1d4ed8; }
+
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 12px; top: 12px; z-index: 1100; background: #fff; padding: 8px 12px; }
+.fill { background: #fef08a; color: #713f12; padding: 0 3px; border-radius: 3px; }
+.draft-bar { background: #fef3c7; color: #78350f; }
+.brand-logo { border-radius: 8px; }
+h2[id], section[id] { scroll-margin-top: 84px; }
+
+/* the policy and information pages */
+.narrow { max-width: 780px; }
+.page h2 { font-size: 1.4rem; margin: 2.5rem 0 .75rem; }
+.page h3 { font-size: 1.05rem; margin: 1.5rem 0 .4rem; }
+.page .card h2 { margin-top: 0; }
+.page li { margin-bottom: .35rem; }
+.price { font-size: 2.2rem; font-weight: 700; color: #0f172a; }
+
+/* the home page */
+.lp-hero { background: linear-gradient(135deg, #eff6ff 0%, #fff 55%, #ecfeff 100%); }
+.lp-band { background: #f1f5f9; }
+.lp-section-title { font-size: 1.85rem; font-weight: 800; }
+.lp-tick { display: inline-grid; place-items: center; flex: none; width: 20px; height: 20px; border-radius: 50%; background: #dcfce7; color: #15803d; font-size: 12px; font-weight: 800; }
+.lp-icon { display: inline-grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: #dbeafe; color: #2563eb; }
+.lp-num { display: inline-grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: #2563eb; color: #fff; font-weight: 800; box-shadow: 0 6px 16px rgba(37, 99, 235, .35); }
+.lp-num-small { width: 32px; height: 32px; font-size: .9rem; }
+.lp-card { transition: transform .15s, box-shadow .15s; }
+.lp-card:hover { transform: translateY(-4px); box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .1); }
+.lp-cta { background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 55%, #0ea5e9 100%); }
+.lp-cta h2 { color: #fff; }
+.lp-recommended { --bs-card-bg: #f4f7fe; }
+
+/* the drawing of an invoice beside the headline */
+.lp-mockup { max-width: 28rem; }
+.lp-dots span { display: inline-block; width: 11px; height: 11px; margin-right: 6px; border-radius: 50%; background: #cbd5e1; }
+.lp-bar { height: 8px; border-radius: 4px; background: #e2e8f0; }
+.lp-lines { display: grid; grid-template-columns: 1fr 44px 84px; gap: 8px; }
+.lp-stamp { position: absolute; top: 48%; left: 50%; transform: translate(-50%, -50%) rotate(-24deg); padding: 2px 22px; border: 5px solid #16a34a; border-radius: 12px; color: #16a34a; opacity: .18; font-size: 64px; font-weight: 900; letter-spacing: .08em; pointer-events: none; }
+.lp-qr { flex: none; width: 54px; height: 54px; border-radius: 8px; border: 3px solid #0f172a; background: conic-gradient(#0f172a 25%, #fff 0 50%, #0f172a 0 75%, #fff 0) 0 0 / 12px 12px; }
+
+/* "Get started": a line down the left on a phone, down the middle with the steps on alternate sides on wider screens */
+.lp-timeline li { position: relative; padding: 0 0 2rem 56px; }
+.lp-timeline li::before { content: ''; position: absolute; left: 19px; top: 40px; bottom: 0; width: 3px; background: rgba(37, 99, 235, .4); }
+.lp-timeline li:last-child::before { display: none; }
+.lp-timeline .lp-num { position: absolute; left: 0; top: 0; }
+
+.site-footer { background: #0f172a; color: #cbd5e1; font-size: .92rem; }
+.site-footer h2 { color: #fff; font-size: .95rem; font-weight: 700; }
+.site-footer a { display: block; color: #cbd5e1; text-decoration: none; padding: 3px 0; }
+.site-footer a:hover { color: #fff; }
+
+@media (min-width: 768px) {
+  .lp-timeline li { width: 50%; padding: 0 36px 2rem 0; text-align: right; }
+  .lp-timeline li:nth-child(even) { margin-left: 50%; padding: 0 0 2rem 36px; text-align: left; }
+  .lp-timeline li::before { left: auto; right: -1.5px; }
+  .lp-timeline li:nth-child(even)::before { left: -1.5px; right: auto; }
+  .lp-timeline .lp-num { left: auto; right: -20px; }
+  .lp-timeline li:nth-child(even) .lp-num { left: -20px; right: auto; }
+}
+@media (max-width: 640px) { .lp-stamp { font-size: 46px; } }
+@media (prefers-reduced-motion: reduce) { .lp-card { transition: none; } }

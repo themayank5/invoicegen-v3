@@ -1,0 +1,142 @@
+<main id="dashboardPage">
+  <div class="dashboard-page-body">
+  <section class="dashboard-card">
+  @if (!database.data()) {
+    <div class="alert alert-info" role="status">Connect your data folder with the <strong>Database</strong> button to see your customers.</div>
+  } @else {
+    <div class="kpi-grid">
+      @for (card of cards(); track card.label) {
+        @if (card.filter) {
+          <button type="button" class="kpi-card is-clickable" [class]="card.color" [class.is-selected]="filter() === card.filter" (click)="filter.set(card.filter)">
+            <span class="kpi-label">{{ card.label }}</span><span class="kpi-value">{{ card.value }}</span><span class="kpi-sub">{{ card.sub }}</span>
+          </button>
+        } @else {
+          <div class="kpi-card" [class]="card.color">
+            <span class="kpi-label">{{ card.label }}</span><span class="kpi-value">{{ card.value }}</span><span class="kpi-sub">{{ card.sub }}</span>
+          </div>
+        }
+      }
+    </div>
+
+    <div class="customer-directory-heading">
+      <strong>Customer list</strong>
+      <div class="customer-directory-tools">
+        <select class="form-select form-select-sm customer-filter-select" aria-label="Filter customers" (change)="filter.set($any($event.target).value)">
+          @for (f of filters; track f[0]) { <option [value]="f[0]" [selected]="f[0] === filter()">{{ f[1] }}</option> }
+        </select>
+        <div class="directory-search-control">
+          <input class="form-control form-control-sm directory-search" type="search" placeholder="Search customers…"
+            aria-label="Search customers" [value]="search()" (input)="search.set($any($event.target).value)">
+          <svg class="directory-search-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"></circle><path d="m10.5 10.5 3 3"></path></svg>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm add-drawer-open" (click)="open.set({ view: 'add' })">+ Add customer</button>
+      </div>
+    </div>
+
+    @if (selected().size) {
+      <div class="bulk-bar" role="region" aria-label="Bulk actions">
+        <span class="bulk-count"><strong>{{ selected().size }}</strong> selected</span>
+        <button type="button" class="btn btn-sm btn-success" (click)="whatsapp()">Share on WhatsApp</button>
+        <button type="button" class="btn btn-sm btn-outline-primary" (click)="exportSelected()">Export CSV</button>
+        <button type="button" class="btn btn-sm btn-outline-success" (click)="markSelected(true)">Mark active</button>
+        <button type="button" class="btn btn-sm btn-outline-secondary" (click)="markSelected(false)">Mark inactive</button>
+        <button type="button" class="btn btn-sm btn-outline-danger" (click)="removeSelected()">Delete</button>
+        <button type="button" class="btn btn-sm btn-link" (click)="clearSelection()">Clear selection</button>
+      </div>
+    }
+
+    <div class="customer-directory-table-wrap">
+      <table appMobileCards class="table table-sm table-striped table-hover table-bordered align-middle customer-directory-table customer-select-table">
+        <thead class="table-light">
+          <tr>
+            <th scope="col" class="item-select-cell">
+              <div class="item-select-wrap">
+                <input class="form-check-input" type="checkbox" aria-label="Select all customers on this page" [checked]="allPageSelected()"
+                  [disabled]="!pageRows().length" (change)="selectPage($any($event.target).checked)"><span>#</span>
+              </div>
+            </th>
+            @for (col of columns; track col[0]) {
+              <th scope="col" [class]="col[2]" [attr.aria-sort]="sort().key === col[0] ? (sort().dir === 'asc' ? 'ascending' : 'descending') : 'none'">
+                <button type="button" class="sort-header" [class.is-sorted]="sort().key === col[0]" (click)="sortBy(col[0])">
+                  {{ col[1] }}<span class="sort-icon" aria-hidden="true">{{ sort().key === col[0] ? (sort().dir === 'asc' ? '▲' : '▼') : '⇅' }}</span>
+                </button>
+              </th>
+            }
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of pageRows(); track row.index) {
+            @let c = row.customer;
+            <tr [class.item-inactive-row]="!row.enabled" [class.item-selected-row]="selected().has(c)">
+              <th scope="row" class="item-select-cell directory-row-number">
+                <div class="item-select-wrap">
+                  <input class="form-check-input" type="checkbox" [attr.aria-label]="'Select ' + c.name" [checked]="selected().has(c)"
+                    (change)="select(c, $any($event.target).checked)"><span>{{ row.index + 1 }}</span>
+                </div>
+              </th>
+              <td>
+                <button type="button" class="item-name-link" title="View customer details" (click)="open.set({ view: 'detail', customer: c })">{{ c.name }}</button>
+                @if (c.priceList === 'wholesale') { &ngsp;<span class="badge text-bg-info" title="Billed at wholesale rates">Wholesale</span> }
+              </td>
+              <td>{{ c.billing }}</td>
+              <td class="cust-phone-cell">
+                @if (row.noPhone) { <span class="badge text-bg-warning" title="No phone number – cannot be reached on WhatsApp">Missing</span> } @else { {{ c.phone }} }
+              </td>
+              <td>{{ c.email }}</td>
+              <td>
+                @if (row.noGstin) { <span class="badge text-bg-light border" title="No GSTIN – billed as an unregistered customer">Missing</span> }
+                @else { {{ c.gstin }} <app-gstin-status variant="badge" [value]="c.gstin" /> }
+              </td>
+              <td class="text-end">{{ row.count ? money(row.total) : '—' }}</td>
+              <td class="text-end cust-owed-cell">
+                @if (row.count) {
+                  @if (row.owed > 0) {
+                    <b class="pay-due">{{ money(row.owed) }}</b>
+                    @if (row.overdue) { <span class="due-tag is-overdue">{{ row.overdue }} overdue</span> }
+                  } @else {
+                    <span class="text-success fw-semibold">Nil</span>
+                  }
+                  <button type="button" class="cust-statement-link" [attr.aria-label]="'Statement for ' + c.name" title="All invoices and payments, with the running balance" (click)="open.set({ view: 'statement', customer: c })">Statement</button>
+                } @else { — }
+              </td>
+              <td class="text-center">{{ row.count }}</td>
+              <td>{{ row.last ? date(row.last) : '—' }}</td>
+              <td class="text-center">
+                <div class="form-check form-switch item-status-switch">
+                  <input class="form-check-input" type="checkbox" role="switch" [checked]="row.enabled" [attr.aria-label]="'Active: ' + c.name"
+                    [title]="row.enabled ? 'Active – shown in the invoice customer list' : 'Inactive – hidden from the invoice customer list'" (change)="toggle(c, $event)">
+                </div>
+              </td>
+              <td class="directory-row-actions">
+                <button type="button" class="btn btn-sm btn-outline-primary" [attr.aria-label]="'Edit ' + c.name" (click)="open.set({ view: 'edit', customer: c })">Edit</button>
+                <button type="button" class="btn btn-sm btn-outline-danger" [attr.aria-label]="'Delete ' + c.name" (click)="remove(row)">Delete</button>
+              </td>
+            </tr>
+          } @empty {
+            <tr><td colspan="12" class="customer-directory-empty">{{ search() || filter() !== 'all' ? 'No customers match your search or filter.' : 'No customers added or imported yet.' }}</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <app-pager [total]="filtered().length" [(page)]="page" [(pageSize)]="pageSize" />
+
+    <!-- as in the original, only the Add drawer sits inside the card (and takes its styles) -->
+    @if (open()?.view === 'add') {
+      <app-customer-drawer (closed)="open.set(null)" (saved)="onSaved($event)" (template)="template()" (importFile)="importFile($event)" />
+    }
+  }
+  </section>
+  </div>
+
+    @switch (open()?.view) {
+      @case ('edit') { <app-customer-drawer [customer]="current()" (closed)="open.set(null)" (saved)="onSaved($event)" /> }
+      @case ('detail') {
+        <app-customer-detail [customer]="current()!" (closed)="open.set(null)"
+          (edit)="open.set({ view: 'edit', customer: current()! })" (statement)="open.set({ view: 'statement', customer: current()! })" (invoice)="startInvoice(current()!)" (view)="viewInvoice($event)" />
+      }
+      @case ('statement') { <app-customer-statement [customer]="current()!" (closed)="open.set(null)" /> }
+      @case ('whatsapp') { <app-whatsapp-dialog [customers]="recipients()" (closed)="open.set(null)" /> }
+    }
+</main>

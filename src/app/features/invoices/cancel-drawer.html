@@ -1,0 +1,55 @@
+@let r = record();
+@let word = note();
+<div class="customer-drawer-backdrop no-print is-open" (click)="closed.emit()"></div>
+<aside class="customer-drawer credit-note-drawer cancel-invoice-drawer is-open no-print" id="cancelInvoiceDrawer" role="dialog" aria-modal="true" aria-labelledby="cancelInvoiceTitle">
+  <form id="cancelInvoiceForm" class="customer-drawer-form" novalidate (submit)="save($event)">
+    <header class="customer-drawer-header">
+      <div>
+        <h2 id="cancelInvoiceTitle">Cancel {{ word || 'invoice' }} {{ r.invoiceNo }}</h2>
+        <p id="cancelInvoiceIntro">{{ r.customerName || 'No customer' }} · {{ date(r.invoiceDate) }} · {{ money(r.total) }}{{ word ? ' · against ' + against() : '' }}</p>
+      </div>
+      <button type="button" class="btn-close" aria-label="Close" (click)="closed.emit()"></button>
+    </header>
+    <div class="customer-drawer-body" id="cancelInvoiceBody">
+      @if (notes().length) {
+        <div class="cancel-block is-stop"><b>This invoice cannot be cancelled.</b> It has credit or debit note{{ notes().length === 1 ? '' : 's' }} {{ noteNumbers() }}. Delete {{ notes().length === 1 ? 'it' : 'them' }} first (Credit Notes or Debit Notes tab), or keep the invoice.</div>
+      } @else {
+        <div class="cancel-block">
+          <b>What happens</b>
+          <ul>
+            <li>The number <b>{{ r.invoiceNo }}</b> stays in your series, marked <b>CANCELLED</b>. It is never used again.</li>
+            <li>It is left out of sales, GST, money owed and the customer's statement.</li>
+            @if (word) {
+              <li>Invoice <b>{{ against() }}</b> goes back to the amount it had without this {{ word }}.</li>
+              @if (r.status === 'creditnote' && $any(r.snapshot).creditNote?.restock) { <li>The goods it put back in stock are taken out of stock again.</li> }
+              <li>You can restore it later if you cancel it by mistake.</li>
+            } @else {
+              <li>The items on it go back into stock.</li>
+              <li>You can restore it later if you cancel it by mistake (its payments come back too).</li>
+            }
+          </ul>
+        </div>
+        @if (!word) {
+          @if (paid().length) {
+            <div class="cancel-block is-warn"><b>Payments recorded on this invoice ({{ money(paidTotal()) }}) will be removed:</b><ul>@for (p of paid(); track p.id) { <li>{{ money(p.amount) }} · {{ date(p.date) }} · {{ modeLabel(p.mode) }}{{ p.reference ? ' · Ref. ' + p.reference : '' }}</li> }</ul>Return this money to the customer if you received it.</div>
+          }
+          @if (creditTotal()) {
+            <div class="cancel-block"><b>{{ money(creditTotal()) }}</b> of customer credit used on this invoice goes back to {{ r.customerName || 'the customer' }}'s credit.</div>
+          }
+          <div class="cancel-block is-gst">If this invoice was already sent to the customer or reported in GSTR-1, issue a <button type="button" class="btn btn-link p-0 align-baseline" (click)="toNote.emit(r)">credit note</button> for the full amount instead.</div>
+        }
+        <div class="profile-drawer-grid">
+          <label class="customer-drawer-field" style="grid-column: 1 / -1">Reason<select class="form-select" (change)="reason.set($any($event.target).value)">
+            @for (x of reasons(); track x) { <option [selected]="x === reason()">{{ x }}</option> }
+          </select></label>
+          <label class="customer-drawer-field" style="grid-column: 1 / -1">Note <small class="text-muted">(optional)</small><input class="form-control" maxlength="200" autocomplete="off" [value]="detail()" (input)="detail.set($any($event.target).value)"></label>
+        </div>
+        @if (error()) { <div class="customer-drawer-error" role="alert">{{ error() }}</div> }
+      }
+    </div>
+    <footer class="customer-drawer-footer">
+      <button type="button" class="btn btn-outline-secondary" (click)="closed.emit()">Keep invoice</button>
+      @if (!notes().length) { <button type="submit" class="btn btn-danger" id="cancelInvoiceSubmit" [disabled]="busy()">Cancel {{ word || 'invoice' }}</button> }
+    </footer>
+  </form>
+</aside>

@@ -1,0 +1,36 @@
+<div class="customer-drawer-backdrop no-print is-open" id="statementDrawerBackdrop" (click)="closed.emit()"></div>
+<aside class="customer-drawer statement-drawer is-open no-print" id="statementDrawer" role="dialog" aria-modal="true" aria-labelledby="supplierDocTitle">
+  <div class="customer-drawer-form">
+    <header class="customer-drawer-header">
+      <div>
+        <h2 id="supplierDocTitle">{{ doc()?.title }}</h2>
+        <p>{{ doc()?.intro }}</p>
+      </div>
+      <button type="button" class="btn-close" aria-label="Close" (click)="closed.emit()"></button>
+    </header>
+    <div class="customer-drawer-body">
+      @if (doc()?.period) {
+        <div class="statement-controls">
+          <label class="statement-period"><span>Period</span>
+            <select class="form-select form-select-sm" (change)="pickRange($any($event.target).value)">
+              @for (r of ranges; track r[0]) { <option [value]="r[0]" [selected]="r[0] === range()">{{ r[1] }}</option> }
+            </select>
+          </label>
+          @if (range() === 'custom') {
+            <div class="statement-custom">
+              <input type="date" class="form-control form-control-sm" aria-label="From date" [value]="from()" [max]="to()" (change)="from.set($any($event.target).value)">
+              <span>to</span>
+              <input type="date" class="form-control form-control-sm" aria-label="To date" [value]="to()" [min]="from()" (change)="to.set($any($event.target).value)">
+            </div>
+          }
+        </div>
+      }
+      <div #paper class="statement-paper" [innerHTML]="safeHtml()"></div>
+    </div>
+    <footer class="customer-drawer-footer">
+      <button type="button" class="btn btn-outline-secondary" (click)="closed.emit()">Close</button>
+      <button type="button" class="btn btn-outline-primary" [disabled]="busy()" (click)="send('download')">Download PDF</button>
+      <button type="button" class="btn btn-success" [disabled]="busy()" (click)="send('share')">Share PDF</button>
+    </footer>
+  </div>
+</aside>

@@ -1,0 +1,36 @@
+<section class="container narrow page py-5">
+  <h1 class="fw-bold mb-3">Terms of Service</h1>
+  <p class="small text-secondary">Last updated: {{ info.updated }}</p>
+  <p>These terms are an agreement between you and <app-fill [v]="info.company" /> for using {{ info.product }}. By creating an account you accept them.</p>
+
+  <h2>1. The service</h2>
+  <p>{{ info.product }} is software for making invoices and keeping business records. It runs in your browser and saves records in a folder on your computer. It is not an accounting, tax or legal adviser and it does not file returns for you.</p>
+
+  <h2>2. Your account</h2>
+  <p>You must be at least 18 and give correct details. Keep your login private and tell us if someone else has used it.</p>
+
+  <h2>3. Your data and your duties</h2>
+  <ul>
+    <li>Your records belong to you.</li>
+    <li>You must keep backups. We hold no copy and cannot recover lost files.</li>
+    <li>You must check GST rates, HSN codes, amounts and returns before using them. Ask your chartered accountant when unsure.</li>
+  </ul>
+
+  <h2>4. Plans and payment</h2>
+  <p>A free trial lasts <app-fill [v]="info.trialDays" /> days. Paid plans are billed in advance, monthly or yearly. Prices are on the <a routerLink="/pricing">Pricing</a> page. If a price changes, the new price applies from your next renewal and we will tell you first. Refunds follow our <a routerLink="/refund">Refund &amp; Cancellation Policy</a>.</p>
+
+  <h2>5. Fair use</h2>
+  <p>Do not use the service for anything unlawful, including false invoices. Do not copy, resell or break the software or try to get past its plan checks.</p>
+
+  <h2>6. Changes and availability</h2>
+  <p>We may improve or change features. We try to keep the service available but cannot promise it will never stop or be free of errors.</p>
+
+  <h2>7. Limit of liability</h2>
+  <p>As far as the law allows, we are not liable for indirect loss, lost profit, lost data, or tax penalties or interest. Our total liability is limited to what you paid us in the 12 months before the claim.</p>
+
+  <h2>8. Ending</h2>
+  <p>You may stop at any time. We may suspend an account that breaks these terms. After a plan ends you can still view and export your records.</p>
+
+  <h2>9. Law and disputes</h2>
+  <p>Indian law applies. Courts at <app-fill [v]="info.city" /> have jurisdiction. Please first contact our <a routerLink="/contact" fragment="grievance">Grievance Officer</a>.</p>
+</section>

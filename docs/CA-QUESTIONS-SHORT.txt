@@ -1,0 +1,81 @@
+INVOICEGEN - SHORT LIST OF QUESTIONS THAT STILL NEED A CA (OR LAWYER)
+Everything else in the original checklist was answered from government sources: see docs/CA-ANSWERS-RESEARCHED.txt.
+These are the questions where the sources were silent, conflicting, or need a professional's judgement. Write the CA's answer under each one.
+
+--------------- MUST ANSWER BEFORE REAL USERS (return and invoice accuracy) ---------------
+
+1. TABLE 13 (documents issued). If invoice numbers have a gap that the app never saved, is it right to report the gap as "cancelled"? Should a bill of supply series, credit notes and debit notes each have their own row?
+   CA answer:
+
+2. TABLE 12 (HSN summary). Are credit notes subtracted and debit notes added to the HSN totals? Can a code total go below zero? Does the portal want the B2B and B2C split exactly as the GST Offline Tool writes it?
+   CA answer:
+
+3. TABLE 8. For goods listed in the exemption Notification 10/2025-CT(Rate), is the supply reported under "Exempted" or "Nil rated"? (And petrol, diesel, alcohol under "Non-GST".)
+   CA answer:
+
+4. WHICH TABLES DO THE FIRST CLIENTS NEED? Besides ordinary B2B, B2CL, B2CS, notes and HSN: exports, SEZ, deemed exports, reverse-charge sales, advances (Table 11), and amendments (Table 9A, Table 10)? We can build only what the first clients need.
+   CA answer:
+
+5. WRONG INVOICE ALREADY FILED. For a B2B invoice with a wrong GSTIN, place of supply, or HSN: do you amend it in Table 9A of the next GSTR-1, or issue a credit note and a fresh invoice? (We say "ask your accountant" today.)
+   CA answer:
+
+6. CANCEL VS CREDIT NOTE. If an invoice was already sent to the buyer but is not yet in any filed GSTR-1, do you accept "cancel", or do you want a credit note in every such case?
+   CA answer:
+
+7. LATE-ISSUED INVOICE. For an invoice dated in a month whose GSTR-1 is already filed but issued late, which return carries it and what is the risk?
+   CA answer:
+
+8. CREDIT NOTE TO A BUYER WITHOUT GSTIN. Since 1 Oct 2025 the tax cut needs proof that the tax was not passed on. What evidence do you want kept (refund proof, cash memo, other)?
+   CA answer:
+
+9. STOCK TRANSFER between two GSTINs of the same owner. Do we bill it as an ordinary B2B invoice in this app, or does it need its own document?
+   CA answer:
+
+10. RATE CHANGE OF 22 SEP 2025. How do we treat advances received before that date, or goods supplied before it but invoiced after? (We want to allow the old 12% and 28% only with a typed reason.)
+   CA answer:
+
+11. 0% LINES AND MIXED BILLS. Is a line taxed at 0% (not exempt) still a taxable supply that needs a tax invoice? For a bill with goods and services, which copy labels apply? Does the Rs 50,000 test for buyer details use the invoice total including tax?
+   CA answer:
+
+12. UTGST. Confirm which states print "UTGST" instead of "SGST", especially Jammu and Kashmir.
+   CA answer:
+
+13. RECEIPT VOUCHER. For an advance on GOODS, is a receipt voucher still needed after Notification 66/2017? (Service advances need one.)
+   CA answer:
+
+14. E-WAY BILL. (a) Which state limits apply for the first clients' states today (West Bengal is Rs 50,000 intra-state from 1 June 2026; others reported at Rs 1 lakh)? (b) Please upload our e-way JSON and the 4, 6 and 8 digit HSN codes on the real portal and report what it accepts and the exact version message. (c) How often do clients ship by delivery challan, stock transfer or job work?
+   CA answer:
+
+15. GST OFFLINE TOOL. Please try "Generate File" on another PC or as the CA's own login and tell us whether a JSON appears. On our PC it produced nothing (even as administrator). If it fails everywhere, do you want the app to write the portal JSON itself?
+   CA answer:
+
+--------------- ANSWER BEFORE WE BUILD THE CREDIT SIDE OF GSTR-3B ---------------
+
+16. TABLE 3.1 LOCK. Is Table 3.1 (a) to (e) of GSTR-3B actually non-editable for the periods since July 2025 on the live portal? (Table 3.2 is proven locked from November 2025.)
+   CA answer:
+
+17. RULE 37 INTEREST. From which date does interest run on a Rule 37 reversal, at what rate?
+   CA answer:
+
+18. BLOCKED CREDIT. Please confirm the current wording of section 17(5)(d) and (i) after the Finance Act 2025.
+   CA answer:
+
+19. COMMON CREDIT (Rule 42/43). Only if the app will compute it: which inputs count as exclusive and which as common for a grocery trader?
+   CA answer:
+
+20. RETURNED GOODS. Which document does a registered buyer send with returned goods, and in which month is the credit reduced? (We believe the supplier issues the credit note and the buyer reverses credit.)
+   CA answer:
+
+--------------- RECORDS, PRIVACY, TERMS (CA and lawyer) ---------------
+
+21. RULE 56/57. Is a signed print of the electronic records, plus the CSV files and PDFs, enough for the "digital signature" authentication for a small trader? Does keeping records in the user's personal Google Drive raise any issue?
+   CA answer:
+
+22. DPDP ACT. Does our "no business data on our server" model keep us out of the processor role? Is startup relief under section 17(3) notified? Please check the penalty table. (Duties start 13 May 2027.)
+   LAWYER answer:
+
+23. TERMS OF USE. Please draft the terms: not tax advice, user's duty to verify before filing, liability cap, backup and password responsibility, subscription and refund, governing law, and the GST invoice for our own subscription.
+   LAWYER answer:
+
+24. PROFIT AND LOSS (optional). Is a "management estimate, not books of account" note enough, or must cost follow actual purchase cost?
+   CA answer:

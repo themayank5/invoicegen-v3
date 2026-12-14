@@ -1,0 +1,81 @@
+GST RESEARCH REPORT for InvoiceGen (rules checked 10 Dec 2026). Items B1-B8, C13, C18. No files written.
+
+SUMMARY (where the app is WRONG or incomplete)
+1. B2 is PARTLY WRONG. Since 1 Oct 2025 the proviso to s.34(2) (Finance (No.7) Act 2025, s.126) bars any cut in output tax if (i) a registered buyer has not reversed the ITC on the note, or (ii) for others, the tax incidence was passed on. The app nets B2C notes with no condition at all.
+2. B1 is PARTLY WRONG. s.34(2) has a hard deadline, 30 November after the financial year of the supply (or the annual return date, if earlier). The app has no limit. Today (10 Dec 2026) the deadline for FY 2025-26 invoices has already passed (30 Nov 2026).
+3. B4 is PARTLY WRONG. After filing, errors in earlier invoices are corrected by amending them (Tables 9A and 10), which can be done until the same 30 November. A credit note is only for the s.34(1) grounds: excess value or tax, goods returned, deficiency. The app has no amendment tables.
+4. B7 is UNCLEAR and probably PARTLY WRONG. No official text on gaps in Table 13 was found. Counting an unexplained gap as "cancelled" matches commonly seen practice, but it is not stated officially.
+5. C18 is PARTLY WRONG. GSTR-1A exists and is live (optional, same period only). It sits between GSTR-1 filing and GSTR-3B filing, and an unfiled GSTR-1A saved before 3B blocks 3B. The app has no support and gives no hint about it.
+
+-----------------------------------------------------------
+B1. Credit note time limit (s.34)
+1. VERDICT: PARTLY WRONG.
+2. RULE: s.34(2) CGST Act. A registered person must declare the credit note in the return for the month it is issued, and not later than 30 November following the end of the financial year of the original supply, or the date of the annual return, whichever is earlier (30 Nov, Finance Act 2022, w.e.f. 1 Oct 2022; earlier it was September). After that date the credit note cannot reduce output tax. The buyer's side: for a registered recipient, the ITC attributable to the note must be reversed, or the supplier gets no reduction (proviso (i), from 1 Oct 2025). Rule 53(1A) lists the contents. Serial number is up to 16 characters, unique for the FY. Section 34(1) wording was extended to post-supply discounts under s.15(3)(b) by Finance Act 2026 s.154, w.e.f. 1 Nov 2026. The text of that clause was seen only through a CBIC footnote.
+3. SOURCE (opened): https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/acts/2017_CGST_act/active/chapter7/section34_v1.00.html and https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/rules/cgst_rules/active/chapter6/rule53_v1.00.html . The GST portal FAQ also confirms the 30 Nov cut-off: https://tutorial.gst.gov.in/userguide/returns/GSTR_1.htm .
+4. CONFIDENCE: HIGH.
+5. BETTER: when the note date is after 30 Nov following the invoice's FY (or after the annual return date, which the app cannot know), warn "this note will not reduce your tax". Do not just block, because the document may still be valid. Show the deadline on the note screen.
+6. STILL NEEDS A CA: no for the date. Yes only for: does the buyer-reversal condition apply to notes for FY 2017-18 to 2024-25? A GSTAT ruling reportedly held it applies only from 1 Oct 2025. This is a commentary-level source.
+
+B2. Credit note to a customer without a GSTIN
+1. VERDICT: PARTLY WRONG.
+2. RULE: s.34(2) proviso (ii). No reduction in output tax if the incidence of tax on that supply has been passed on to any other person. This is the proviso as substituted from 1 Oct 2025 for non-registered buyers. In practice a B2C buyer paid the tax, so the supplier should show the tax was returned to the buyer, usually by refunding or settling net of the note. The law does not mention a "reason" field. Rule 53(1A)(f) still requires the buyer's name, address, delivery address, and state name and code on the note. Notes to unregistered buyers are allowed. How a refund counts as "not passed on" is not settled in any source found.
+3. SOURCE: the s.34 page above (HIGH for the text). Commentary: https://taxguru.in/goods-and-service-tax/supplier-reduce-output-tax-liability-credit-note-recipient-unregistered.html (sources conflict on the practical test).
+4. CONFIDENCE: HIGH for the text, LOW for the practical test.
+5. BETTER: when a note is made to a buyer without a GSTIN, ask "Was the tax amount refunded or credited to the buyer?" and keep a yes/no and a note. If no, warn that the tax is not reduced. Also add the delivery address, state name and state code (Rule 53(1A)(f)) to the printed note.
+6. STILL NEEDS A CA: yes. Question: "For a credit note to an unregistered buyer, what evidence do you want kept to show the tax was not passed on (refund proof, cash memo, other)?"
+
+B3. Cancelling an invoice
+1. VERDICT: CORRECT (guidance is sound), but incomplete.
+2. RULE: The Act and Rules have no provision to "cancel" a tax invoice. Practice: before the invoice is in a filed GSTR-1, remove or delete it (the GSTR-1 FAQ says invoices uploaded can be edited or deleted any number of times until GSTR-1 is submitted). After GSTR-1 is filed, correct it by amendment in Table 9A (and Table 10 for B2C others) or by a credit note, and the original stays. For an e-invoice, cancellation on the IRP is allowed within 24 hours (from Tally commentary only). No rule bars cancellation after payment or after N days. Whether the buyer has already claimed ITC matters: the buyer's GSTR-2B/IMS will show it, so ask them to reject it.
+3. SOURCE: https://tutorial.gst.gov.in/userguide/returns/GSTR_1.htm (opened, official, for deleting before submission). Rest: commentary https://www.taxsutra.com/article-print-preview/96550 and https://tallysolutions.com/gst/how-to-cancel-e-invoice-in-gst/ (the "after filing, issue a credit note" view is practitioner opinion, not statute).
+4. CONFIDENCE: MEDIUM.
+5. BETTER: keep the current message. Add that a cancel is only safe if the supply never happened and the invoice has not yet reached the buyer's return; otherwise use a credit note or an amendment (see B4).
+6. STILL NEEDS A CA: yes. Question: "Do you accept 'cancel' for an invoice already sent to the buyer but not yet reported in GSTR-1, or do you want a credit note in every such case?"
+
+B4. Correcting a mistake after filing
+1. VERDICT: PARTLY WRONG (the credit-note-only advice is too narrow).
+2. RULE: s.37(3): errors in outward-supply details already furnished must be corrected in the return for the period in which they are found, with tax and interest if short, and no correction is allowed after 30 Nov following the FY, or the annual return date if earlier. Tables: 9A amends B2B, B2C-large and export invoices of earlier periods; 9B reports credit and debit notes issued now; 9C amends notes already reported; 10 amends B2C-others (Table 7) entries. You pay tax only on the differential. The portal says that for B2C-large and B2C-others you cannot change the Place of Supply by amendment. GSTR-1A: for the SAME period only, recipient GSTIN cannot be changed there (it can only be changed in a later period's GSTR-1). An invoice can be amended any number of times before the GSTR-1 for that period is submitted, but the FAQ says it can be filed once. Wrong GSTIN: amend in 9A of the next return. Wrong value or tax rate that is the supplier's error: a credit note under s.34(1) is also valid ("erroneously declared a higher value or rate" is a listed ground in the CBIC flyer, an older flyer, though). Wrong HSN with no tax change: amend (table 12 summary is re-reported) rather than a note. Wrong place of supply for B2C-large: no amendment is possible, so credit note and fresh invoice is the route.
+3. SOURCE: https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/acts/2017_CGST_act/active/chapter9/section37_v1.00.html (opened), https://tutorial.gst.gov.in/userguide/returns/Creation_of_Outward_Supplies_Return_in_GSTR-1.htm and https://tutorial.gst.gov.in/userguide/returns/FAQs_Creation_of_Outward_Supplies_Return_in_GSTR-1A.htm (opened).
+4. CONFIDENCE: HIGH for the tables and time limit. MEDIUM for the exact route per error type (the portal pages do not give a decision list).
+5. BETTER: the locked-month message should say "For a wrong GSTIN, HSN, place of supply or value in an invoice already filed, ask your CA to amend it in the next GSTR-1 (Table 9A or 10). Use a credit note only when the amount of tax really falls." Add a "needs amendment" flag the user can export as a note.
+6. STILL NEEDS A CA: yes. Question: "For a B2B invoice with wrong place of supply or wrong GSTIN already filed, do you amend in 9A or issue a credit note and a fresh invoice?" The sources do not settle B2B place of supply.
+
+B5. "I have filed this month" lock
+Not in scope (not asked). Skipped.
+
+B6. Debit notes
+Not in my required list (B1-B4, B7, B8 plus C13, C18 only). Skipped.
+
+B7. Missing numbers in Table 13
+1. VERDICT: UNCLEAR (probably acceptable but not officially supported).
+2. RULE: The form (CGST Rules Part B, GSTR-1 Table 13) has columns Nature of document, Sr. No. From, To, Total number, Cancelled, Net issued. Table 13 became mandatory (cannot be left blank) from the May 2025 return period when any B2B or B2C supply is reported. The official text read does not say how skipped numbers are counted. Practitioner view: Total number = the whole range from first to last, Cancelled includes unused or voided numbers, Net issued = Total minus Cancelled. Credit notes, debit notes and other documents each have their own row (document nature). Series that restart or differ are listed per series.
+3. SOURCE: form text in https://cbic-gst.gov.in/pdf/01072020_CGST-Rules-2017-Part-B-Forms.pdf (opened, 2020 consolidated form) and the portal advisory https://tutorial.gst.gov.in/downloads/news/updated_advisory_hsn_table12_25042025.pdf (opened). No primary text found on gaps. Practitioner article: https://kestra.io/blueprints/gst-invoice-series-audit .
+4. CONFIDENCE: LOW.
+5. BETTER: keep it, but make the warning say "These numbers were never saved. Confirm each one was spoiled or never issued. Report them as cancelled only if you will keep the paper or screen proof." Never invent a number.
+6. STILL NEEDS A CA: yes. Question: "How do you want gaps in the invoice series reported in Table 13: cancelled, or a note kept in the file?"
+
+B8. Notes in a later month than the invoice
+1. VERDICT: CORRECT.
+2. RULE: the credit or debit note is reported in the GSTR-1 for the month in which the note is issued (note date), not the month of the invoice. The portal check: the note date must be before the end of the tax period. A note against a previous-year invoice is reported in the return for the month it is issued, provided the date is within the 30 Nov limit (B1). Note numbers must be unique per FY.
+3. SOURCE: https://tutorial.gst.gov.in/userguide/returns/GSTR_1.htm and https://tutorial.gst.gov.in/userguide/returns/Creation_of_Outward_Supplies_Return_in_GSTR-1.htm (both opened). Statute s.34(2) above.
+4. CONFIDENCE: HIGH.
+5. BETTER: when the note date is after the original invoice's FY and after the 30 Nov deadline, show the B1 warning.
+6. STILL NEEDS A CA: no.
+
+C13. Tables the app does not prepare (9A, 9C, 10, 11, 14, 15, exports, SEZ)
+1. VERDICT: CORRECT as a disclosure, but incomplete.
+2. RULE: those tables exist as described: 9A, 9B, 9C amendments and notes; 10 amends B2C-others; 11 advances (including amendments); the form also has 6 (exports, SEZ, deemed exports). Amendments are required to correct earlier-period errors, so the missing 9A and 10 matter for B4. The e-commerce tables are not part of the offline form text opened here.
+3. SOURCE: https://tutorial.gst.gov.in/userguide/returns/Creation_of_Outward_Supplies_Return_in_GSTR-1.htm and form PDF above (opened).
+4. CONFIDENCE: HIGH for the table meanings.
+5. BETTER: add an "Errors in earlier months? Your CA amends them in Tables 9A and 10" line on the page. This is likely the first gap real users hit.
+6. STILL NEEDS A CA: yes. Question: "Which of exports/SEZ, advances (Table 11), 9A and 10 amendments do the first clients need before launch?" This is a business question for the CA.
+
+C18. GSTR-1A
+1. VERDICT: PARTLY WRONG (the app says nothing, but GSTR-1A is in force and has a defined role).
+2. RULE: GSTR-1A is an optional online form on the portal. It lets a taxpayer add missed supply records, amend records already in that period's GSTR-1, and add debit or credit notes, for the SAME tax period only. Monthly filers: it opens on the later of the 11th of the next month and the actual GSTR-1 filing date, and stays open until GSTR-3B for that period is filed. Quarterly filers: opens on the later of the 13th after the quarter and the GSTR-1 filing date, until the quarter's GSTR-3B. It can be filed once per period, has no due date, and no nil GSTR-1A is possible. A saved but unfiled GSTR-1A blocks GSTR-3B. Recipient GSTIN cannot be changed in it. Earlier periods are amended in a later GSTR-1 within the s.37(3) limit. The GSTR-3B liability lock-in from July 2025 is why it is used (see the GSTN advisory listed on mahagst.gov.in, not read in full).
+3. SOURCE: https://tutorial.gst.gov.in/userguide/returns/FAQs_Creation_of_Outward_Supplies_Return_in_GSTR-1A.htm (opened, official).
+4. CONFIDENCE: HIGH.
+5. BETTER: no need to build it (portal only, optional). Add a note: "A mistake in this month's GSTR-1? Your CA can fix it in GSTR-1A before GSTR-3B is filed." Optionally mark filed-GSTR-1 months so the user knows 3B is next.
+6. STILL NEEDS A CA: no.
+
+DATA NOTE: the CBIC credit note flyer (cbic-gst.gov.in e-flier) still says "September"; it is out of date and was not relied on. The GST portal FAQ also quotes "30 September" for credit notes in one place, which conflicts with the Act text (30 November, amended w.e.f. 1 Oct 2022). Use the Act.

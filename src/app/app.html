@@ -1,0 +1,56 @@
+<app-sidebar (navigated)="closeSidebar()" [attr.inert]="covered() ? '' : null" />
+
+<div class="sidebar-backdrop no-print" (click)="closeSidebar()"></div>
+
+<div class="main-wrapper" [attr.inert]="covered() ? '' : null">
+  <header class="topbar no-print">
+    <div class="topbar-left">
+      <button type="button" class="sidebar-toggle no-print" aria-label="Open menu" aria-controls="sidebar"
+        [attr.aria-expanded]="sidebarOpen()" (click)="toggleSidebar()">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+      </button>
+      <h1 id="topbarTitle" class="topbar-title text-dark">{{ page().heading }}</h1>
+      <p id="topbarIntro" class="topbar-intro">{{ page().intro }}</p>
+    </div>
+
+    <div class="setting-row topbar-setting topbar-lang-setting">
+      <label class="setting-label" for="langSelect">Language</label>
+      <select id="langSelect" class="setting-select" title="Language" (change)="language.choose($any($event.target).value)">
+        @for (l of languages; track l[0]) { <option [value]="l[0]" [selected]="l[0] === language.code()">{{ l[1] }}</option> }
+      </select>
+      <a class="btn btn-sm btn-outline-secondary topbar-guide-link" href="guide/index.html?guide=1" target="_blank" rel="noopener" title="Open the guide: how to install the app and connect your data folder">How to use</a>
+      @if (pwa.canInstall()) {
+        <button type="button" class="btn btn-sm btn-outline-primary topbar-install-btn" title="Install InvoiceGen as an app with a desktop icon. It also opens without internet." (click)="pwa.install()">Install app</button>
+      }
+      @if (pwa.installed()) {
+        <button type="button" class="btn btn-sm btn-outline-secondary topbar-refresh-btn" title="Reload the app and get the latest version (same as pressing F5)" [disabled]="pwa.refreshing()" (click)="pwa.refresh()">{{ pwa.refreshing() ? 'Refreshing…' : '↻ Refresh' }}</button>
+      }
+    </div>
+  </header>
+
+  @if (backup.reminder() && !page().url.startsWith('/backup')) {
+    <div class="backup-reminder no-print" role="alert">
+      <span>{{ backup.reminder() }}</span>
+      <span class="backup-reminder-actions">
+        <button type="button" class="btn btn-sm btn-light" [disabled]="backup.busy()" (click)="backUpNow()">Back up now</button>&ngsp;
+        <button type="button" class="btn btn-sm btn-link" (click)="backup.remindTomorrow()">Remind me tomorrow</button>
+      </span>
+    </div>
+  }
+
+  @defer (on idle) { <app-auto-backup-notice [onBackupPage]="page().url.startsWith('/backup')" /> }
+
+  @defer (when sample()) { <app-sample-banner /> }
+
+  <div style="display: contents" [class.no-print]="printer.job()">
+    <router-outlet />
+  </div>
+  @defer (when !!printer.job()) { <app-print-area /> }
+</div>
+
+@defer (when !!onboarding.step()) { <app-welcome-window /> }
+@if (locked()) {
+  @defer (on immediate) { <app-database-gate /> }
+}
+<app-confirm-dialog />
+<app-toasts />

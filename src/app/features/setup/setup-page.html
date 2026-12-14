@@ -1,0 +1,69 @@
+<main id="dashboardPage">
+  <div class="dashboard-page-body" id="edBody">
+  <section class="dashboard-card">
+  <div class="archive-tabs setup-tabs" role="tablist" aria-label="Business and invoice setup">
+    @for (t of tabs; track t[0]) {
+      <button type="button" class="archive-tab" role="tab" [class.is-active]="current() === t[0]" [attr.aria-selected]="current() === t[0]" (click)="show(t[0])">{{ t[1] }}</button>
+    }
+  </div>
+  @if (!database.data()) {
+    <div class="alert alert-info" role="status">Connect your data folder with the <strong>Database</strong> button to see your setup.</div>
+  } @else if (!kind()) {
+    <app-invoice-details />
+  } @else {
+    <div class="customer-directory-heading profile-list-heading"><strong>Saved {{ plural() }}</strong><button type="button" class="btn btn-primary btn-sm" (click)="open.set({ profile: null })">+ Add {{ single() }}</button></div>
+    <div class="customer-directory-table-wrap profile-table-wrap">
+      @for (k of [kind()]; track k) {
+        <table appMobileCards [class]="'table table-sm table-striped table-hover table-bordered align-middle customer-directory-table profile-directory-table profile-' + k + '-table'">
+          <thead class="table-light">
+            <tr>
+              <th scope="col">#</th>
+              @for (col of columns(); track col[0]) {
+                <th scope="col" [attr.aria-sort]="sort().key === col[0] ? (sort().dir === 'asc' ? 'ascending' : 'descending') : 'none'">
+                  <button type="button" class="sort-header" [class.is-sorted]="sort().key === col[0]" (click)="sortBy(col[0])">{{ col[1] }}<span class="sort-icon" aria-hidden="true">{{ sort().key === col[0] ? (sort().dir === 'asc' ? '▲' : '▼') : '⇅' }}</span></button>
+                </th>
+              }
+              @if (k === 'terms') { <th colspan="2">Terms</th> }
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of pageRows(); track row.profile) {
+              @let p = row.profile;
+              @let on = active() === row.index;
+              <tr [class.profile-active-row]="on">
+                <th scope="row" class="directory-row-number">{{ row.index + 1 }}</th>
+                @if (k === 'seller') {
+                  <td>{{ p.name }}<div><span [class]="'tax-badge is-' + badge(p).mode">{{ badge(p).text }}</span></div></td>
+                  <td>{{ p.gstin }}</td><td>{{ p.addr }}</td><td>{{ p.mobile }}</td><td>{{ p.email }}</td><td>{{ p.state }}</td><td>{{ p.logo ? 'Set' : '' }}</td><td>{{ p.sig ? 'Set' : '' }}</td>
+                } @else if (k === 'bank') {
+                  <td>{{ p.bank }}</td><td>{{ p.acc }}</td><td>{{ p.ifsc }}</td><td>{{ p.branch }}</td><td>{{ p.upi }}</td><td>{{ p.qrAmt ? 'Yes' : 'No' }}</td>
+                } @else {
+                  <td>{{ p.profileName }}</td><td colspan="2">@for (term of p.terms; track $index) {@if (!$first) {<br>}{{ $index + 1 }}. {{ term }}}</td>
+                }
+                <td class="directory-row-actions">
+                  <button type="button" class="btn btn-sm" [class]="on ? 'btn-success profile-active-btn' : 'btn-outline-primary'" [disabled]="on" [attr.aria-pressed]="on ? 'true' : null" (click)="use(p)">{{ on ? '✓ Active' : 'Use' }}</button>
+                  <button type="button" class="btn btn-sm btn-outline-secondary" (click)="open.set({ profile: p })">Edit</button>
+                  <button type="button" class="btn btn-sm btn-outline-danger" (click)="remove(p)">Delete</button>
+                </td>
+              </tr>
+            } @empty {
+              <tr><td [attr.colspan]="k === 'bank' ? 8 : k === 'seller' ? 10 : 5" class="customer-directory-empty">No {{ plural() }} saved yet.</td></tr>
+            }
+          </tbody>
+        </table>
+      }
+    </div>
+    <app-pager [total]="list().length" [(page)]="page" [(pageSize)]="pageSize" />
+  }
+  <!-- as in the original, only the Add drawer sits inside the card (and takes its styles) -->
+  @if (open(); as drawer) {
+    @if (!drawer.profile) { <app-profile-drawer [kind]="kind()!" (closed)="open.set(null)" (saved)="onSaved($event)" /> }
+  }
+  </section>
+  </div>
+</main>
+
+@if (open(); as drawer) {
+  @if (drawer.profile) { <app-profile-drawer [kind]="kind()!" [profile]="drawer.profile" (closed)="open.set(null)" (saved)="onSaved($event)" /> }
+}

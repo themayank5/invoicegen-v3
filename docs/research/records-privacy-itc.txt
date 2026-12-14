@@ -1,0 +1,247 @@
+REPORT: Indian law check for InvoiceGen sections I, J and K1 (as of 10 Dec 2026)
+
+SUMMARY
+1. Section 36 CGST: records must be kept until 72 months after the due date of the annual return for that year, or one year after a dispute ends, whichever is later. The app's "72 months (6 years)" is safe only if it says "from the annual-return due date".
+2. Rule 56 of the CGST Rules applies to every registered person, not only companies. It requires a log of every entry edited or deleted when accounts are kept electronically. The app logs only invoice actions, so editing customers, items or purchases without a log is a real gap.
+3. DPDP: the main duties (notice, consent, security, breach notice, erasure) start 13 May 2027 (18 months after 13 Nov 2025). The user business is the "data fiduciary" for its customers' data. Erasure must wait while another law (section 36) requires retention.
+4. Wrong or misleading wording:
+   - A "debit note to a supplier" for returned goods is not a GST document. Section 34 has the supplier issue the credit note.
+   - "GST to pay" is not safe as a name.
+   - Counting all GST on expenses as credit ignores the section 17(5) blocked list.
+   - A valid GSTIN alone does not give credit (section 16(2)).
+5. For small sellers, the mandatory items by segment are composition CMP-08 and GSTR-4, then reverse charge, then receipt vouchers for service advances. E-invoicing, GSTR-9C and export LUT apply only to a segment. GSTR-9 is exempt up to Rs 2 crore.
+
+Source limits: the main CBIC and India Code pages often returned errors. I read the CGST Act text (as at 28 Sep 2022) on taxinformation.cbic.gov.in. Later amendments (Finance Acts 2024 and 2025) come from commentary and are marked.
+
+The cbic page URLs I opened:
+- Act text: https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/acts/2017_CGST_act/documents/Central_Goods_and_Services_Tax_Act__2017_28-September-2022.html
+- Rule 56: https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/rules/cgst_rules/active/chapter7/rule56_v1.00.html
+- Accounts and Records rules page: https://cbic-gst.gov.in/accnt-record-rules.html
+- Rule 55: https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/rules/cgst_rules/active/chapter6/rule55_v1.00.html
+
+---
+SECTION I
+
+I1. "GST to pay" report
+1. VERDICT: PARTLY WRONG. The calculation is a sensible estimate, but "GST to pay" is not safe as a label.
+2. RULE: Section 16 (credit conditions), 17(5) (blocked credit), section 49 (credit is used in a fixed order) and the reverse charge are not applied by the app.
+3. SOURCE: the CGST Act text above, sections 16, 17 and 49. I did not open section 49.
+4. CONFIDENCE: HIGH on the sections, MEDIUM on the naming advice.
+5. BETTER: rename it "Estimated GST position (not a return)". Add a warning that blocked credit, reversals, reverse charge and ITC reconciliation against GSTR-2B are not included.
+6. CA/LAWYER: no.
+
+I2. Credit on expenses
+1. VERDICT: PARTLY WRONG. Taking all GST on an expense as credit is wrong for blocked items.
+2. RULE: Section 17(5), as read in the 28 Sep 2022 CBIC text, blocks credit on:
+   - (a) motor vehicles seating 13 or fewer including the driver, with exceptions;
+   - (aa) vessels and aircraft;
+   - (ab) their insurance, servicing and repair;
+   - (b) food and beverages, outdoor catering, beauty treatment, health services, cosmetic and plastic surgery, hiring of vehicles, life and health insurance, club or fitness membership, and employee leave-travel benefits (with exceptions);
+   - (c) works contract for immovable property, other than plant and machinery;
+   - (d) own-account construction of immovable property, other than plant or machinery;
+   - (e) goods or services on which tax was paid under section 10;
+   - (f) goods or services received by a non-resident taxable person;
+   - (fa) CSR spending under section 135 of the Companies Act, from 1 Oct 2023;
+   - (g) personal consumption;
+   - (h) goods lost, stolen, destroyed, written off or gifted, and free samples;
+   - (i) tax paid under sections 74, 129 and 130 in the 2022 text. Commentary (taxguru) says it was later narrowed to section 74 for periods up to FY 2023-24. I did not confirm this.
+3. SOURCE: CBIC Act text above. Later amendments come from https://taxguru.in/goods-and-service-tax/block-credit-section-175-cgst-act-2017.html (commentary).
+4. CONFIDENCE: HIGH for the 2022 text, MEDIUM for later changes.
+5. BETTER: add a per-category flag on expenses (food, vehicle, club, personal and so on) that sets credit to zero. Show it as "blocked, check exceptions".
+6. CA/LAWYER: yes. Please confirm the current clause (i) and clause (d) wording after the Finance Act 2025.
+
+I3. Supplier GSTIN
+1. VERDICT: PARTLY WRONG. A valid-format GSTIN is not enough for credit.
+2. RULE: Section 16(2) conditions, as read in the CBIC text:
+   - (a) you hold a tax invoice or debit note;
+   - (aa) the supplier has reported it in their GSTR-1 and it has been communicated to you;
+   - (ba) the credit shown to you has not been restricted;
+   - (b) you received the goods or services;
+   - (c) the tax has actually been paid to the Government;
+   - (d) you filed your own return.
+   Other conditions: 180-day payment condition in the second proviso, and the time limit in 16(4).
+   - 16(4) in the 2022 text: credit cannot be taken after 30 November following the financial year end, or the date of the annual return, whichever is earlier. The Finance Acts of 2024 and 2025 changed section 16, but I could not open the new text.
+3. SOURCE: the CBIC Act text above.
+4. CONFIDENCE: HIGH for the 2022 text, LOW for the post-2024 wording of 16(4).
+5. BETTER: tell the user to check the supplier on the GST portal's "Search Taxpayer" page (status Active). Warn that credit also depends on the supplier filing and the invoice appearing in GSTR-2B. A link to the portal is a fair minimum.
+6. CA/LAWYER: yes, for the exact 16(4) date for 2026-27 (this is your L1e).
+
+I4. Debit note to a supplier for returned goods
+1. VERDICT: WRONG in wording.
+2. RULE: Under section 34(1), when goods are returned by the recipient, the supplier issues the credit note. A debit note under 34(3) is issued by the supplier when the taxable value or tax is found to be less than it should be, and the definition in section 2(38) matches. A buyer's "debit note" is only a commercial document, not a GST debit note. The buyer's own GST step is to reduce their credit when the supplier's credit note arrives.
+3. SOURCE: section 34 and section 2(37) and (38), CBIC Act text above (read).
+4. CONFIDENCE: HIGH on section 34. MEDIUM on the practice of returning goods under a delivery challan: Rule 55 lists the cases where a challan is issued in lieu of an invoice, and a return is not clearly one of them.
+5. BETTER: call it "Purchase return / debit voucher (internal)". Do not call it a GST debit note. Reduce credit only when the supplier's credit note is recorded.
+6. CA/LAWYER: yes. Ask which document a registered buyer should send with returned goods, and the month in which the credit should be reduced.
+
+I5. Purchases from composition suppliers
+1. VERDICT: CORRECT.
+2. RULE: A composition supplier issues a bill of supply and may not collect tax (section 10(4), from memory, not opened). Any GST wrongly charged cannot be claimed, because the tax was not validly charged and paid to the Government (16(2)(c)). Such purchases carry no reverse charge either.
+3. SOURCE: NOT FOUND (primary text of section 10 not opened). The section 16(2) point is from the CBIC text.
+4. CONFIDENCE: MEDIUM.
+5. BETTER: warn if a purchase bill shows GST but the supplier is flagged composition. Add a "composition supplier" tick.
+6. CA/LAWYER: no.
+
+I6. Profit and loss
+1. VERDICT: UNCLEAR. This is not a legal GST question and I did not research it.
+2. RULE: NOT RESEARCHED.
+3. SOURCE: NOT FOUND.
+4. CONFIDENCE: LOW.
+5. BETTER: keep the "management estimate, not books of account" note. Cost of goods sold at today's price is an approximation, so show it as an estimate.
+6. CA/LAWYER: yes. Ask whether a note is enough, or whether the cost must follow actual purchase cost for tax or income-tax records.
+
+I7. Reports and exports
+1. VERDICT: PARTLY CORRECT.
+2. RULE: Section 35(1) requires true accounts of production, inward and outward supplies, stock, input tax credit availed, and output tax payable and paid. Rule 56 adds further records.
+3. SOURCE: section 35 in the CBIC Act text.
+4. CONFIDENCE: HIGH.
+5. BETTER: provide a sales register, purchase register, stock register, ITC register and a tax payable-and-paid summary.
+6. CA/LAWYER: no.
+
+---
+SECTION J
+
+J1. Section 36
+1. VERDICT: PARTLY WRONG. "72 months (6 years)" is correct only from the right starting point.
+2. RULE: Records must be kept "until the expiry of seventy-two months from the due date of furnishing of annual return for the year pertaining to such accounts and records". A person who is party to an appeal, revision or other proceeding, or under investigation for an offence under Chapter XIX, must keep records on the subject for one year after final disposal, or the 72 months, whichever is later.
+3. SOURCE: the CBIC Act text above, section 36, in force from 1 Jul 2017 (read).
+4. CONFIDENCE: HIGH.
+5. BETTER: reword to "at least 72 months from the due date of the annual return for that year, and longer during any dispute". Example: FY 2024-25 return due 31 Dec 2025, so keep until 31 Dec 2031. Give a keep-until date for each financial year if you can.
+6. CA/LAWYER: no.
+
+J2. Records on the user's own computer (Rule 56 and Rule 57)
+1. VERDICT: PARTLY WRONG. A folder of CSV files plus PDFs is not clearly enough.
+2. RULE (sub-rule numbers differ between the two CBIC pages I read, so check them):
+   - Rule 56: "books of account shall include any electronic form of data stored on any electronic device".
+   - Records may be kept electronically, but must be "authenticated by means of a digital signature".
+   - Electronic records must be accessible at every related place of business.
+   - Books of account must be produced on request.
+   - Rule 57: proper electronic back-up must be kept, and records must be produced "duly authenticated by him" in hard copy or in an electronically readable format on demand.
+   - Rule 57 also requires an account of the audit trail and inter-linkages with source documents on demand.
+3. SOURCE: https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/rules/cgst_rules/active/chapter7/rule56_v1.00.html and https://cbic-gst.gov.in/accnt-record-rules.html
+4. CONFIDENCE: HIGH on the rule content, MEDIUM on sub-rule numbering.
+5. BETTER: add a "print or PDF the register for any period" button for officer production. Warn that the CSV needs the user's own authentication (a digital signature as the rule says, or a signed print).
+6. CA/LAWYER: yes. Ask whether CSV plus PDFs plus on-demand prints satisfy "authenticated by digital signature" for a small trader in practice.
+
+J3. Audit trail
+1. VERDICT: WRONG. Do the clients need it? Yes.
+2. RULE: Rule 56 says, where records are kept electronically, "a log of every entry edited or deleted shall be maintained". This binds every registered person. The Companies (Accounts) Rules 2014, Rule 3(1) proviso, require accounting software with an audit trail (edit log) for companies. It applies from the financial year starting on or after 1 Apr 2023 (G.S.R. 235(E), 31 Mar 2022). It does not apply to proprietors, but the GST edit log does.
+3. SOURCE: Rule 56 from cbic (read). The Companies Rules point is from commentary, https://cajournal.icai.org/article-details/audit-trail-requirements-responsibilities. I did not open the MCA text.
+4. CONFIDENCE: HIGH for Rule 56. MEDIUM for the Companies Rules.
+5. BETTER: log every edit and delete of invoices, purchases, customers, items and stock, with date, field and old and new value. Do not allow the log to be switched off or overwritten.
+6. CA/LAWYER: no.
+
+J4. DPDP Act 2023 and DPDP Rules 2025
+1. VERDICT: PARTLY WRONG. The data is personal data, but the duties start later.
+2. RULE:
+   - Commencement. The Rules were notified 13 Nov 2025. The following are in force at 13 Nov 2025: Rules 1, 2 and 17 to 21 (the board and definitions, with the Act's matching sections). Rule 4 (consent managers) and Act sections 6(9) and 27(1)(d) start one year later, 13 Nov 2026. Everything else starts 18 months after, on 13 May 2027. This is Rule 3 (notice), Rules 5 to 16, and Rules 22 and 23. One source gives 12 May 2027 for the 18-month date.
+   - Who is a fiduciary. The user business is the data fiduciary for its customers' data. A processor works on the fiduciary's behalf only under a valid contract (section 8(2)). The fiduciary stays responsible for the processor "irrespective of any agreement to the contrary" (section 8(1)). Per the Act, direct duties fall on the fiduciary. The developer holding no business data should not be a processor of it. For subscriber login data the developer is a fiduciary.
+   - Personal data. A proprietor's GSTIN or PAN is personal data (section 2(t), identifies an individual). A company's GSTIN is not. Section 3(c) excludes purely personal or domestic use, and data made public by the person.
+   - Notice and consent (Rule 3). Plain language, itemised data and purposes, a way to withdraw consent as easily as giving it, a way to exercise rights, and a complaint route to the Board. Section 7 also lets data be used for "legitimate uses", including compliance with law.
+   - Security (Rule 6). Reasonable safeguards: encryption or masking, access control, logging, backups, and keeping personal data and logs for at least one year.
+   - Breach (Rule 7). Tell the Board and each affected person "without delay", and give a detailed report within 72 hours. CERT-In's separate 6-hour reporting also applies.
+   - Retention and erasure (section 8(7)). Erase when consent is withdrawn or the purpose is served, "unless retention is necessary for compliance with any law", such as GST section 36. Rule 8(3) requires logs and data to be kept at least one year. The three-year Third Schedule rule applies only to large e-commerce, gaming and social-media platforms.
+   - Penalties (Schedule). From memory and partial commentary, not read: up to Rs 250 crore for failing reasonable security safeguards, Rs 200 crore for failing to notify a breach or for children's data, Rs 50 crore for other breaches. Commentary I opened gave Rs 200 crore for children and Rs 50 crore as the residual.
+3. SOURCE: the Rules text could not be opened. I used commentary at https://www.legal500.com/intelligence/india/privacy/digital-personal-data-protection-rules-2025-%E2%80%93-notified , https://www.azbpartners.com/bank/update-indias-digital-personal-data-protection-framework-comes-into-effect/ and the Act text through https://www.dpdpa.com/dpdpa2023/chapter-2/section8.html . The PIB copy of the Rules is saved locally but could not be read as text.
+4. CONFIDENCE: MEDIUM on commencement and duties, LOW on penalty amounts.
+5. BETTER: before 13 May 2027, add a short privacy note, tell users they are responsible for their customers' data, and keep customer records until section 36 retention ends. After the period, offer "anonymise or delete this customer" but keep invoices that need the name. Give users a grievance contact line.
+6. CA/LAWYER: yes. Ask whether the "no data held by developer" model keeps the developer out of the processor role, whether section 17(3) startup relief has been notified, and the penalty table.
+
+J5. Backups and passwords
+1. VERDICT: PARTLY WRONG. Locked backups are not forbidden, but a lost password is the user's risk.
+2. RULE: Rule 57 requires proper electronic back-up that can be produced on demand. A backup nobody can open does not meet that, and the officer would still need a readable record.
+3. SOURCE: https://cbic-gst.gov.in/accnt-record-rules.html (read).
+4. CONFIDENCE: MEDIUM.
+5. BETTER: keep the warning, and prompt the user to also keep an unlocked export with the CA.
+6. CA/LAWYER: no.
+
+J6. Google Drive copy
+1. VERDICT: UNCLEAR. I found no specific GST rule against it.
+2. RULE: Records stay the user's responsibility, must be accessible and producible (Rule 56, Rule 57), and must be kept for the section 36 period.
+3. SOURCE: NOT FOUND for any rule on Google or cloud storage.
+4. CONFIDENCE: LOW.
+5. BETTER: tell the user a personal account can be lost or locked, so keep a second copy.
+6. CA/LAWYER: yes. Ask whether storing records in a personal cloud account raises any issue under the Rule 56 "maintain at place of business" requirement.
+
+J7. GSTIN in file names
+1. VERDICT: CORRECT or low risk.
+2. RULE: A GSTIN is shown on every invoice and can be searched on the portal. For a proprietor it contains the PAN, so it is personal data under DPDP, but a file name in the user's own folder is not a breach.
+3. SOURCE: no primary source; this is general reasoning.
+4. CONFIDENCE: LOW.
+5. BETTER: no change needed. If a file may be emailed, a masked name is safer.
+6. CA/LAWYER: no.
+
+J8. Terms of use and limits of liability
+1. VERDICT: PARTLY WRONG. A note alone is not enough.
+2. RULE: These are general principles, with no primary source. Terms should be accepted by a clear click. They should say:
+   - the app helps prepare data, is not tax advice, and the user must verify before filing;
+   - the user remains responsible for the accuracy of returns and records;
+   - the service is "as is", with no promise it is error-free or current with law changes, and a statement of how updates are handled;
+   - liability is capped (often at fees paid in the last 12 months), with indirect losses excluded;
+   - the user is responsible for backups and passwords;
+   - subscription, cancellation and refund terms;
+   - termination and export of data;
+   - privacy and DPDP;
+   - governing law, jurisdiction and dispute resolution.
+   Caps cannot cover fraud or wilful misconduct, and unfair terms can be challenged. This is general only and not drafted.
+3. SOURCE: NOT FOUND (general legal principle).
+4. CONFIDENCE: LOW.
+5. BETTER: add a click-through acceptance, versioned terms, and a visible disclaimer on GST screens.
+6. CA/LAWYER: yes. Have a lawyer draft the terms, the cap amount, the consumer-law position for a one-person business user, and the GST invoice for the subscription.
+
+J9. Test tools
+1. VERDICT: CORRECT as a reminder. Nothing to research.
+
+---
+SECTION K1: what is mandatory, ranked for a small GST seller
+
+Rank 1. Composition returns CMP-08 and GSTR-4 (only for composition sellers).
+- CMP-08: quarterly, payment by the 18th of the month after the quarter.
+- GSTR-4: annual. Sources conflict on the due date: 30 April in older sources, and 30 June from FY 2024-25 in newer ones, which is likely correct. Please confirm.
+- Eligibility limits: Rs 1.5 crore turnover (Rs 75 lakh in special-category states), and Rs 50 lakh for service providers.
+- Source: commentary only (https://www.taxscan.in/top-stories/gstr-4-vs-cmp-08-due-dates-differences-and-complete-filing-guide-for-composition-taxpayers-2025-26-1444682).
+- Confidence: MEDIUM.
+
+Rank 2. Reverse charge (all registered persons, whatever the turnover).
+- Applies when buying notified services (such as goods transport and legal services) or notified supplies from unregistered persons. Composition sellers also pay it.
+- Source: NOT FOUND (primary). Confidence: LOW.
+
+Rank 3. Receipt vouchers for advances.
+- Section 31(3)(d) requires a receipt voucher on receiving an advance. Notification 66/2017-CT (15 Nov 2017) removed the tax on advances for goods, but advances for services remain taxable and need a voucher. A refund voucher is needed if the supply is cancelled.
+- Source: https://gstcouncil.gov.in/sites/default/files/2024-05/notfctn-66-central-tax-english.pdf (not opened in full) and commentary. Confidence: MEDIUM.
+
+Rank 4. Delivery challan (Rule 55), needed only in specific cases.
+- Rule 55(1) allows a challan in lieu of an invoice for liquid gas, job work, movement not for supply, and notified cases.
+- It must be serially numbered, up to 16 characters.
+- Issue it in triplicate for supplies, and declare it under Rule 138 (e-way bill).
+- For goods in SKD or CKD lots: a full invoice before the first lot, then a challan for each later lot.
+- Source: Rule 55 on cbic (read). Confidence: HIGH.
+
+Rank 5. Export and SEZ with LUT.
+- Needed only by exporters and SEZ suppliers, to supply without paying IGST. Rule 96A.
+- Source: NOT FOUND. Confidence: LOW.
+
+Rank 6. E-invoicing.
+- It applies only if aggregate turnover exceeded Rs 5 crore in any year from 2017-18 (Notification 10/2023-CT, from 1 Aug 2023, per commentary).
+- The 30-day IRP reporting limit applies at turnover of Rs 10 crore and above, from 1 Apr 2025.
+- Source: commentary only (e.g. https://www.taxscan.in/new-30-day-e-invoice-rule-from-april-1-2025-what-businesses-need-to-know/502806). I could not confirm the 2026-27 limit. Confidence: MEDIUM.
+
+Rank 7. GSTR-9 and GSTR-9C (annual returns).
+- GSTR-9: exempt if aggregate turnover is Rs 2 crore or less, from FY 2024-25 (Notification 15/2025-CT, 17 Sep 2025). Mandatory above that.
+- GSTR-9C: above Rs 5 crore. Sources disagree on whether it needs CA certification or is self-certified. The notification number is also reported differently (13/2025 vs 15/2025).
+- Source: https://www.taxmann.com/post/blog/cbic-exempts-small-taxpayers-from-filing-annual-gst-return-gstr-9 . Confidence: MEDIUM for GSTR-9, LOW for GSTR-9C.
+
+Rank 8. Cess.
+- Only for specific goods (for example tobacco products, pan masala, some vehicles). The cess list changed with the 22 Sep 2025 rate reform and I could not verify the current list.
+- Source: NOT FOUND. Confidence: LOW.
+
+Not researched: gold and silver rates, GSTR-2B matching, TDS, TCS, ISD, job work ITC-04, stock transfer, multi-user roles. These are NOT FOUND and should go to a CA.
+
+---
+CA OR LAWYER: ONE CONSOLIDATED QUESTION LIST
+1. Is a signed print of electronic records enough for the "digital signature" in Rule 56?
+2. What is the exact section 16(4) date for 2026-27?
+3. What is the current text of section 17(5)(d) and (i)?
+4. Which document should a registered buyer send with returned goods, and when is credit reduced?
+5. Does the developer count as a data processor under DPDP, and is startup relief under section 17(3) notified?
+6. Please draft the terms of use.

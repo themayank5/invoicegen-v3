@@ -1,0 +1,3 @@
+id,bill_no,taxable,total,lines,payments,returns,credit_blocked
+"B1","7","10.005","x","[{""a"":1}]","[{""id"":""Q1"",""amount"":""5""},{""amount"":0}]","[{""id"":""R"",""lines"":[]},{""id"":""bad""}]",YES
+"B2","","","","not json","{}","",""

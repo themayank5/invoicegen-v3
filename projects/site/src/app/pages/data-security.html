@@ -1,0 +1,35 @@
+<section class="container narrow page py-5">
+  <h1 class="fw-bold mb-3">Data Security</h1>
+  <p class="lead text-secondary">Your business records stay with you. This page says plainly what that protects and what it does not.</p>
+
+  <h2>Where your data is</h2>
+  <ul>
+    <li><b>Business records</b> (customers, items, invoices, payments, purchases, expenses) are CSV files in a folder you choose on your computer. They are not sent to our servers.</li>
+    <li><b>Your browser</b> keeps the invoice you are working on, your settings, the Trash and the link to your folder.</li>
+    <li><b>Our servers</b> hold only your account: name, email, phone, plan and payment records.</li>
+  </ul>
+
+  <h2>What protects it</h2>
+  <ul>
+    <li>Your login is checked over an encrypted (HTTPS) connection.</li>
+    <li>Card, UPI and bank details are entered with our payment partner. We do not store them.</li>
+    <li>A backup can be locked with a password using AES-256 encryption. If you forget that password, nobody can open the backup, including us.</li>
+  </ul>
+
+  <h2>What it does not protect</h2>
+  <ul>
+    <li><b>The files in your data folder are not encrypted.</b> Anyone who can open your computer account can read them.</li>
+    <li>We keep no copy of your records. If your disk fails and you have no backup, we cannot bring them back.</li>
+  </ul>
+
+  <h2>What you should do</h2>
+  <ul>
+    <li>Lock your computer with a password and keep disk encryption (BitLocker or Device encryption) on if your computer has it.</li>
+    <li>Turn on automatic backup to a pen drive or cloud folder.</li>
+    <li>On a shared computer, give each business its own Windows account.</li>
+    <li>Keep your browser and operating system up to date.</li>
+  </ul>
+
+  <h2>Report a security problem</h2>
+  <p>Write to <app-fill [v]="info.email" />. Please give us time to fix it before telling others.</p>
+</section>

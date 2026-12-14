@@ -1,0 +1,27 @@
+<section class="container narrow page py-5">
+  <h1 class="fw-bold mb-3">Pricing</h1>
+  <p class="lead text-secondary">One plan with everything in it. Start with a free trial of <app-fill [v]="info.trialDays" /> days.</p>
+  <div class="row g-3">
+    @for (plan of plans; track plan.name) {
+      <div class="col-md-6">
+        <article class="card h-100 text-center">
+          <div class="card-body p-4">
+            <h2>{{ plan.name }}</h2>
+            <p class="price mb-0">₹<app-fill [v]="plan.price" /></p>
+            <p class="small text-secondary">{{ plan.per }}, <app-fill [v]="info.priceTax" /></p>
+            <ul class="text-start">@for (line of included; track line) {<li>{{ line }}</li>}</ul>
+            <a class="btn btn-primary btn-lg" [href]="info.appUrl">Start free trial</a>
+          </div>
+        </article>
+      </div>
+    }
+  </div>
+
+  <h2>Questions</h2>
+  <h3>What happens when my plan ends?</h3>
+  <p>You can still open the app to see and export your records. Making new invoices needs an active plan. Your files stay on your computer either way.</p>
+  <h3>Can I cancel?</h3>
+  <p>Yes, at any time. See the <a routerLink="/refund">Refund &amp; Cancellation Policy</a>.</p>
+  <h3>Does it work without internet?</h3>
+  <p>Yes. After you have logged in once, you can work offline for up to <app-fill [v]="info.offlineDays" /> days before the app needs to check your plan again.</p>
+</section>

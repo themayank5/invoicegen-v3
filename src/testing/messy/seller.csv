@@ -1,0 +1,4 @@
+Business Name,Billing Address,Phone,State,Tax Type,Show GSTIN
+"Shop A","Pune",9876543210,Maharashtra,composition,false
+"Shop B","Delhi",,07-Delhi,whatever,
+"EXAMPLE shop","x",,,,

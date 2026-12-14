@@ -1,0 +1,54 @@
+INVOICEGEN - APP FIX LIST FROM THE RESEARCH (nothing is changed yet; the owner decides)
+Priority 1 = the app is wrong against the law. Priority 2 = incomplete or risky. Priority 3 = good to have.
+Items marked [ASK] first need the CA answer in docs/CA-QUESTIONS-SHORT.txt. Item codes refer to docs/CA-ANSWERS-RESEARCHED.txt.
+
+STATUS 10 Dec 2026: items 1, 2, 4, 6, 7, 10 (already built), 13, 14 (message not yet), 15, 16, 17 and 19 to 21 are done. Item 3 was CORRECTED (the law prescribes no heading; see below). Done in the last round: 5 (UTGST), 8 (PAN-wide turnover wording and earlier-year tick), 11 (special rates, 12/28 stay old-rate only).
+
+PRIORITY 1 - THE APP IS WRONG
+ 1. Remove "hide supplier GSTIN" and "hide customer GSTIN" for GST sellers / registered buyers (A2, A3).
+ 2. Refuse "My own tax or fee" and "No tax" for anyone with a GSTIN (H2, H3, A17).
+ 3. CORRECTED: no heading is prescribed. Done: bill of supply sellers with a GSTIN print BILL OF SUPPLY; sellers without a GSTIN never print "Tax Invoice" (H4).
+ 4. Print "Reverse charge: Yes/No" on every tax invoice (A1).
+ 5. Print UTGST instead of SGST for the five union territories (A7) [ASK J&K].
+ 6. Service-only invoices: offer 2 copies (Original for Recipient, Duplicate for Supplier), not 3 (A16).
+ 7. GSTR-1 page: when there are no documents, say "A nil GSTR-1 must still be filed by the due date" (C20).
+ 8. The Rs 5 crore tick: ask for turnover of ALL GSTINs under the PAN, last financial year (C16). E-invoice tick: "above Rs 5 crore in any year from 2017-18" (A18).
+ 9. HSN digits on invoices: up to Rs 5 crore needs 4 digits only for registered buyers; above Rs 5 crore 6 digits always (A10).
+10. Table 13 always generated, with credit and debit notes as separate rows (C12).
+11. Rates: add special choices 3%, 1.5%, 0.25%, 0.1%, 40%; block 12% and 28% for supplies on or after 22 Sep 2025 but allow an override with a typed reason (A8, G4).
+12. Update the rate chart (it stops at 31 Mar 2026), show the chart date on every suggestion, and label it "suggestion, not legal advice" (G1, G5).
+13. Credit notes: show the 30 November deadline on the note screen and warn when the note date is past it (B1); for a buyer without GSTIN ask "Was the tax refunded/credited to the buyer?" and print delivery address, state name and code (B2).
+14. Filed-month lock message: wrong GSTIN, HSN, place of supply or value in a filed invoice = "ask your accountant to amend it in the next GSTR-1 (Table 9A or 10)"; credit note only when tax really falls (B4).
+15. Purchases: rename "GST Credit (ITC)" and "GST to pay" (E6, I1); add a "blocked / personal" tick for food, vehicles, club, etc. that sets credit to zero (E6, I2); warn that credit also needs the supplier's return and GSTR-2B (E2, I3).
+16. Rename the buyer's "debit note to supplier" to "Purchase return (internal)" (I4).
+17. Edit/delete log for customers, items, purchases, stock, not only invoices (Rule 56) (J3).
+18. Records wording: "keep at least 72 months from the due date of the annual return for that year" (J1).
+
+PRIORITY 2 - INCOMPLETE OR RISKY
+19. E-way bill: exclude exempt lines from the value; use "more than Rs 50,000"; add a state limit table with "check your state" fallback and West Bengal at Rs 50,000 (F1, F2) [ASK]; flag inter-state job work (any value); extend the notice to delivery challans (F6).
+20. E-way HSN: do not cut a 6-digit code to 4 digits when seller turnover is above Rs 5 crore (F3) [ASK/TEST]. Keep the JSON version in one constant (F4).
+21. GSTR-3B tab: add "compare with the portal's System generated GSTR-3B download"; say 3.2 is locked from Nov 2025 and 3.1 may be locked too, correct through GSTR-1A; note composition and UIN buyers are not separated so 3.2 may be short; show a cess note (D1, D3, D4, E13).
+22. GSTR-1 page: add "Mistake in this month? Your CA can fix it in GSTR-1A before GSTR-3B. Errors in earlier months are amended in Tables 9A and 10." (C13, C18).
+23. QRMP wording: due dates and the 25th PMT-06 payment note (C3, D7).
+24. Place of supply: ask whether the ship-to party is a different person receiving on the buyer's direction; if yes use the bill-to state (A6).
+25. Invoice-cum-bill of supply for mixed taxable and exempt sales to unregistered buyers; two documents for registered buyers (A5).
+26. Warn on a service invoice dated more than 30 days before today, and on future dates (A15).
+27. Table 8 hint: suggest "Exempted" for listed goods, "Non-GST" for petrol/diesel/alcohol; warn that pre-packed rice and atta are 5% (C7) [ASK].
+28. Warn on purchase bills dated before 1 Apr 2026 ("the 30 Nov 2026 credit deadline has passed") and show the 30 Nov 2027 date for 2026-27 bills (E3).
+29. Show the 180-day date on unpaid purchase bills; flag, do not compute interest (E4).
+30. Composition seller: warn as turnover approaches Rs 1.5 crore (H5).
+31. HSN check wording: "not in the portal list (list downloaded <date>)" as a warning (C10, G6).
+32. Drop the 30-character HSN description cut unless the tool needs it (C9).
+33. E-invoice notice: add "report within 30 days of invoice date if turnover is Rs 10 crore or more" (A18).
+34. Late filing: optional line "late filing attracts a daily fee" without an amount (C19).
+
+PRIORITY 3 - NEW FEATURES (decide later)
+35. Receipt voucher and refund voucher (A20) [ASK].
+36. Stock-transfer document between own GSTINs (C17) [ASK].
+37. Amendment tables 9A/10 and exports/SEZ/advances (C13) [ASK which ones].
+38. Reverse-charge yes/no on purchases and expenses; show RC tax as "cash only" (E8).
+39. Import GSTR-2B and match with purchases (E2).
+40. Print/PDF a register for any period for an officer (J2).
+41. Privacy notice, user duties and grievance line before 13 May 2027; "anonymise or delete this customer" that keeps invoices (J4).
+42. Click-through terms of use and disclaimer on GST screens (J8) [lawyer].
+43. Unlocked-export reminder next to the password-backup warning (J5).

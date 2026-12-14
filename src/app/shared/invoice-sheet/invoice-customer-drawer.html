@@ -1,0 +1,35 @@
+<div class="customer-drawer-backdrop no-print is-open" id="customerDrawerBackdrop" (click)="closed.emit()"></div>
+<aside class="customer-drawer no-print is-open" id="customerDrawer" role="dialog" aria-modal="true" aria-labelledby="customerDrawerTitle">
+  <form #form id="invoiceCustomerForm" class="customer-drawer-form" (submit)="save($event)">
+    <header class="customer-drawer-header">
+      <div>
+        <h2 id="customerDrawerTitle">{{ mode() === 'add' ? 'Add customer to invoice' : 'Edit invoice customer' }}</h2>
+        <p id="customerDrawerIntro">Changes apply to this invoice only. The customer CSV will not be changed.</p>
+      </div>
+      <button type="button" class="btn-close" aria-label="Close" (click)="closed.emit()"></button>
+    </header>
+    <div class="customer-drawer-body">
+      <label class="customer-drawer-field">Customer name<input class="form-control" name="name" required maxlength="200" autocomplete="organization" placeholder="Enter customer name" [value]="start['name'] || ''"></label>
+      <label class="customer-drawer-field">GSTIN<input class="form-control" name="gstin" maxlength="30" placeholder="Enter GSTIN (optional)" [value]="start['gstin'] || ''"
+        [class.is-invalid]="check().status === 'error'" [class.gstin-warn]="check().status === 'warn'" (input)="gstin.set($any($event.target).value)">
+        <span class="gstin-hint d-block"><app-gstin-status [value]="gstin()" /></span></label>
+      <label class="customer-drawer-field">Billing phone<input class="form-control" name="phone" type="tel" appContact="phone" maxlength="50" autocomplete="tel" placeholder="Enter phone number" [value]="start['phone'] || ''"></label>
+      <label class="customer-drawer-field">Billing email<input class="form-control" name="email" type="text" appContact="email" inputmode="email" maxlength="254" autocomplete="email" placeholder="Enter email address" [value]="start['email'] || ''"></label>
+      <label class="customer-drawer-field">Billing address<textarea class="form-control" name="billing" rows="3" required maxlength="500" autocomplete="street-address" placeholder="Enter billing address" [value]="start['billing'] || ''"></textarea></label>
+      <label class="form-check customer-drawer-same">
+        <input class="form-check-input" type="checkbox" name="shipSame" [checked]="shipSame()" (change)="same($any($event.target).checked)">
+        <span class="form-check-label">Shipping address is same as billing</span>
+      </label>
+      <div class="customer-drawer-shipping" [hidden]="shipSame()">
+        <label class="customer-drawer-field">Shipping address<textarea class="form-control" name="shipping" rows="3" maxlength="500" placeholder="Enter shipping address" [value]="start['shipping']"></textarea></label>
+        <label class="customer-drawer-field">Shipping phone<input class="form-control" name="shippingPhone" type="tel" appContact="phone" maxlength="50" placeholder="Enter shipping phone number" [value]="start['shippingPhone']"></label>
+        <label class="customer-drawer-field">Shipping email<input class="form-control" name="shippingEmail" type="text" appContact="email" inputmode="email" maxlength="254" placeholder="Enter shipping email address" [value]="start['shippingEmail']"></label>
+      </div>
+      @if (error()) { <div class="customer-drawer-error" id="customerDrawerError" role="alert">{{ error() }}</div> }
+    </div>
+    <footer class="customer-drawer-footer">
+      <button type="button" class="btn btn-outline-secondary" (click)="closed.emit()">Cancel</button>
+      <button type="submit" class="btn btn-primary" id="customerDrawerSubmit">{{ mode() === 'add' ? 'Add to invoice' : 'Save changes' }}</button>
+    </footer>
+  </form>
+</aside>

@@ -1,0 +1,141 @@
+INVOICEGEN - RESEARCHED ANSWERS TO THE CA CHECKLIST
+Researched 9-10 December 2026 from government sources (CBIC rule and Act pages, GST portal guides, GSTN advisories, Council notifications). Where only commentary was found, it is marked.
+The full agent reports with links are in docs/research/. Item numbers match docs/CA-RULES-TO-CONFIRM.txt.
+
+This is research, not professional advice. Anything marked "ASK" is carried to docs/CA-QUESTIONS-SHORT.txt.
+Confidence: H = read in an official source, M = official source partly read or commentary agrees, L = commentary only or not found.
+
+VERDICT KEY: OK = app is right. PART = partly wrong or incomplete. WRONG = app must change. ? = could not be settled.
+
+=====================================================================
+A. TAX INVOICE
+=====================================================================
+A1  PART (H)  Rule 46 needs: supplier name/address/GSTIN, serial number (max 16 characters, unique per year), date, buyer details, HSN/SAC, description, quantity, value, discount, rate and amount of each tax, place of supply, "whether tax is payable on reverse charge" (Rule 46(p)), signature (not for e-invoices). Missing in app: "Reverse charge: Yes/No" line. Amount in words, bank details are NOT required.
+A2  WRONG (H)  Supplier GSTIN is compulsory on tax invoice and bill of supply. No option to hide it. Remove the "hide" option for sellers who have a GSTIN.
+A3  WRONG (H)  Registered buyer's GSTIN is compulsory (Rule 46(d), 49(d)). Force it on when the customer has a GSTIN; remove the toggle.
+A4  OK (H)    Unregistered buyer, "Rs 50,000 or more": name, address, delivery address, state name and code needed. Below that, only if the buyer asks. (Different from the e-way bill rule, which is "more than".) ASK: does "value" include tax? Safer reading: yes.
+A5  PART (H)  Exempt/composition sellers issue a bill of supply. Rule 46A allows one "invoice-cum-bill of supply" ONLY when selling taxable and exempt goods to an unregistered buyer; a registered buyer needs two separate documents. App has no such logic. ASK: is a 0% line a taxable supply?
+A6  PART (M)  If goods are delivered to a third party on the buyer's direction, place of supply is the BILL-TO party's state (IGST s.10(1)(b)), not ship-to. Ship-to wins only when it is the same recipient. App defaults to ship-to.
+A7  UPDATED 10 Dec 2026 (H) UTGST Act s.1(2) and 2(8): Andaman and Nicobar, Lakshadweep, Dadra and Nagar Haveli and Daman and Diu, Ladakh, Chandigarh, other territory. Delhi, Puducherry and Jammu and Kashmir (legislature) keep SGST (J&K sourcing is a secondary quote of the 30-10-2019 Removal of Difficulties Order, M). Rule 46(l),(m) asks for "Union territory tax" but does not fix the label word for word. A supply between two different territories is IGST (IGST Act s.7(1)(b)). Applied in the app.
+A8  UPDATED 10 Dec 2026: central Notification 9/2025-CT(Rate) read in the gazette copy: Schedule I 2.5% (5% total), II 9% (18%), III 20% (40%), IV 1.5% (3%), V 0.125% (0.25%), VI 0.75% (1.5%), VII 14% (28%, tobacco and pan masala) omitted from 1 Feb 2026 by 19/2025 (M). 0.1% merchant-exporter notifications 40/2017 and 41/2017 believed live (M-L). Applied: special rates added to the drop-downs. Earlier text: Rates: since 22 Sep 2025 only 5%, 18%, 40% exist for normal goods (12% and 28% gone). Special rates still exist: gold, silver, jewellery 3%; rough diamonds 0.25%; cut diamonds 1.5%; 0.1% for supplies to merchant exporters; tobacco and pan masala 40% from 1 Feb 2026. The rate follows TIME of supply, so an old rate can still apply to older supplies. App cannot invoice 3%, 1.5%, 0.25%, 0.1%.
+A9  OK (M)    Compensation cess is nil for almost all goods now (tobacco and pan masala cess ended 31 Jan 2026). No cess field needed for new sales.
+A10 PART (H)  HSN on invoice (Notification 78/2020): turnover up to Rs 5 crore = 4 digits, and NOT needed on invoices to unregistered buyers; above Rs 5 crore = 6 digits on all invoices. App is stricter than the law for small sellers.
+A11 OK (H/M)  Discount shown on the invoice reduces value (s.15(3)(a)). From 1 Nov 2026 a post-sale discount by credit note also reduces value, but the buyer must reverse the credit (s.15(3)(b) new, Notification 03/2026-CT).
+A12 OK (L)    Back-calculating base price from a tax-inclusive price is standard practice; no rule found. Keep per-line rounding.
+A13 OK (M)    A separate round-off line is fine; s.170 rounds amounts payable to the nearest rupee.
+A14 OK (H)    Invoice number: up to 16 characters, letters/numbers/hyphen/slash, consecutive, unique per year, several series allowed. INV/26-27/ + 6 digits = exactly 16.
+A15 PART (H)  Rule 47: a SERVICE invoice must be issued within 30 days of supply (45 days for banks/insurers). Goods: at or before removal/delivery. App enforces nothing.
+A16 PART (H)  Goods invoice: 3 copies (Original for Recipient, Duplicate for Transporter, Triplicate for Supplier). SERVICES: only 2 (Original for Recipient, Duplicate for Supplier). E-invoices need no copy labels. ASK: labels for a mixed invoice.
+A17 PART (H/L) A registered seller must show GSTIN and HSN on a bill of supply. So "no tax" or "own fee" is not allowed for a GSTIN holder. See H2, H3.
+A18 PART (M)  E-invoice limit: turnover above Rs 5 crore in ANY year from 2017-18 (not only last year). Limit unchanged in 2026 (a 04/2026 notification extends e-invoicing to reverse-charge self-invoices from 1 Jan 2027 - one commentary source only). Reporting within 30 days is mandatory only from Rs 10 crore (portal rejects older invoices).
+A19 OK (H)    Amount in words is optional; harmless.
+A20 PART (H)  Missing: receipt voucher for advances (Rule 50) and refund voucher (Rule 51). Contents are listed in the research file. Advance on goods: tax removed by Notification 66/2017 (from memory, L). ASK.
+
+=====================================================================
+B. CREDIT NOTES, DEBIT NOTES, CANCEL, CORRECTIONS
+=====================================================================
+B1  PART (H)  Credit note must be reported by 30 NOVEMBER after the end of the financial year of the original supply (or annual return date if earlier), otherwise it cannot reduce output tax. For 2025-26 invoices that date (30 Nov 2026) has PASSED. The app has no limit. (Old flyers saying "September" are outdated.)
+B2  PART (H/L) Since 1 Oct 2025 (s.34(2) proviso): no cut in output tax unless a registered buyer reverses the credit; for unregistered buyers, unless the tax was not passed on to someone else. The note to an unregistered buyer must also show delivery address, state name and code. How a cash refund proves "not passed on" is unsettled. ASK.
+B3  OK (M)    The law has no "cancel". Before the invoice is in a filed GSTR-1 it can be removed; after filing, correct by amendment (Table 9A/10) or credit note. Cancel is safe only if the supply never happened and the buyer has not used it. ASK: cancel vs credit note for an invoice already sent.
+B4  PART (H/M) Mistakes in a filed month: amend in the NEXT GSTR-1 (Table 9A for B2B, Table 10 for B2C others), allowed until the same 30 November. A credit note is only for the s.34(1) reasons (excess value/tax, return, deficiency). The portal does not allow changing place of supply for B2C large by amendment. App says "credit note" only.
+B7  ?  (L)    Nothing official on gaps in Table 13. Reporting a gap as "cancelled" is practitioner practice. ASK.
+B8  OK (H)    A note goes in the return of the month it is ISSUED, not the invoice month.
+C13 PART (H)  The tables the app does not prepare (9A, 9C, 10, 11, exports, SEZ) matter: 9A and 10 are the first gap real users hit.
+C18 PART (H)  GSTR-1A exists: optional, same period only, opens after GSTR-1 filing, stays open until GSTR-3B is filed, once per period, no nil GSTR-1A. A saved but unfiled GSTR-1A blocks GSTR-3B. Recipient GSTIN cannot be changed in it. Not built in the app; add a note.
+
+=====================================================================
+C. GSTR-1
+=====================================================================
+C1  ?  (H version / L layout)  Portal still lists Returns Offline Tool V3.2.4. Our CSVs were accepted in the real tool (our own test, TEST-REPORT). The tool did not produce a JSON on the test PC. ASK/TEST.
+C2  OK (M)    Invoice and note dates must be on or before the end of the period. Late-issued invoice dated in an earlier filed month: not found. ASK.
+C3  OK/PART (H) GSTR-1 due 11th of next month; quarterly (QRMP) 13th after quarter; IFF (optional, 13th, months 1 and 2, B2B only). QRMP: turnover up to Rs 5 crore, PAN-wide, preceding year; the choice is per GSTIN.
+C4  ?  (L)    Table 4 also holds reverse charge, SEZ, deemed exports and IGST-on-intra-state supplies. App handles ordinary B2B only. ASK which types first clients need.
+C5  OK (H)    B2C Large: inter-State, invoice value MORE than Rs 1 lakh (since 1 Aug 2024; earlier Rs 2.5 lakh). Value includes tax (M).
+C6  OK (H)    B2C small is reported net of credit/debit notes.
+C7  PART (M/L) Table 8: nil / exempted / non-GST. Portal does not define them. Non-GST = petrol, diesel, crude, natural gas, alcohol for drinking. Pre-packed and labelled rice/atta is 5% taxable. ASK: nil vs exempted for goods in Notification 10/2025.
+C8  OK (H)    Notes to registered buyers go in 9B; B2C-large notes separately; other consumer notes netted in Table 7.
+C9  PART (H/L) Table 12 HSN: 4 digits up to Rs 5 crore, 6 above (from May 2025 return); code from drop-down only, description auto-fills; separate B2B and B2C tabs; B2B tab cannot be empty if B2B exists. No 30-character limit found. Treatment of notes unclear. ASK.
+C10 OK (H)    HSN must be in the portal list. Call it a warning ("not in portal list"), as the list's update frequency is unknown.
+C11 OK (M)    UQC from fixed drop-down; crate has no code so OTH; OTH not accepted for services (commentary).
+C12 PART (H)  Table 13 is MANDATORY since the May 2025 return when other tables have data. Credit and debit notes are separate rows. Always generate it.
+C14 ?  (L)    No rounding rule found. Keep row rounding; test one file on the portal.
+C15 OK (M)    State codes right (DNH+DD = 26, Ladakh = 38, Other territory = 97).
+C16 UPDATED 10 Dec 2026 (H for the test) s.2(6): taxable supplies (RCM inward supplies excluded), exempt supplies, exports and inter-State supplies of persons with the same PAN, all-India, excluding taxes and cess. HSN digits and QRMP use the preceding financial year (QRMP: PAN-wide test, choice per GSTIN); e-invoicing applies if turnover exceeded Rs 5 crore in ANY year since 2017-18; composition needs all GSTINs of the PAN in the scheme. App wording and the earlier-year tick applied.
+C17 PART (M)  One GSTIN per return is right. Stock transfer between two GSTINs of the same PAN is a taxable supply (Schedule I); app has no document for it.
+C19 OK (H)    Do not show a late-fee amount. Facts: GSTR-1 late fee Rs 50/day (Rs 20 nil) with caps Rs 500 nil / Rs 2,000 up to Rs 1.5 cr / Rs 5,000 up to Rs 5 cr / Rs 10,000 above. A Council proposal (8 Oct 2026) to waive for up to Rs 5 crore is NOT in force.
+C20 PART (H)  A nil GSTR-1 must still be filed. App's "no invoices" screen does not say so.
+
+=====================================================================
+D/E. GSTR-3B
+=====================================================================
+D1  OK (M)    Portal fills 3.1(a) from filed GSTR-1/1A/IFF. Cess is a separate column (app excludes it; say so).
+D2  OK (M)    3.1(c) nil/exempt and 3.1(e) non-GST come from GSTR-1; 3.1(b) is zero-rated.
+D3  PART (H/M) Table 3.2 is NON-EDITABLE from the NOVEMBER 2025 tax period (GSTN advisory 5 Dec 2025); fix through GSTR-1A. App cannot tell composition and UIN buyers apart, so 3.2 will be short.
+D4  OK (H)    The portal figure counts. Fix GSTR-1 or file GSTR-1A, then refresh.
+D5  ?         Rs 1 tolerance is an app choice, not law.
+D6  PART (M)  3.1 and 3.2 fill only from a furnished GSTR-1; there is no rule saying GSTR-1 must come first. Reword "file or save GSTR-1 first so the portal fills 3.1".
+D7  OK (H)    QRMP: GSTR-3B only for the last month of the quarter; first two months paid by challan PMT-06 by the 25th (fixed 35% or self-assessment); 3B due 22nd or 24th.
+E1  design    Sensible credit checks: supplier without GSTIN; bill older than the 16(4) date; unpaid over 180 days; blocked category.
+E2  OK (H)    Rule 36(4): credit only if the supplier reported the invoice and it shows in your GSTR-2B. Typed purchase bills are NOT automatically claimable.
+E3  OK (H)    Section 16(4): 30 Nov after the financial year, or annual return date if earlier. 2026-27 bills: 30 Nov 2027. 2025-26 bills: 30 Nov 2026, already passed.
+E4  OK (H)    Rule 37: unpaid after 180 days, reverse proportionately (4(B)(2)), reclaim on payment. Interest start date not in the rule text. ASK.
+E5  OK (H/M)  Rules 42/43: common credit split. Do not auto-compute. ASK only if the app will compute it.
+E6  WRONG (H) Section 17(5) blocks credit on vehicles (up to 13 seats), vessels/aircraft, food, outdoor catering, beauty, health, club and fitness, works contract for immovable property, own construction, composition tax, non-resident, CSR, personal use, lost/gifted goods and more. The app counts every GSTIN bill. Relabel "GST Credit (ITC)" as claimable only if conditions are met; add a blocked tick.
+E7  OK (H)    Rule 37A: supplier has not filed GSTR-3B by 30 Sep after the year, reverse by 30 Nov.
+E8  PART (H)  Reverse charge: tax paid only in CASH, never from credit. 3.1(d) and 4(A)(3) come from GSTR-2B. Add a yes/no field.
+E9  PART (M)  IGST credit first; the rest "in any order"; CGST credit cannot pay SGST. Rule changed again in Feb 2026 (commentary only).
+E10 OK (H/M)  Interest up to 18%. For tax declared in a late-filed return: only on the part paid in cash; otherwise on gross unpaid tax. Portal calculates 5.1 and only lets you increase it.
+E11 OK (H/M)  GSTR-3B late fee Rs 50/day (Rs 20 nil), caps Rs 500 / 2,000 / 5,000 / 10,000 (top tier M). No late fee on IGST.
+E12 OK (H)    Rule 86B: monthly taxable supplies above Rs 50 lakh, at least 1% of output tax in cash, with exceptions.
+E13 ?  (H for 3.2, L for 3.1) Hard-lock timeline: Jan 2025 deferred; Apr 2025 deferred; Jul 2025 for auto-populated liability (7 Jun 2025 advisory); 5 Dec 2025 Table 3.2 from Nov 2025. The portal guide still says 3.1 is editable with warnings. Check on the live portal.
+E14 OK (M)    IMS: buyer accepts/rejects/holds; rejected or pending invoices do not give credit; no action = deemed accepted.
+Practical tip: tell users to compare the app sheet with the portal's "System generated GSTR-3B" download.
+
+=====================================================================
+E-WAY BILL (F)
+=====================================================================
+F1  PART (H)  Limit is "exceeding Rs 50,000" (Rule 138(1)): exactly Rs 50,000 needs none. Value includes GST and cess; EXCLUDES exempt goods on a mixed invoice. Per consignment. Inter-state job work needs one at ANY value. Transporter must make one when no one else did and a conveyance carries more than Rs 50,000 (inter-state).
+F2  PART (H WB, L others) States can set their own limits. West Bengal: more than Rs 50,000 intra-state from 1 June 2026 (primary). Commentary list of Rs 1 lakh states (Bihar, Chhattisgarh, Gujarat, Haryana, HP, Jharkhand, MP, Maharashtra, Odisha, Punjab, TN, Uttarakhand, Chandigarh, Delhi, Puducherry; Rajasthan different) is unverified. Exempt goods (Rule 138(14)): chapter 71 goods and jewellery, currency, petrol/diesel/alcohol/natural gas/ATF, goods exempt under Notification 7/2017 and 2/2017(Rate), non-motorised transport, etc.
+F3  ?  (M)    HSN on the e-way file: commentary says 6 digits needed above Rs 5 crore and 4 otherwise (from 1 Feb 2024). The app's "send the first 4 digits of a 6-digit code" is risky for large sellers. Needs a real upload test.
+F4  ?  (L)    Current bulk JSON version unknown. Keep version strings in one place; test on the portal.
+F5  OK        Validity: 1 day per 200 km. Not built; fine for launch.
+F6  PART (H)  Delivery challans, stock transfers and job work also need e-way bills above the limit. App notice only covers invoices.
+F7  OK (H)    "May need" is right. Use "more than Rs 50,000".
+
+=====================================================================
+G. HSN AND RATES
+=====================================================================
+G1  PART (H)  The app rate chart (dated 31 Mar 2026) is out of date: rate notifications on 1 May 2026 (beverages) and 1 Nov 2026 (a few goods), tobacco on 1 Feb 2026. A chart has no legal force; label it a suggestion with its date.
+G2  OK (H)    "Pre-packaged and labelled" = retail pack up to 25 kg or 25 litre with Legal Metrology declarations. Clothes, footwear: 5% up to Rs 2,500 per piece, 18% above. Show in plain words.
+G3  OK (H/M)  Unnamed goods fall to 18%, but exempt goods can be wrongly taxed by this default. Mark it "check".
+G4  PART (H)  3%, 1.5%, 0.25% rates are missing (see A8).
+G5  PART (M)  Show the chart date; warn when older than about 60 days.
+G6  ?  (L)    Search-HSN list and Table-12 master may differ; update frequency unknown. Show a warning, not an error.
+G7  OK        Service rates left to the user: fine.
+G8  OK (H)    The portal's own everyday-name search says "not legally binding". Keep the user confirming.
+H1  OK (H)    Composition: limit Rs 1.5 crore (Rs 75 lakh in 8 states: Arunachal, Manipur, Meghalaya, Mizoram, Nagaland, Sikkim, Tripura, Uttarakhand), Rs 50 lakh services. Rates: manufacturer 1%, trader 1%, restaurant 5%, services 6%. No inter-state supply. Bill of supply must say "composition taxable person, not eligible to collect tax on supplies". CMP-08 by the 18th after the quarter; GSTR-4 by 30 June.
+H2  PART (H/M) A registered "no tax" seller still reports exempt/nil supplies in Table 8 and Table 12.
+H3  WRONG (H) "My own tax or fee" is not allowed for anyone with a GSTIN.
+H4  CORRECTED 10 Dec 2026 (M) Earlier answer was too strong. Rules 46 and 49 list the particulars only; no heading is prescribed for a tax invoice, and no circular says a different heading invalidates it. What IS fixed: composition bill of supply carries the Rule 5 words at the top; revised invoice carries "Revised Invoice" (Rule 53); a credit/debit note states its nature (Rule 53(1A)(b)); a seller without a GSTIN must not collect GST (s.32). App now prints BILL OF SUPPLY for GSTIN holders not on GST, and never "Tax Invoice" for sellers without a GSTIN.
+H5  PART (H)  The option lapses the day turnover crosses the limit; add a warning as sales near the limit.
+L1(j) OK (M)  OTH for crate, BUN bunch, PAC pack: all fine; check against the tool's own drop-down.
+
+=====================================================================
+I/J/K. REPORTS, RECORDS, PRIVACY
+=====================================================================
+I1  PART (H/M) Rename "GST to pay" to "Estimated GST position (not a return)".
+I2  PART (H)  Expense credit must exclude blocked items (see E6). ASK: current s.17(5)(d) and (i) wording after Finance Act 2025.
+I3  PART (H)  A valid GSTIN is not enough for credit: s.16(2) needs the supplier's return filing, GSTR-2B and tax paid. Link the portal's "Search Taxpayer".
+I4  WRONG wording (H) A buyer's "debit note" for returned goods is not a GST document; the SUPPLIER issues a credit note. Rename "Purchase return (internal)". ASK which document to send with returned goods.
+I5  OK (M)    GST charged by a composition seller cannot be claimed.
+I6  ?  (L)    Profit and loss: not a GST question. Keep "management estimate". ASK if desired.
+I7  OK (H)    s.35 and Rule 56 need sales, purchase, stock, ITC and tax paid registers.
+J1  PART (H)  Keep records until 72 months after the DUE DATE OF THE ANNUAL RETURN for that year (longer during disputes). Example: FY 2024-25 return due 31 Dec 2025, keep till 31 Dec 2031.
+J2  PART (H)  Electronic records must be authenticated (digital signature), accessible at each place of business, produced on demand, with proper back-up (Rule 56, 57). A folder of CSV and PDF is not clearly enough. ASK.
+J3  WRONG (H) Rule 56 requires a log of EVERY entry edited or deleted when records are electronic. Applies to all registered persons. App logs invoice actions only; customers, items, purchases, stock have no log.
+J4  PART (M/L) DPDP: main duties start 13 May 2027 (notice, consent, security, breach notice within 72 hours report, erasure). The user's business is the data fiduciary for its customers' data. Erasure waits while GST retention applies. Penalties up to Rs 250 crore (not verified). ASK a lawyer.
+J5  PART (M)  A locked backup nobody can open does not meet Rule 57. Keep the warning; suggest an unlocked export with the CA.
+J6  ?  (L)    No GST rule found against cloud storage. ASK.
+J7  OK (L)    GSTIN in file names: low risk.
+J8  PART (L)  A note alone is not enough: click-through terms, disclaimer, liability cap, backups are the user's job. Needs a lawyer.
+K1  Ranking of what small sellers must do: 1 composition CMP-08/GSTR-4; 2 reverse charge; 3 receipt vouchers for service advances; 4 delivery challan (Rule 55); 5 export/LUT; 6 e-invoicing above Rs 5 crore; 7 GSTR-9 (exempt up to Rs 2 crore) and 9C; 8 cess (now nil). Not researched: GSTR-2B matching, TDS, TCS, ISD, ITC-04.

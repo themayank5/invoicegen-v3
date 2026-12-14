@@ -1,0 +1,93 @@
+E-WAY BILL RESEARCH, F1-F7 and L1(i). Date of research: 10 Dec 2026. No files in the project were edited.
+
+IMPORTANT LIMIT: ewaybillgst.gov.in and gst.gov.in refused my fetch tool (parse error). The only primary text I read was the CGST Rules compilation (CBIC PDF, updated about Sept 2021) and a West Bengal state circular. The CBIC text is old, so later amendments to it may be missed. Everything else below is commentary and is marked as such.
+
+SUMMARY (5 lines)
+1. The limit is "exceeds Rs 50,000", not "or more" (Rule 138(1)). The app's "MORE than" is correct. Rs 50,000 exactly needs no e-way bill. If any text or UI says "or more", it is wrong.
+2. Value includes GST and cess (Rule 138(1) Explanation 2). It excludes exempt goods on a mixed invoice. It is per consignment, from the invoice, bill of supply or delivery challan. The app's "invoice total including tax" is correct for an all-taxable invoice only. For a mixed invoice it overstates.
+3. Intra-state limit of Rs 1 lakh exists in many states (list in F2). West Bengal reduced its limit to Rs 50,000 from 1 June 2026 (primary source read). A single national limit is therefore wrong for many states. Job work and many exempt goods and movements are also not handled.
+4. The 6-digit HSN rule is probably the real issue for F3. Commentary says that from 1 Feb 2024 the e-way bill system needs at least 6 digits when annual turnover is above Rs 5 crore (B2B and exports), and at least 4 digits otherwise. The app's "4 or 8 digits" warning and its "send first 4 digits of a 6-digit code" feature need re-checking. The bulk JSON version number could not be confirmed.
+5. Not covered by the app: job work to another state (an e-way bill is needed whatever the value), consolidated bills, validity, and e-invoice IRN-linked e-way bills.
+
+F1 LIMIT
+1. VERDICT: PARTLY WRONG (wording right, measurement incomplete).
+2. RULE: CGST Rule 138(1): a registered person moving goods of consignment value "exceeding fifty thousand rupees" must generate an e-way bill. This applies for a supply, for reasons other than supply, and for inward supply from an unregistered person. Explanation 2 says value is the section 15 value declared in the invoice, bill of supply or delivery challan, and includes CGST, SGST, IGST and cess. It excludes exempt goods when one invoice covers both exempt and taxable goods. It is per consignment (per invoice or challan). Rule 138(7): if neither consignor nor consignee has generated one and the aggregate value of goods in one conveyance is MORE than Rs 50,000, the transporter generates it for inter-state supply. This applies to inter-state supply only, and the consignor and consignee obligation remains per consignment. Rule 138(3) first proviso allows voluntary generation below the limit. Inter-state job work: the 4th proviso to 138(1) requires an e-way bill irrespective of value, from principal or job worker. Handicrafts moved inter-state by a person exempt from registration also need one irrespective of value.
+3. SOURCE: https://cbic-gst.gov.in/pdf/24092021-CGST-Rules-2017-Part-A-Rules.pdf (opened, pages 139-144 of the compilation).
+4. CONFIDENCE: HIGH for the text as of Sept 2021. No later change to the Rs 50,000 figure was found.
+5. BETTER: Say "more than Rs 50,000". Compute value as total tax-inclusive value of taxable lines and exclude exempt lines. Keep the "several invoices in one vehicle" note, since the transporter duty is real. Add a flag for inter-state job work, which needs an e-way bill at any value.
+6. STILL NEEDS A CA: no, except one question. Is the note under "Below the limit" enough, given that the 138(7) transporter duty applies to inter-state supply only? This is a matter of wording.
+
+F2 STATE LIMITS AND EXEMPTIONS
+1. VERDICT: PARTLY WRONG (one national limit, no exempt list).
+2. RULE: Rule 138(14) (read in full):
+   (a) goods in the Annexure: LPG for household and non-domestic exempted category customers; kerosene sold under PDS; postal baggage moved by the Department of Posts; pearls, precious and semi-precious stones, precious metals and metals clad with them (Ch 71); jewellery, goldsmiths' and silversmiths' wares (Ch 71); currency; used personal and household effects; coral, unworked and worked.
+   (b) non-motorised conveyance.
+   (c) customs port, airport, air cargo complex or land customs station to an ICD or CFS for customs clearance.
+   (d) areas notified by the State.
+   (e) goods in the Schedule to Notification 2/2017-CT(Rate), other than de-oiled cake.
+   (f) alcohol for human consumption, petroleum crude, HSD, petrol, natural gas, ATF.
+   (g) Schedule III no-supply movements.
+   (h) goods under customs bond or supervision.
+   (i) transit cargo to or from Nepal or Bhutan.
+   (j) goods exempt under Notification 7/2017-CT(Rate) and 26/2017-CT(Rate).
+   (k) defence formation movements.
+   (l) Central or State government or local authority consignor sending by rail.
+   (m) empty cargo containers.
+   (n) up to 20 km to or from a weighbridge, with a Rule 55 delivery challan.
+   (o) empty LPG cylinders moved for reasons other than supply.
+   Rule 138(2A) was amended by Notification 05/2026-CT dated 26 Oct 2026, effective 1 Nov 2026, to add metro railway. That is from commentary only, not confirmed against the notification text.
+   States may set a higher intra-state limit under their own Rule 138(14). The following is from Cashfree commentary only, no notification numbers given. Rs 1,00,000 intra-state: Bihar, Chhattisgarh, Gujarat, Haryana, Himachal Pradesh, Jharkhand, Madhya Pradesh, Maharashtra, Odisha, Punjab, Tamil Nadu, Uttarakhand, Chandigarh, Delhi, Puducherry. Rajasthan: Rs 2,00,000 within a city and Rs 1,00,000 between cities (Cashfree table says Feb 2022). Other commentary adds exemptions for Gujarat intra-city and Madhya Pradesh intra-district. Maharashtra has some job-work exemptions under 50 km. Jammu and Kashmir intra-state is said to be wholly excluded (commentary, not verified).
+   West Bengal, PRIMARY: Trade Circular 01/2026 dated 25.05.2026, under Notification 02/2026-CT/GST dated 22.05.2026. From 1 June 2026, intra-state movement other than job work needs an e-way bill when value is "more than Rs 50,000". Intra-state job work (to a job worker, between job workers, or back to the principal) stays exempt. The older Rs 1 lakh figure and the Nov 2023 notification, which was held in abeyance, no longer apply.
+3. SOURCE: CBIC Rules PDF above (Rule 138(14) and Annexure). https://comtax.wb.gov.in/GST/GST_Trade_Circulars/WBGST_TC_01_2026_20260525.pdf (opened). State list: https://www.cashfree.com/blog/state-wise-eway-bill-limit/ (opened; commentary).
+4. CONFIDENCE: HIGH for the central rule text and for West Bengal. LOW for the other states, because no state notifications were opened and the commentary may be stale.
+5. BETTER: Add a state selector (the app already has the seller and buyer state). Use a per-state limit table with a "check your state" fallback. Suppress the notice for 138(14) goods that are easily detectable: HSN chapter 71, petroleum products and alcohol, goods the user marks exempt (nil-rated or exempt rate items), and the "no supply" case. Do not apply the state limit to inter-state movement.
+6. STILL NEEDS A CA: yes. Which state limits apply to the clients' actual states today? Also, should the app hold a state table that the developer must maintain?
+
+F3 HSN ON THE E-WAY FILE
+1. VERDICT: PARTLY WRONG / UNCLEAR.
+2. RULE: The e-way bill portal's own advisory is dated 5 Jan 2024. Per commentary, the e-way bill system validates HSN from 1 Feb 2024, in line with Notification 78/2020-CT dated 15 Oct 2020: at least 6 digits for B2B and export when annual turnover is above Rs 5 crore, and at least 4 digits when it is Rs 5 crore or below. The Cygnet article also gives 1 Oct 2023 as an earlier date, so sources differ on the start date. ICMAI says 6-digit and 8-digit codes are both valid where 6 is required. I could not confirm whether the portal also accepts exactly 4, 6 and 8, or whether 6-digit codes are accepted for bulk upload. The portal sheet's own "4 or 8" statement could not be verified.
+3. SOURCE: https://www.caclubindia.com/news/4-6-digit-hsn-reporting-in-e-way-bill-mandatory-from-1st-feb-2024-22998.asp (commentary). The official advisory was NOT opened.
+4. CONFIDENCE: MEDIUM.
+5. BETTER: Do not convert a 6-digit code to 4 digits for sellers with annual turnover above Rs 5 crore. Warn when the digit count is below the minimum for the seller's turnover (the app already holds turnover). Let 4, 6 and 8 digits through for lower turnover.
+6. STILL NEEDS A CA: yes. Please upload an actual test file and report what the portal accepts for 4, 6 and 8 digit HSN. This cannot be settled from documents.
+
+F4 BULK UPLOAD JSON FORMAT
+1. VERDICT: UNCLEAR.
+2. RULE: NOT FOUND for the current version number. The only version I could find is the NetSuite help page, which says the portal's JSON Preparation tool is "version 1.0.1118". Tally says NIC changed the JSON schema and the old tools stop working. "EWB JSON attributes version 1.1.1026" returned no hits. The official API documentation is said to be at https://docs.ewaybillgst.gov.in/apidocs/index.html, which I did not open.
+3. SOURCE: https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/article_1111054901.html (opened; commentary). Bulk Generation Tools are on the portal under Help then Tools.
+4. CONFIDENCE: LOW.
+5. BETTER: Keep the version strings in the app in one place so they can be changed. Make the real upload test the deciding check.
+6. STILL NEEDS A CA: yes. Upload one real or test JSON generated by the app, and send the exact portal message and the version shown on the portal's Bulk Generation Tools page.
+
+F5 VALIDITY AND CONSOLIDATED BILLS
+1. VERDICT: App does nothing; this is acceptable for launch but incomplete.
+2. RULE: Rule 138(10) validity is one day for up to 200 km and one more day for each 200 km or part thereof (changed from 100 km from 1 Jan 2021 by Notification 94/2020-CT). For over-dimensional cargo or multimodal shipment with one leg by ship it is one day per 20 km or part. Each day expires at midnight of the day after generation. The validity may be extended within 8 hours before or after expiry. Rule 138(9): the unique number is valid 15 days for Part B update; cancel within 24 hours unless the goods have been verified in transit. Part B (vehicle details) is needed for road movement (Rule 138(3) Explanation 2), except up to 50 km within the state from the consignor's place to the transporter's place of business, or from the transporter to the consignee. Rule 138(5): update Part B when changing vehicle. Rule 138(6): the transporter may generate a consolidated bill in FORM GST EWB-02 for multiple consignments in one conveyance. Rule 138(13): valid in every state.
+3. SOURCE: CBIC Rules PDF above.
+4. CONFIDENCE: HIGH for the Sept 2021 text.
+5. BETTER: After the app's file or portal step, show the validity (days) from a distance field. Consolidated bills are a transporter task, so keep them out of the app.
+6. STILL NEEDS A CA: no, not before launch.
+
+F6 GOODS WITHOUT AN INVOICE
+1. VERDICT: PARTLY WRONG (gap in coverage).
+2. RULE: Rule 138(1) covers movement "in relation to a supply, for reasons other than supply, or due to inward supply from an unregistered person". It uses a delivery challan as the document where no invoice is issued. Explanation 2 measures the value from the delivery challan. So the Rs 50,000 test applies to a delivery challan, a stock transfer between own GSTINs, and job work moves. Inter-state job work needs an e-way bill whatever the value (4th proviso). Intra-state job work is exempt in West Bengal (see F2) and in some other states. Rule 138A(5) lets the Commissioner require a delivery challan in place of an e-way bill for non-supply moves. Rule 138(14)(n): up to 20 km to a weighbridge, with a challan.
+3. SOURCE: CBIC Rules PDF above.
+4. CONFIDENCE: HIGH for the rule text.
+5. BETTER: Add the same "may need an e-way bill" notice to delivery challans, with a note for inter-state job work.
+6. STILL NEEDS A CA: yes. How often do clients ship by delivery challan, stock transfer or job work?
+
+F7 NOTICE WORDING
+1. VERDICT: CORRECT in spirit.
+2. RULE: "May need" is safe because of the 138(14) exemptions and state limits above. Do not say "or more". Use "more than".
+3. SOURCE: as F1 and F2.
+4. CONFIDENCE: HIGH.
+5. BETTER: Say "more than Rs 50,000 (some states Rs 1,00,000 within the state)".
+6. STILL NEEDS A CA: no.
+
+L1(i) E-WAY BILL LIMIT RULES BY STATE: see F2. Whether the "or more" vs "more than" distinction matters: yes. Rule 138(1) says exceeding, and the West Bengal circular says more than. A bill of exactly Rs 50,000 needs none.
+
+OTHER ITEMS ASKED
+- E-invoicing taxpayers: Rule 138A(2) and (3): the QR code carrying the IRN may be shown instead of a paper invoice, and Part A is auto-populated from the e-invoice. Commentary (ClearTax, Cygnet) says the IRP can create the e-way bill together with the IRN, or later, and Part B is then completed. If Part B is unknown, a Part-A slip is given to the transporter. An e-way bill cannot be generated for a cancelled IRN. Cancel the e-way bill first and the IRN after. Sources: https://cleartax.in/s/eway-bills-after-einvoice (not opened, snippet from search); confidence MEDIUM. The 1 Mar 2024 block of e-way bills without an IRN was withdrawn (search result, unverified).
+- Recent portal changes (commentary, MEDIUM/LOW): the Ship-To GSTIN becomes mandatory in Bill-To/Ship-To cases (15 June 2026 per one source, 1 Aug 2026 per another), URP is needed where the consignee is unregistered, and voluntary closure after delivery was added. Thomson Reuters says GSTN put the 1 Aug 2026 changes on hold on 29 Jul 2026, so the status is unclear. Source: https://www.taxscan.in/top-stories/new-changes-in-gst-e-way-bill-from-aug-1-2026-what-indian-businesses-need-to-know-1448377 (opened).
+- Part A and Part B fields: Part A is consignor and consignee GSTIN, place of delivery (PIN), invoice or challan number and date, value, HSN, reason for transport and transporter ID. Part B is vehicle number (and the transporter details when handed to one). Source: Rule 138(1), (2) and (3) only, which names the parts but does not list the fields. The field list itself is NOT FOUND in an official source.
+
+Files opened: the CBIC PDF and the West Bengal circular PDF were downloaded by the fetch tool into the tool-results folder of the session; no project files were changed.

@@ -1,0 +1,15 @@
+:host {
+  display: contents; /* body is a flex row: sidebar + main */
+}
+
+a.nav-item {
+  text-decoration: none;
+}
+
+/* open the database menu upwards */
+.sidebar-db-dropdown .sidebar-db-menu {
+  top: auto;
+  bottom: 100%;
+  left: 0;
+  right: 0;
+}

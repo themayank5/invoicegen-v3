@@ -1,0 +1,317 @@
+<app-welcome-notices />
+
+<ng-template #failed>
+  <div class="alert alert-warning" role="alert">One section of the dashboard could not be drawn. The other pages still work.</div>
+</ng-template>
+
+<main id="dashboardPage">
+  <div class="dashboard-page-body" id="edBody">
+  <section class="dashboard-card dash-home">
+
+    <!-- 1. today, or another period -->
+    @if (today(); as t) {
+      <section class="dash-card">
+        <div class="dash-card-head">
+          <div><h3 class="dash-card-title">{{ t.range.label }}</h3><span class="dash-card-date">{{ t.dates }}</span></div>
+          <label class="dash-range-pick"><span class="archive-filter-label">Period</span>&ngsp;<select class="form-select form-select-sm archive-range-select" data-dash-range="a" aria-label="Period" (change)="choose('a', $any($event.target).value)">
+            @for (r of ranges; track r[0]) { <option [value]="r[0]" [selected]="chosen().a === r[0]">{{ r[1] }}</option> }
+          </select></label>
+        </div>
+        <div class="dash-metrics dash-metrics-4">
+          <div class="dash-metric dash-click" data-dash-go="report:sales" role="button" tabindex="0" (click)="go('report:sales')" (keydown.enter)="keyGo($event, 'report:sales')" (keydown.space)="keyGo($event, 'report:sales')">
+            <span class="dash-metric-label">Sales</span><span class="dash-metric-value is-hero">{{ money(t.now.sales) }}</span>
+            <span class="dash-metric-sub"><span class="dash-chip" [class]="t.salesChip.cls">{{ t.salesChip.text }}</span>&ngsp;<span>with GST</span></span>
+          </div>
+          <div class="dash-metric dash-click" data-dash-go="archive:saved" role="button" tabindex="0" (click)="go('archive:saved')" (keydown.enter)="keyGo($event, 'archive:saved')" (keydown.space)="keyGo($event, 'archive:saved')">
+            <span class="dash-metric-label">Invoices</span><span class="dash-metric-value">{{ t.now.invoices }}</span>
+            <span class="dash-metric-sub">
+              @if (t.now.invoices) { <span class="dash-chip" [class]="t.invoiceChip.cls">{{ t.invoiceChip.text }}</span> }
+              @else { <span>none {{ t.range.key === 'today' ? 'yet' : 'in this period' }}</span> }
+            </span>
+          </div>
+          <div class="dash-metric dash-click" data-dash-go="report:daybook" role="button" tabindex="0" (click)="go('report:daybook')" (keydown.enter)="keyGo($event, 'report:daybook')" (keydown.space)="keyGo($event, 'report:daybook')">
+            <span class="dash-metric-label">Money received</span><span class="dash-metric-value">{{ money(t.collected) }}</span>
+            <span class="dash-metric-sub">
+              @if (t.allModes) { <span [title]="t.allModes">{{ t.modes }}</span> } @else if (t.modes) { {{ t.modes }} } @else { <span>nothing received</span> }
+            </span>
+          </div>
+          <div class="dash-metric dash-click" data-dash-go="expenses" role="button" tabindex="0" (click)="go('expenses')" (keydown.enter)="keyGo($event, 'expenses')" (keydown.space)="keyGo($event, 'expenses')">
+            <span class="dash-metric-label">Money paid out</span><span class="dash-metric-value">{{ money(t.out) }}</span>
+            <span class="dash-metric-sub">{{ t.outText }}</span>
+          </div>
+        </div>
+        <div class="dash-card-foot">Arrows compare with {{ t.range.than }}. Sales are after credit notes.</div>
+      </section>
+    } @else { <ng-container *ngTemplateOutlet="failed" /> }
+
+    <!-- 2. this month, or another period -->
+    @if (month(); as m) {
+      <section class="dash-card">
+        <div class="dash-card-head">
+          <div><h3 class="dash-card-title">{{ m.range.label }}</h3><span class="dash-card-date">{{ m.dates }}</span></div>
+          <label class="dash-range-pick"><span class="archive-filter-label">Period</span>&ngsp;<select class="form-select form-select-sm archive-range-select" data-dash-range="b" aria-label="Period" (change)="choose('b', $any($event.target).value)">
+            @for (r of ranges; track r[0]) { <option [value]="r[0]" [selected]="chosen().b === r[0]">{{ r[1] }}</option> }
+          </select></label>
+        </div>
+        <div class="dash-metrics dash-metrics-3">
+          <div class="dash-metric dash-click" data-dash-go="report:sales" role="button" tabindex="0" (click)="go('report:sales')" (keydown.enter)="keyGo($event, 'report:sales')" (keydown.space)="keyGo($event, 'report:sales')">
+            <span class="dash-metric-label">Sales</span><span class="dash-metric-value">{{ money(m.now.sales) }}</span>
+            <span class="dash-metric-sub"><span class="dash-chip" [class]="m.salesChip.cls">{{ m.salesChip.text }}</span>&ngsp;<span>{{ m.now.invoices }} invoice{{ m.now.invoices === 1 ? '' : 's' }}</span></span>
+          </div>
+          @if (m.gst) {
+            <div class="dash-metric dash-click" data-dash-go="report:gst" role="button" tabindex="0" (click)="go('report:gst')" (keydown.enter)="keyGo($event, 'report:gst')" (keydown.space)="keyGo($event, 'report:gst')">
+              <span class="dash-metric-label">GST collected</span><span class="dash-metric-value">{{ money(m.now.gst) }}</span>
+              <span class="dash-metric-sub"><span class="dash-chip" [class]="m.gstChip.cls">{{ m.gstChip.text }}</span>&ngsp;<span>on your sales</span></span>
+            </div>
+          }
+          <div class="dash-metric dash-click" data-dash-go="purchases" role="button" tabindex="0" (click)="go('purchases')" (keydown.enter)="keyGo($event, 'purchases')" (keydown.space)="keyGo($event, 'purchases')">
+            <span class="dash-metric-label">Purchases</span><span class="dash-metric-value">{{ money(m.now.purchases) }}</span>
+            <span class="dash-metric-sub"><span class="dash-chip" [class]="m.purchaseChip.cls">{{ m.purchaseChip.text }}</span>&ngsp;<span>bills from suppliers</span></span>
+          </div>
+          <div class="dash-metric dash-click" data-dash-go="expenses" role="button" tabindex="0" (click)="go('expenses')" (keydown.enter)="keyGo($event, 'expenses')" (keydown.space)="keyGo($event, 'expenses')">
+            <span class="dash-metric-label">Expenses</span><span class="dash-metric-value">{{ money(m.now.expenses) }}</span>
+            <span class="dash-metric-sub"><span class="dash-chip" [class]="m.expenseChip.cls">{{ m.expenseChip.text }}</span>&ngsp;<span>rent, salaries, bills</span></span>
+          </div>
+          <div class="dash-metric dash-click" data-dash-go="report:pl" role="button" tabindex="0" (click)="go('report:pl')" (keydown.enter)="keyGo($event, 'report:pl')" (keydown.space)="keyGo($event, 'report:pl')">
+            <span class="dash-metric-label">Profit (estimate)</span><span class="dash-metric-value" [class]="m.now.profit < 0 ? 'is-bad' : 'is-good'">{{ money(m.now.profit) }}</span>
+            <span class="dash-metric-sub"><span class="dash-chip" [class]="m.profitChip.cls">{{ m.profitChip.text }}</span>&ngsp;<span>{{ m.now.profit < 0 ? 'a loss so far' : 'after cost of goods and expenses' }}</span></span>
+          </div>
+          @if (m.gst) {
+            <div class="dash-metric dash-click" data-dash-go="report:gstpay" role="button" tabindex="0" (click)="go('report:gstpay')" (keydown.enter)="keyGo($event, 'report:gstpay')" (keydown.space)="keyGo($event, 'report:gstpay')">
+              <span class="dash-metric-label">GST position (estimate)</span><span class="dash-metric-value">{{ money(m.now.gstPosition) }}</span>
+              <span class="dash-metric-sub"><span>{{ m.now.gstPosition < 0 ? 'credit to carry forward' : 'to pay, before checking GSTR-2B' }}</span></span>
+            </div>
+          }
+        </div>
+        <div class="dash-card-foot">Arrows compare with {{ m.range.than }}. For costs, a fall is shown in green.</div>
+      </section>
+    } @else { <ng-container *ngTemplateOutlet="failed" /> }
+
+    <!-- 3. needs your attention -->
+    @if (attention(); as items) {
+      <section class="dash-card">
+        <div class="dash-card-head"><div><h3 class="dash-card-title">Needs your attention</h3><span class="dash-card-date">{{ items.length ? items.length + ' thing' + (items.length === 1 ? '' : 's') + ' to look at' + (items.length > 5 ? ' · scroll for more' : '') : 'all clear' }}</span></div></div>
+        @if (items.length) {
+          <div [class.dash-attn-scroll]="items.length > 5" [attr.tabindex]="items.length > 5 ? 0 : null" [attr.aria-label]="items.length > 5 ? 'Things that need attention, scroll for more' : null">
+            <ul class="dash-attn dash-attn-2">
+              @for (i of items; track $index) {
+                <li [class]="'is-' + i.level"><span class="dash-attn-badge">{{ i.n }}</span><div class="dash-attn-main"><span class="dash-attn-title">{{ i.title }}</span><span class="dash-attn-detail">{{ i.detail }}</span></div><button type="button" class="btn btn-sm dash-link" [attr.data-dash-go]="i.go" (click)="go(i.go)">{{ i.label }} →</button></li>
+              }
+            </ul>
+          </div>
+        } @else {
+          <div class="dash-empty dash-allclear"><span>✓</span> Nothing needs your attention right now.</div>
+        }
+      </section>
+    } @else { <ng-container *ngTemplateOutlet="failed" /> }
+
+    <!-- 4. money to collect and to pay -->
+    <div class="dash-two">
+      @if (collect(); as c) {
+        <section class="dash-card dash-money-card">
+          <div class="dash-card-head">
+            <div><h3 class="dash-card-title">Money to collect</h3><span class="dash-card-date">{{ c.all ? 'owed on all invoices' : 'owed on invoices from ' + c.period }}</span></div>
+            <div class="dash-head-tools">
+              <label class="dash-range-pick"><span class="archive-filter-label">Period</span>&ngsp;<select class="form-select form-select-sm archive-range-select" data-dash-range="c" aria-label="Period" (change)="choose('c', $any($event.target).value)">
+                @for (r of allRanges; track r[0]) { <option [value]="r[0]" [selected]="chosen().c === r[0]">{{ r[1] }}</option> }
+              </select></label>
+              <button type="button" class="btn btn-sm dash-link" data-dash-go="report:receivables" (click)="go('report:receivables')">Details →</button>
+            </div>
+          </div>
+          @if (c.total) {
+            <div class="dash-money-total">{{ money(c.total) }}</div>
+            <div class="dash-money-sub">from {{ c.customers }} customer{{ c.customers === 1 ? '' : 's' }}@if (c.overdue) {&ngsp;· <span class="dash-late">{{ money(c.overdue) }} overdue</span>}</div>
+            <ng-container *ngTemplateOutlet="split; context: { $implicit: c.split }" />
+            <div class="dash-sub">Who owes the most</div>
+            <ul class="dash-list">
+              @for (p of c.top; track p.name) {
+                <li class="dash-list-row"><div class="dash-list-main"><span class="dash-list-name">{{ p.name }}</span><span class="dash-list-sub" [class.is-bad]="p.overdue > 0">{{ p.overdue ? money(p.overdue) + ' overdue' : 'not yet due' }}</span></div><b class="dash-list-amount">{{ money(p.owed) }}</b></li>
+              }
+            </ul>
+          } @else {
+            <div class="dash-empty">Nobody owes you money on invoices {{ c.all ? '' : 'in this period' }}.</div>
+          }
+          @if (c.earlier > 0.005) {
+            <div class="dash-card-foot dash-earlier">{{ money(c.earlier) }} more is still owed from before this period. <button type="button" class="btn btn-link p-0" data-dash-set="c:all" (click)="choose('c', 'all')">Show all time</button></div>
+          }
+        </section>
+      } @else { <ng-container *ngTemplateOutlet="failed" /> }
+
+      @if (pay(); as p) {
+        <section class="dash-card dash-money-card">
+          <div class="dash-card-head">
+            <div><h3 class="dash-card-title">Money to pay</h3><span class="dash-card-date">{{ p.all ? 'owed on all bills' : 'owed on bills from ' + p.period }}</span></div>
+            <div class="dash-head-tools">
+              <label class="dash-range-pick"><span class="archive-filter-label">Period</span>&ngsp;<select class="form-select form-select-sm archive-range-select" data-dash-range="d" aria-label="Period" (change)="choose('d', $any($event.target).value)">
+                @for (r of allRanges; track r[0]) { <option [value]="r[0]" [selected]="chosen().d === r[0]">{{ r[1] }}</option> }
+              </select></label>
+              <button type="button" class="btn btn-sm dash-link" data-dash-go="purchases" (click)="go('purchases')">Open bills →</button>
+            </div>
+          </div>
+          @if (p.total) {
+            <div class="dash-money-total">{{ money(p.total) }}</div>
+            <div class="dash-money-sub">to {{ p.suppliers }} supplier{{ p.suppliers === 1 ? '' : 's' }}@if (p.late) {&ngsp;· <span class="dash-late">{{ money(p.late) }} overdue</span>}</div>
+            <ng-container *ngTemplateOutlet="split; context: { $implicit: p.split }" />
+            <div class="dash-sub">Next to pay</div>
+            @if (p.next.length) {
+              <ul class="dash-list">
+                @for (x of p.next; track $index) {
+                  <li class="dash-list-row"><div class="dash-list-main"><span class="dash-list-name">{{ x.name }}</span><span class="dash-list-sub" [class.is-bad]="x.overdue">{{ x.sub }}</span></div><b class="dash-list-amount">{{ money(x.due) }}</b></li>
+                }
+              </ul>
+            } @else {
+              <div class="dash-empty">No unpaid bills, only challans.</div>
+            }
+            @if (p.challans) {
+              <div class="dash-card-foot">Includes {{ money(p.challanDue) }} on {{ p.challans }} challan{{ p.challans === 1 ? '' : 's' }} not billed yet.</div>
+            }
+          } @else {
+            <div class="dash-empty">You owe nothing on bills {{ p.all ? '' : 'in this period' }}.</div>
+          }
+          @if (p.earlier > 0.005) {
+            <div class="dash-card-foot dash-earlier">{{ money(p.earlier) }} more is still unpaid from before this period. <button type="button" class="btn btn-link p-0" data-dash-set="d:all" (click)="choose('d', 'all')">Show all time</button></div>
+          }
+        </section>
+      } @else { <ng-container *ngTemplateOutlet="failed" /> }
+    </div>
+
+    <!-- 5. recent invoices and payments -->
+    @if (recent(); as r) {
+      <div class="dash-two">
+        <section class="dash-card">
+          <div class="dash-card-head"><div><h3 class="dash-card-title">Recent invoices</h3><span class="dash-card-date">the last 5</span></div><button type="button" class="btn btn-sm dash-link" data-dash-go="archive:saved" (click)="go('archive:saved')">All invoices →</button></div>
+          @if (r.invoices.length) {
+            <ul class="dash-list">
+              @for (x of r.invoices; track $index) {
+                <li class="dash-list-row"><div class="dash-list-main"><span class="dash-list-name">{{ x.record.customerName || '(no customer)' }}</span><span class="dash-list-sub"><button type="button" class="btn btn-link p-0 gstr1-link" (click)="preview.set(x.record)">{{ x.record.invoiceNo }}</button> · {{ date(x.record.invoiceDate) }}</span></div><span class="dash-chip" [style.background]="x.chip[1]" [style.color]="x.chip[2]">{{ x.chip[0] }}</span><b class="dash-list-amount">{{ money(x.record.total) }}</b></li>
+              }
+            </ul>
+          } @else {
+            <div class="dash-empty">No saved invoices yet.</div>
+          }
+        </section>
+        <section class="dash-card">
+          <div class="dash-card-head"><div><h3 class="dash-card-title">Payments received</h3><span class="dash-card-date">the last 5</span></div><button type="button" class="btn btn-sm dash-link" data-dash-go="report:daybook" (click)="go('report:daybook')">Day book →</button></div>
+          @if (r.payments.length) {
+            <ul class="dash-list">
+              @for (x of r.payments; track $index) {
+                <li class="dash-list-row"><div class="dash-list-main"><span class="dash-list-name">{{ x.payment.customerName || '(no customer)' }}</span><span class="dash-list-sub">{{ x.sub }}</span></div><b class="dash-list-amount">{{ money(+x.payment.amount) }}</b></li>
+              }
+            </ul>
+          } @else {
+            <div class="dash-empty">No payments recorded yet.</div>
+          }
+        </section>
+      </div>
+    } @else { <ng-container *ngTemplateOutlet="failed" /> }
+
+    <!-- 6. sales and purchases, and the best sellers -->
+    @if (chart(); as c) {
+      <section class="dash-card">
+        <div class="dash-card-head">
+          <div><h3 class="dash-card-title">Sales and purchases</h3><span class="dash-card-date">{{ c.name }} · sales {{ money(c.sales) }} · purchases {{ money(c.purchases) }}</span></div>
+          <div class="dash-head-tools">
+            <span class="dash-legend"><i class="is-sales"></i>Sales <i class="is-buy"></i>Purchases</span>
+            <label class="dash-range-pick"><span class="archive-filter-label">Period</span>&ngsp;<select class="form-select form-select-sm archive-range-select" data-dash-range="e" aria-label="Period" (change)="choose('e', $any($event.target).value)">
+              @for (r of chartRanges; track r[0]) { <option [value]="r[0]" [selected]="chosen().e === r[0]">{{ r[1] }}</option> }
+            </select></label>
+          </div>
+        </div>
+        <div class="dash-chart" [class.is-dense]="c.dense" role="img" [attr.aria-label]="'Sales and purchases, ' + c.name">
+          @for (b of c.bars; track $index) {
+            <div class="dash-bar-group" [title]="b.title">
+              <div class="dash-bar-pair"><span class="dash-bar is-sales" [style.height]="b.salesHeight"><i>{{ b.salesText }}</i></span><span class="dash-bar is-buy" [style.height]="b.purchaseHeight"><i>{{ b.purchaseText }}</i></span></div>
+              <div class="dash-bar-label">{{ b.label }}</div>
+            </div>
+          }
+        </div>
+      </section>
+    } @else { <ng-container *ngTemplateOutlet="failed" /> }
+
+    @if (top(); as t) {
+      <div class="dash-two">
+        <section class="dash-card">
+          <div class="dash-card-head">
+            <div><h3 class="dash-card-title">Top customers</h3><span class="dash-card-date">{{ t.label }}</span></div>
+            <div class="dash-head-tools"><label class="dash-range-pick"><span class="archive-filter-label">Period</span>&ngsp;<select class="form-select form-select-sm archive-range-select" data-dash-range="f" aria-label="Period" (change)="choose('f', $any($event.target).value)">
+              @for (r of topRanges; track r[0]) { <option [value]="r[0]" [selected]="chosen().f === r[0]">{{ r[1] }}</option> }
+            </select></label></div>
+          </div>
+          @if (t.customers.length) {
+            <ul class="dash-list">
+              @for (r of t.customers; track $index) {
+                <li class="dash-list-row"><span class="dash-rank">{{ $index + 1 }}</span><div class="dash-list-main"><span class="dash-list-name">{{ r.name }}</span><span class="dash-list-sub">{{ r.count }} invoice{{ r.count === 1 ? '' : 's' }}</span></div><b class="dash-list-amount">{{ money(r.total) }}</b></li>
+              }
+            </ul>
+          } @else {
+            <div class="dash-empty">No sales in this period.</div>
+          }
+        </section>
+        <section class="dash-card">
+          <div class="dash-card-head">
+            <div><h3 class="dash-card-title">Top items</h3><span class="dash-card-date">{{ t.label }}</span></div>
+            <div class="dash-head-tools"><label class="dash-range-pick"><span class="archive-filter-label">Period</span>&ngsp;<select class="form-select form-select-sm archive-range-select" data-dash-range="f" aria-label="Period" (change)="choose('f', $any($event.target).value)">
+              @for (r of topRanges; track r[0]) { <option [value]="r[0]" [selected]="chosen().f === r[0]">{{ r[1] }}</option> }
+            </select></label></div>
+          </div>
+          @if (t.items.length) {
+            <ul class="dash-list">
+              @for (r of t.items; track $index) {
+                <li class="dash-list-row"><span class="dash-rank">{{ $index + 1 }}</span><div class="dash-list-main"><span class="dash-list-name">{{ r.name }}</span><span class="dash-list-sub">{{ r.sold }}</span></div><b class="dash-list-amount">{{ money(r.total) }}</b></li>
+              }
+            </ul>
+          } @else {
+            <div class="dash-empty">No sales in this period.</div>
+          }
+        </section>
+      </div>
+    }
+
+    <!-- 7. due dates -->
+    @if (due(); as d) {
+      <section class="dash-card">
+        <div class="dash-card-head"><div><h3 class="dash-card-title">Due dates</h3><span class="dash-card-date">{{ d.gst ? 'usually; dates can change, check the GST portal' : 'your tax type' }}</span></div></div>
+        @if (d.gst) {
+          <ul class="dash-list">
+            @for (r of d.rows; track $index) {
+              <li class="dash-list-row"><div class="dash-list-main"><span class="dash-list-name">{{ r.form }} <span class="text-muted fw-normal">for {{ r.period }}</span></span><span class="dash-list-sub">{{ r.sub }}</span></div><span class="dash-due-state"><span [class]="r.tag.cls" [style.background]="r.filed ? '#dcfce7' : null" [style.color]="r.filed ? '#166534' : null">{{ r.tag.text }}</span></span><button type="button" class="btn btn-sm dash-link" [attr.data-dash-go]="r.go" (click)="go(r.go)">Open →</button></li>
+            }
+          </ul>
+          <div class="dash-card-foot">{{ d.note }}</div>
+        } @else {
+          <div class="dash-empty">{{ d.note }}</div>
+        }
+      </section>
+    } @else { <ng-container *ngTemplateOutlet="failed" /> }
+
+    <!-- 8. data and backup -->
+    @if (data(); as d) {
+      <section class="dash-card">
+        <div class="dash-card-head">
+          <div><h3 class="dash-card-title">Data and backup</h3><span class="dash-card-date">{{ d.counts }}</span></div>
+          <button type="button" class="btn btn-sm" [class]="d.ok ? 'btn-outline-primary' : 'btn-primary'" data-dash-go="backup" (click)="go('backup')">{{ d.ok ? 'Backup & Restore' : 'Back up now' }}</button>
+        </div>
+        <div class="dash-split dash-split-3">
+          <div><span class="dash-split-label">Data folder</span><b [class]="d.connected ? 'text-success' : 'text-danger'">{{ d.connected ? 'Connected' : 'Not connected' }}</b><small class="text-muted">{{ d.connected ? 'your CSV files are saved here' : 'connect it in Backup & Restore' }}</small></div>
+          <div><span class="dash-split-label">Last backup</span><b [class]="d.ok ? 'text-success' : 'text-danger'">{{ d.label }}</b><small class="text-muted">{{ d.when }}</small></div>
+          <div><span class="dash-split-label">Automatic backup</span><b [class]="d.auto.cls">{{ d.auto.head }}</b><small class="text-muted">{{ d.auto.sub }}@if (d.auto.off) {&ngsp;<button type="button" class="btn btn-sm dash-link" data-dash-go="backup" (click)="go('backup')">Turn on →</button>}</small></div>
+        </div>
+      </section>
+    } @else { <ng-container *ngTemplateOutlet="failed" /> }
+
+  </section>
+  </div>
+</main>
+
+<ng-template #split let-s>
+  <div class="dash-bar-track" role="img" [attr.aria-label]="s.label">
+    @for (bar of s.bars; track $index) { <span [style.width]="bar.width" [style.background]="bar.color" [title]="bar.title"></span> }
+  </div>
+  <div class="dash-split">
+    @for (p of s.parts; track p.label) { <div><span class="dash-split-label"><i [style.background]="p.color"></i>{{ p.label }}</span><b>{{ money(p.value) }}</b></div> }
+  </div>
+</ng-template>
+
+@if (preview(); as record) {
+  <app-invoice-preview [record]="record" (closed)="closePreview()" (cancel)="handOver('cancel', $event)" (note)="handOver($event.kind, $event.record)" (eway)="handOver('eway', $event)" />
+}

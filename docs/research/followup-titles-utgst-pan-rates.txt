@@ -1,0 +1,28 @@
+FOLLOW-UP RESEARCH, 10 December 2026 (four items the first round only partly verified). Summary of the agents' reports; confidence as given by them.
+
+1. TITLES (rule pages read as raw HTML: Rules 5, 46, 49, 50, 53 = HIGH; s.31 only from secondary text = MEDIUM)
+ - Rule 46 opening: "a tax invoice referred to in section 31 shall be issued by the registered person containing the following particulars" (a) to (s). No clause requires the words "Tax Invoice". Blog claims that 46(a) requires the heading are wrong.
+ - Rule 46A: "invoice-cum-bill of supply" may be issued for taxable plus exempt supplies to an UNREGISTERED person only.
+ - Rule 49 (bill of supply) (a) to (h): no heading. Rule 5(1)(f): composition bill of supply must carry "composition taxable person, not eligible to collect tax on supplies" at the top.
+ - Rule 53(1)(a): "Revised Invoice" prominently. Rule 53(1A)(b): nature of the document for credit/debit notes.
+ - Rule 55 delivery challan copy words: ORIGINAL FOR CONSIGNEE, DUPLICATE FOR TRANSPORTER, TRIPLICATE FOR CONSIGNER.
+ - s.32(1): a person who is not registered shall not collect tax.
+ - No CBIC circular found on headings. The notification listing the s.31(2) service categories was not found.
+
+2. UTGST (UTGST Act text read: HIGH)
+ - s.1(2) and 2(8): Andaman and Nicobar Islands, Lakshadweep, Dadra and Nagar Haveli and Daman and Diu, Ladakh, Chandigarh, other territory.
+ - Delhi and Puducherry (own State GST Acts) and Jammu and Kashmir (J&K GST Act; secondary source for the 30-10-2019 order) keep SGST.
+ - IGST Act s.7(1)(b): supply between two different Union territories is inter-State.
+ - GSTR-3B column heading: "State/UT Tax". State codes from secondary lists; code 26 is the weakest (M).
+
+3. AGGREGATE TURNOVER (primary PDFs unreadable; portal QRMP FAQ read: HIGH)
+ - s.2(6): PAN-wide, all India, excludes taxes and cess, RCM inward supplies excluded, exempt supplies and exports included.
+ - HSN (78/2020): preceding financial year, up to Rs 5 crore 4 digits, above 6.
+ - QRMP: PAN-based turnover up to Rs 5 crore; each GSTIN may choose separately.
+ - E-invoicing: more than Rs 5 crore in any year from 2017-18 (M); PAN-wide.
+ - Composition: all GSTINs of a PAN must opt together. Late-fee text for 19/2021 and 20/2021 not retrieved here (the first-round agent had read it).
+
+4. RATES (gazette copy of 9/2025 read: HIGH)
+ - 9/2025-CT(Rate), effective 22 Sep 2025: Schedule I 2.5%, II 9%, III 20%, IV 1.5%, V 0.125%, VI 0.75%, VII 14%. 19/2025 (1 Feb 2026, M) moved tobacco and pan masala to 40% and omitted Schedule VII. 01/2026 (1 May 2026): HSN code fixes only. 02/2026 (1 Nov 2026, read: HIGH): fertilisers S.No. 237, retreaded tractor tyres 5%, other retreaded tyres 18%. 03/2026 to 10/2026: no goods-rate change (M).
+ - 0.1% IGST / 0.05% CGST merchant exporter: 40/2017 and 41/2017 (M-L).
+ - Section 14 (change in rate): from memory only. GSTR-1 permitted rate list: not found.

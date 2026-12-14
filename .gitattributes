@@ -1,0 +1,2 @@
+# keep the exact line endings: the tests compare byte for byte
+src/testing/**/*.csv -text

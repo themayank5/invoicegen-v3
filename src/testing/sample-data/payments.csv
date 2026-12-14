@@ -1,0 +1,6 @@
+﻿payment_id,date,invoice_no,customer_name,amount,mode,reference,note,auto
+"P-SAMPLE-001","2026-06-27","INV/26-27/001","Gupta Traders","8820.00","cash","","Paid when the invoice was saved","yes"
+"P-SAMPLE-002","2026-08-25","INV/26-27/002","Patel Kirana & Supplies","2000.00","upi","UPI 6123 4567 8901","Advance; the rest on delivery",""
+"P-SAMPLE-003","2026-09-06","INV/26-27/003","Gupta Traders","6501.80","upi","","Paid when the invoice was saved","yes"
+"P-SAMPLE-004","2026-10-25","INV/26-27/004","Sharma General Store","3400.00","cash","","Paid when the invoice was saved","yes"
+"PMX8WGIXV4Y3N","2026-11-26","INV/26-27/006","Patel Kirana & Supplies","10968.50","cash","","Paid when the invoice was saved","yes"

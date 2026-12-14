@@ -1,0 +1,93 @@
+<div class="customer-drawer-backdrop no-print is-open" (click)="closed.emit()"></div>
+<aside class="customer-drawer profile-drawer add-drawer is-open no-print" role="dialog" aria-modal="true" aria-labelledby="customerFormTitle">
+  <form class="customer-drawer-form add-drawer-form" novalidate (submit)="save($event)">
+    <header class="customer-drawer-header">
+      <div>
+        <h2 id="customerFormTitle">{{ customer() ? 'Edit customer details' : 'Add a customer' }}</h2>
+        <p>{{ customer() ? 'Changes will be saved to customers.csv.' : 'Saved to your customer list, ready to pick on any invoice.' }}</p>
+      </div>
+      <button type="button" class="btn-close" aria-label="Close" (click)="closed.emit()"></button>
+    </header>
+    <div class="customer-drawer-body">
+      <div class="profile-drawer-grid">
+        <label class="customer-drawer-field">Customer name
+          <input #first class="form-control" [formField]="fields.name" autocomplete="organization" placeholder="Enter customer name">
+        </label>
+        <div class="customer-drawer-field">
+          <label for="customerGstin">GSTIN</label>
+          <input id="customerGstin" class="form-control" [formField]="fields.gstin" placeholder="Enter GSTIN (optional)"
+            [class.is-invalid]="gstinCheck().status === 'error'" [class.gstin-warn]="gstinCheck().status === 'warn'"
+            [title]="gstinCheck().status === 'error' || gstinCheck().status === 'warn' ? gstinCheck().message : ''">
+          <span class="gstin-hint d-block"><app-gstin-status [value]="gstin()" /></span>
+        </div>
+        <label class="customer-drawer-field">Phone
+          <input class="form-control" data-check="Phone" [formField]="fields.phone" appContact="phone" type="tel" autocomplete="tel" placeholder="Enter phone number">
+        </label>
+        <label class="customer-drawer-field">Email
+          <input class="form-control" data-check="Email" [formField]="fields.email" appContact="email" inputmode="email" autocomplete="email" placeholder="Enter email address">
+        </label>
+        <label class="customer-drawer-field profile-drawer-wide">Billing address
+          <input class="form-control" [formField]="fields.billing" autocomplete="street-address" placeholder="Enter billing address">
+        </label>
+        @if (!customer()) {
+        <label class="customer-drawer-field profile-drawer-wide">Shipping address
+          <input class="form-control" [formField]="fields.shipping" autocomplete="off" placeholder="Optional – if different from billing">
+        </label>
+        }
+        <label class="customer-drawer-field">Price list
+          <select class="form-select" [formField]="fields.priceList">
+            <option value="retail">Retail price</option>
+            <option value="wholesale">Wholesale price</option>
+          </select>
+        </label>
+      </div>
+
+      @if (customer()) {
+        <div class="rep-block">
+          <div class="rep-head"><strong>Other contacts</strong><span class="form-text">People to reach besides the main phone and email above.</span></div>
+          <div class="rep-rows">
+            @for (row of fields.contacts; track row; let i = $index) {
+              <div class="rep-row">
+                <input class="form-control form-control-sm" [formField]="row.name" placeholder="Contact name" aria-label="Contact name">
+                <input class="form-control form-control-sm" [formField]="row.role" placeholder="Role (e.g. Accounts)" aria-label="Contact role">
+                <input class="form-control form-control-sm" data-check="Other contact phone" [formField]="row.phone" appContact="phone" type="tel" placeholder="Phone" aria-label="Contact phone">
+                <input class="form-control form-control-sm" data-check="Other contact email" [formField]="row.email" appContact="email" inputmode="email" placeholder="Email" aria-label="Contact email">
+                <button type="button" class="btn btn-sm btn-outline-danger rep-remove" (click)="removeContact(i)">Remove</button>
+              </div>
+            }
+          </div>
+          <button type="button" class="btn btn-sm btn-outline-primary" (click)="addContact()">+ Add contact</button>
+        </div>
+        <div class="rep-block">
+          <div class="rep-head"><strong>Shipping addresses</strong><span class="form-text">Pick one of these as “Ship to” while creating an invoice.</span></div>
+          <div class="rep-rows">
+            @for (row of fields.addresses; track row; let i = $index) {
+              <div class="rep-row">
+                <input class="form-control form-control-sm rep-wide" [formField]="row.label" placeholder="Label (e.g. Warehouse, Branch – Pune)" aria-label="Address label">
+                <textarea class="form-control form-control-sm rep-wide" [formField]="row.address" rows="2" placeholder="Full shipping address" aria-label="Shipping address"></textarea>
+                <input class="form-control form-control-sm" data-check="Shipping address phone" [formField]="row.phone" appContact="phone" type="tel" placeholder="Phone at this address" aria-label="Shipping phone">
+                <input class="form-control form-control-sm" data-check="Shipping address email" [formField]="row.email" appContact="email" inputmode="email" placeholder="Email at this address" aria-label="Shipping email">
+                <button type="button" class="btn btn-sm btn-outline-danger rep-remove" (click)="removeAddress(i)">Remove</button>
+              </div>
+            }
+          </div>
+          <button type="button" class="btn btn-sm btn-outline-primary" (click)="addAddress()">+ Add shipping address</button>
+        </div>
+      }
+      @if (!customer()) {
+        <app-csv-import noun="customers" pickTitle="Choose a customer CSV file to import"
+          help="Easiest: download the template. It has the same fields as this form and one example row (it is not imported). Required: Customer name, Billing address. Optional: GSTIN, Phone, Email, Shipping address, Price list (Retail or Wholesale), Active (yes/no). Customers already in the list are skipped."
+          (template)="template.emit()" (file)="importFile.emit($event)" />
+      }
+      @if (error()) {
+        <div class="alert alert-danger small mt-3 mb-0" role="alert">{{ error() }}</div>
+      }
+    </div>
+    <footer class="customer-drawer-footer">
+      <button type="button" class="btn btn-outline-secondary" (click)="closed.emit()">Cancel</button>
+      <button type="submit" class="btn btn-primary" [disabled]="busy()">
+        {{ customer() ? 'Save changes' : 'Add Customer' }}
+      </button>
+    </footer>
+  </form>
+</aside>

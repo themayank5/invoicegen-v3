@@ -1,0 +1,186 @@
+<main id="dashboardPage">
+  <div class="dashboard-page-body">
+  <section class="dashboard-card">
+  @if (!database.data()) {
+    <div class="alert alert-info" role="status">Connect your data folder with the <strong>Database</strong> button to see your items.</div>
+  } @else {
+    <div class="kpi-grid">
+      @for (card of cards(); track card.label) {
+        @if (card.filter) {
+          <button type="button" class="kpi-card is-clickable" [class]="card.color" [class.is-selected]="filter() === card.filter" (click)="filter.set(card.filter)">
+            <span class="kpi-label">{{ card.label }}</span><span class="kpi-value">{{ card.value }}</span><span class="kpi-sub">{{ card.sub }}</span>
+          </button>
+        } @else {
+          <div class="kpi-card" [class]="card.color">
+            <span class="kpi-label">{{ card.label }}</span><span class="kpi-value">{{ card.value }}</span><span class="kpi-sub">{{ card.sub }}</span>
+          </div>
+        }
+      }
+    </div>
+
+    <div class="customer-directory-heading">
+      <strong>Item list</strong>
+      <div class="customer-directory-tools">
+        <select class="form-select form-select-sm customer-filter-select" aria-label="Filter items" (change)="filter.set($any($event.target).value)">
+          @for (f of filters(); track f[0]) { <option [value]="f[0]" [selected]="f[0] === filter()">{{ f[1] }}</option> }
+        </select>
+        <div class="directory-search-control">
+          <input class="form-control form-control-sm directory-search" type="search" placeholder="Search items…"
+            aria-label="Search items" [value]="search()" (input)="search.set($any($event.target).value)">
+          <svg class="directory-search-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"></circle><path d="m10.5 10.5 3 3"></path></svg>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm add-drawer-open" (click)="open.set({ view: 'add' })">+ Add item</button>
+      </div>
+    </div>
+
+    @if (selected().size || bulkUndo()) {
+      <div class="bulk-bar" role="region" aria-label="Bulk actions">
+        @if (selected().size) {
+          <span class="bulk-count"><strong>{{ selected().size }}</strong> selected</span>
+          @if (tax().taxMode === 'gst') {
+            <div class="bulk-gst">
+              <select class="form-select form-select-sm" aria-label="GST rate to apply" (change)="bulkGst.set($any($event.target).value)">
+                @for (rate of gstRates; track rate) { <option [value]="rate" [selected]="'' + rate === bulkGst()">{{ rate }}%</option> }
+              </select>
+              <button type="button" class="btn btn-sm btn-outline-primary" (click)="setGst()">Set GST %</button>
+            </div>
+          }
+          <div class="bulk-gst">
+            <select class="form-select form-select-sm" aria-label="Unit to apply" (change)="bulkUnit.set($any($event.target).value)">
+              @for (unit of units; track unit) { <option [value]="unit" [selected]="unit === bulkUnit()">{{ unit }}</option> }
+            </select>
+            <button type="button" class="btn btn-sm btn-outline-primary" (click)="setUnit()">Set unit</button>
+          </div>
+          <button type="button" class="btn btn-sm btn-primary" (click)="openBulk('price')">Change prices…</button>
+          <button type="button" class="btn btn-sm btn-primary" (click)="openBulk('stock')">Adjust stock…</button>
+          <button type="button" class="btn btn-sm btn-outline-secondary" (click)="exportSelected()">Export CSV</button>
+          <button type="button" class="btn btn-sm btn-outline-success" (click)="setActive(true)">Mark active</button>
+          <button type="button" class="btn btn-sm btn-outline-secondary" (click)="setActive(false)">Mark inactive</button>
+          <button type="button" class="btn btn-sm btn-outline-danger" (click)="removeSelected()">Delete</button>
+        }
+        @if (bulkUndo(); as undo) {
+          <button type="button" class="btn btn-sm btn-outline-dark" title="Put the changed values back" (click)="undoBulk()">↶ Undo: {{ undo.label }}</button>
+        }
+        @if (selected().size) {
+          <button type="button" class="btn btn-sm btn-link" (click)="clearSelection()">Clear selection</button>
+        }
+      </div>
+    }
+
+    <div class="customer-directory-table-wrap item-table-wrap">
+      <table appMobileCards class="table table-sm table-striped table-hover table-bordered align-middle customer-directory-table item-directory-table">
+        <thead class="table-light">
+          <tr>
+            <th scope="col" class="item-select-cell">
+              <div class="item-select-wrap">
+                <input class="form-check-input" type="checkbox" aria-label="Select all items on this page" [checked]="allPageSelected()"
+                  [disabled]="!pageRows().length" (change)="selectPage($any($event.target).checked)"><span>#</span>
+              </div>
+            </th>
+            @for (col of columns(); track col[0]) {
+              <th scope="col" [class]="col[2]" [attr.aria-sort]="sort().key === col[0] ? (sort().dir === 'asc' ? 'ascending' : 'descending') : 'none'">
+                <button type="button" class="sort-header" [class.is-sorted]="sort().key === col[0]" (click)="sortBy(col[0])">
+                  {{ col[1] }}<span class="sort-icon" aria-hidden="true">{{ sort().key === col[0] ? (sort().dir === 'asc' ? '▲' : '▼') : '⇅' }}</span>
+                </button>
+              </th>
+            }
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of pageRows(); track row.index) {
+            @let item = row.item;
+            <tr [class.item-inactive-row]="!item.active" [class.item-selected-row]="selected().has(row.index)">
+              <th scope="row" class="item-select-cell directory-row-number">
+                <div class="item-select-wrap">
+                  <input class="form-check-input" type="checkbox" [attr.aria-label]="'Select ' + item.name" [checked]="selected().has(row.index)"
+                    (change)="select(row.index, $any($event.target).checked)"><span>{{ row.index + 1 }}</span>
+                </div>
+              </th>
+              <td class="item-name-cell">
+                <button type="button" class="item-name-link" title="View item details" (click)="open.set({ view: 'detail', item })">{{ item.name }}</button>
+                @if (row.duplicate) { <span class="badge text-bg-warning" title="Another item has the same or a very similar name">Duplicate?</span> }
+                @if (tax().showHsn) {
+                  <div class="item-sub">
+                    <span class="item-sub-label">HSN/SAC</span>&ngsp;<span class="item-sub-value">{{ item.hsn.trim() ? item.hsn : '—' }}</span>
+                    @if (row.invalidHsn) {
+                      <span class="badge text-bg-warning" [title]="'HSN/SAC should be ' + hsnDigits() + ' digits'">{{ item.hsn.trim() ? 'Invalid' : 'Missing' }}</span>
+                      <a class="hsn-check-link" href="https://services.gst.gov.in/services/searchhsnsac" target="_blank" rel="noopener noreferrer" title="Search the GST-approved HSN/SAC codes on services.gst.gov.in">Check ↗</a>
+                    }
+                  </div>
+                }
+              </td>
+              <td class="text-end">{{ item.cost > 0 ? money(item.cost).slice(1) : '—' }}</td>
+              <td class="text-end">{{ money(item.rate).slice(1) }}
+                @if (!(item.rate > 0)) { <span class="badge text-bg-warning">₹0</span> }
+                @let retail = margin(item.rate, item.cost);
+                @if (retail !== null) {
+                  <div class="item-sub"><span class="item-sub-label">Margin</span>&ngsp;<span class="item-sub-margin" [class.text-success]="retail >= 0" [class.text-danger]="retail < 0">{{ percent(retail) }}</span></div>
+                }
+              </td>
+              <td class="text-end">
+                @if (item.wholesaleRate > 0) {
+                  {{ money(item.wholesaleRate).slice(1) }}
+                  @let wholesale = margin(item.wholesaleRate, item.cost);
+                @if (wholesale !== null) {
+                  <div class="item-sub"><span class="item-sub-label">Margin</span>&ngsp;<span class="item-sub-margin" [class.text-success]="wholesale >= 0" [class.text-danger]="wholesale < 0">{{ percent(wholesale) }}</span></div>
+                }
+                } @else { — }
+              </td>
+              <td class="text-end">
+                @if (stock(item) === 'none') { — } @else {
+                  {{ qty(item.stock!) }}
+                  @if (stock(item) !== 'ok') {
+                    <div class="stock-badge-line">
+                      <span class="badge" [class.text-bg-danger]="stock(item) !== 'warning'" [class.text-bg-warning]="stock(item) === 'warning'">{{ stock(item) === 'out' ? 'Out' : stock(item) === 'danger' ? 'Very low' : 'Low' }}</span>
+                    </div>
+                  }
+                }
+              </td>
+              <td>{{ item.unit }}</td>
+              @if (tax().taxMode === 'own') { <td>{{ item.fee > 0 ? item.fee + '%' : '—' }}</td> }
+              @if (tax().taxMode === 'gst') {
+                <td>{{ item.gst }}%@if (oldGst(item.gst)) { <span class="badge text-bg-warning" title="12% and 28% were removed in the 22 Sep 2025 GST reform – check the current rate">Old</span> }</td>
+              }
+              <td class="text-end">{{ row.sold ? qty(row.qty) : '—' }}</td>
+              <td class="text-end">{{ row.sold ? money(row.revenue) : '—' }}</td>
+              <td class="item-last-cell">{{ row.last ? date(row.last) : '—' }}</td>
+              <td class="text-center">
+                <div class="form-check form-switch item-status-switch">
+                  <input class="form-check-input" type="checkbox" role="switch" [checked]="item.active" [attr.aria-label]="(item.active ? 'Active: ' : 'Inactive: ') + item.name"
+                    [title]="item.active ? 'Active – shown in the invoice item list' : 'Inactive – hidden from the invoice item list'" (change)="toggle(row, $event)">
+                </div>
+              </td>
+              <td class="directory-row-actions">
+                <button type="button" class="btn btn-sm btn-outline-primary" [attr.aria-label]="'Edit ' + item.name" (click)="open.set({ view: 'edit', item })">Edit</button>
+                <button type="button" class="btn btn-sm btn-outline-danger" [attr.aria-label]="'Delete ' + item.name" (click)="remove(row)">Delete</button>
+              </td>
+            </tr>
+          } @empty {
+            <tr><td [attr.colspan]="columns().length + 2" class="customer-directory-empty">{{ search() || filter() !== 'all' ? 'No items match your search or filter.' : 'No items added or imported yet.' }}</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <app-pager [total]="filtered().length" [(page)]="page" [(pageSize)]="pageSize" />
+
+    <!-- as in the original, only the Add drawer sits inside the card (and takes its styles) -->
+    @if (open()?.view === 'add') {
+      <app-item-drawer [tax]="tax()" (closed)="open.set(null)" (saved)="onSaved($event)" (template)="template()" (importFile)="importFile($event)" />
+    }
+  }
+  </section>
+  </div>
+
+    @switch (open()?.view) {
+      @case ('edit') { <app-item-drawer [item]="currentItem()" [tax]="tax()" (closed)="open.set(null)" (saved)="onSaved($event)" /> }
+      @case ('detail') {
+        @if (currentRow(); as row) {
+          <app-item-detail [row]="row" [tax]="tax()" [invoices]="invoices()" (closed)="open.set(null)" (edit)="open.set({ view: 'edit', item: row.item })" />
+        }
+      }
+      @case ('price') { <app-bulk-dialog kind="price" [items]="bulkItems()" (closed)="open.set(null)" (done)="bulkDone($event)" /> }
+      @case ('stock') { <app-bulk-dialog kind="stock" [items]="bulkItems()" (closed)="open.set(null)" (done)="bulkDone($event)" /> }
+    }
+</main>

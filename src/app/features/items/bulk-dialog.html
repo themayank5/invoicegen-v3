@@ -1,0 +1,70 @@
+@let s = summary();
+<div class="modal-backdrop fade show"></div>
+<div class="modal fade show d-block no-print" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="bulkItemTitle">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="bulkItemTitle">{{ kind() === 'price' ? 'Change prices' : 'Adjust stock' }} · {{ items().length }} item{{ items().length === 1 ? '' : 's' }}</h5>
+        <button type="button" class="btn-close" aria-label="Close" (click)="closed.emit()"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row g-2">
+          @if (kind() === 'price') {
+              <div class="col-6"><label class="form-label small mb-1" for="bulkPriceField">Change</label>
+                <select class="form-select form-select-sm" id="bulkPriceField" (change)="field.set($any($event.target).value)">
+                  <option value="rate" [selected]="field() === 'rate'">Retail price</option>
+                  <option value="wholesaleRate" [selected]="field() === 'wholesaleRate'">Wholesale price</option>
+                  <option value="cost" [selected]="field() === 'cost'">Purchase price</option>
+                </select></div>
+              <div class="col-6"><label class="form-label small mb-1" for="bulkPriceMethod">How</label>
+                <select class="form-select form-select-sm" id="bulkPriceMethod" (change)="setMethod($any($event.target).value)">
+                  @for (m of methods(); track m[0]) { <option [value]="m[0]" [selected]="m[0] === method()">{{ m[1] }}</option> }
+                </select></div>
+              <div class="col-6"><label class="form-label small mb-1" for="bulkPriceValue">{{ valueLabel() }}</label>
+                <input class="form-control form-control-sm" id="bulkPriceValue" type="number" min="0" step="any" placeholder="Enter value" (input)="value.set($any($event.target).value)"></div>
+              <div class="col-6"><label class="form-label small mb-1" for="bulkPriceRound">Round the result</label>
+                <select class="form-select form-select-sm" id="bulkPriceRound" (change)="rounding.set($any($event.target).value)">
+                  <option value="none" [selected]="rounding() === 'none'">No rounding (2 decimals)</option>
+                  <option value="1" [selected]="rounding() === '1'">Nearest ₹1</option>
+                  <option value="5" [selected]="rounding() === '5'">Nearest ₹5</option>
+                  <option value="10" [selected]="rounding() === '10'">Nearest ₹10</option>
+                  <option value="99" [selected]="rounding() === '99'">Ends in .99</option>
+                </select></div>
+          } @else {
+              <div class="col-6"><label class="form-label small mb-1" for="bulkStockMethod">How</label>
+                <select class="form-select form-select-sm" id="bulkStockMethod" (change)="stockMethod.set($any($event.target).value)">
+                  <option value="add" [selected]="stockMethod() === 'add'">Add stock (received)</option>
+                  <option value="sub" [selected]="stockMethod() === 'sub'">Remove stock</option>
+                  <option value="set" [selected]="stockMethod() === 'set'">Set to exact quantity</option>
+                </select></div>
+              <div class="col-6"><label class="form-label small mb-1" for="bulkStockValue">Quantity</label>
+                <input class="form-control form-control-sm" id="bulkStockValue" type="number" min="0" step="any" placeholder="Enter quantity" (input)="value.set($any($event.target).value)"></div>
+          }
+        </div>
+        @if (kind() === 'stock') {
+          <div class="form-text">Items whose stock is not tracked are skipped, except with "Set to exact quantity", which starts tracking them.</div>
+        }
+        <div class="bulk-preview" aria-live="polite">
+          <div class="bulk-preview-summary"><strong>{{ s.changing.length }}</strong> will change@if (s.skipped) { · <strong>{{ s.skipped }}</strong> skipped }@if (s.unchanged) { · {{ s.unchanged }} unchanged }</div>
+          <table class="table table-sm bulk-preview-table">
+            <thead><tr><th>Item</th><th class="text-end">Now</th><th class="text-end">After</th></tr></thead>
+            <tbody>
+              @for (row of rows().slice(0, 8); track $index) {
+                <tr [class.is-skipped]="row.next === null">
+                  <td>{{ row.item.name }}</td><td class="text-end">{{ show(row.oldValue) }}</td>
+                  <td class="text-end">@if (row.next === null) { <span class="text-muted">{{ row.reason }}</span> } @else { <strong>{{ show(row.next) }}</strong> }</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+          @if (rows().length > 8) { <div class="form-text">…and {{ rows().length - 8 }} more.</div> }
+        </div>
+        <div class="text-danger small mt-2" role="alert">{{ error() }}</div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" (click)="closed.emit()">Cancel</button>
+        <button type="button" class="btn btn-primary" [disabled]="busy() || !s.changing.length" (click)="apply()">Apply changes</button>
+      </div>
+    </div>
+  </div>
+</div>

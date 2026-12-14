@@ -1,0 +1,409 @@
+{
+ "today": "2026-12-13",
+ "now": "2026-12-13T18:02:47.080Z",
+ "books": {
+  "invoices": [
+   {
+    "invoiceNo": "1",
+    "customerName": "Asha <Stores>",
+    "total": 500,
+    "invoiceDate": "2025-05-02",
+    "status": "saved",
+    "snapshot": {
+     "meta": {
+      "no": "1",
+      "date": "2025-05-02"
+     },
+     "items": [],
+     "watermark": "paid"
+    }
+   },
+   {
+    "invoiceNo": "2",
+    "customerName": "Asha <Stores>",
+    "total": 1000,
+    "invoiceDate": "2026-04-10",
+    "status": "saved",
+    "snapshot": {
+     "meta": {
+      "no": "2",
+      "date": "2026-04-10",
+      "due": "2026-04-20"
+     },
+     "items": []
+    }
+   },
+   {
+    "invoiceNo": "3",
+    "customerName": "Asha <Stores>",
+    "total": 2000.55,
+    "invoiceDate": "2026-06-15",
+    "status": "saved",
+    "snapshot": {
+     "meta": {
+      "no": "3",
+      "date": "2026-06-15",
+      "due": "2026-12-31"
+     },
+     "items": []
+    }
+   },
+   {
+    "invoiceNo": "4",
+    "customerName": "Asha <Stores>",
+    "total": 300,
+    "invoiceDate": "2026-12-13",
+    "status": "saved",
+    "snapshot": {
+     "meta": {
+      "no": "4",
+      "date": "2026-12-13",
+      "due": "2026-12-12"
+     },
+     "items": []
+    }
+   },
+   {
+    "invoiceNo": "CN-1",
+    "customerName": "Asha <Stores>",
+    "total": 250,
+    "invoiceDate": "2026-07-01",
+    "status": "creditnote",
+    "snapshot": {
+     "meta": {
+      "no": "CN-1",
+      "date": "2026-07-01"
+     },
+     "items": [],
+     "creditNote": {
+      "against": "2",
+      "reasonText": "Goods returned",
+      "refund": {
+       "amount": 100,
+       "mode": "upi",
+       "reference": "R\"1",
+       "date": "2026-07-03"
+      }
+     }
+    }
+   },
+   {
+    "invoiceNo": "CN-2",
+    "customerName": "Asha <Stores>",
+    "total": 999,
+    "invoiceDate": "2026-07-02",
+    "status": "creditnote",
+    "snapshot": {
+     "meta": {
+      "no": "CN-2",
+      "date": "2026-07-02"
+     },
+     "items": [],
+     "creditNote": {
+      "against": "2"
+     },
+     "cancelled": {
+      "reason": "x"
+     }
+    }
+   },
+   {
+    "invoiceNo": "DN-1",
+    "customerName": "Asha <Stores>",
+    "total": 120,
+    "invoiceDate": "2026-08-01",
+    "status": "debitnote",
+    "snapshot": {
+     "meta": {
+      "no": "DN-1",
+      "date": "2026-08-01"
+     },
+     "items": [],
+     "debitNote": {
+      "against": "3",
+      "reasonText": "Rate was low"
+     }
+    }
+   },
+   {
+    "invoiceNo": "9",
+    "customerName": "Asha <Stores>",
+    "total": 777,
+    "invoiceDate": "2026-05-05",
+    "status": "draft",
+    "snapshot": {
+     "meta": {
+      "no": "9",
+      "date": "2026-05-05"
+     },
+     "items": []
+    }
+   },
+   {
+    "invoiceNo": "5",
+    "customerName": "Someone Else",
+    "total": 888,
+    "invoiceDate": "2026-05-05",
+    "status": "saved",
+    "snapshot": {
+     "meta": {
+      "no": "5",
+      "date": "2026-05-05"
+     },
+     "items": []
+    }
+   }
+  ],
+  "payments": [
+   {
+    "id": "P1",
+    "date": "2026-04-15",
+    "invoiceNo": "2",
+    "customerName": "Asha <Stores>",
+    "amount": 400,
+    "mode": "cash",
+    "reference": "",
+    "note": "",
+    "auto": false
+   },
+   {
+    "id": "P2",
+    "date": "2026-06-20",
+    "invoiceNo": "3",
+    "customerName": "Asha <Stores>",
+    "amount": 500,
+    "mode": "cheque",
+    "reference": "CHQ 9",
+    "note": "part",
+    "auto": false
+   },
+   {
+    "id": "P3",
+    "date": "2026-07-05",
+    "invoiceNo": "3",
+    "customerName": "Asha <Stores>",
+    "amount": 100,
+    "mode": "credit",
+    "reference": "",
+    "note": "",
+    "auto": false
+   },
+   {
+    "id": "P4",
+    "date": "",
+    "invoiceNo": "4",
+    "customerName": "Asha <Stores>",
+    "amount": 50,
+    "mode": "other",
+    "reference": "",
+    "note": "at counter",
+    "auto": false
+   }
+  ]
+ },
+ "customer": {
+  "name": "Asha <Stores>",
+  "billing": "12, MG Road\nPune",
+  "gstin": "27AAAPL1234C1Z5",
+  "phone": "9876543210"
+ },
+ "seller": {
+  "name": "My Shop",
+  "gstin": "07ABCPE1234F1ZD",
+  "addr": "Line 1\nDelhi",
+  "mobile": "9000000000",
+  "email": "a@b.in",
+  "state": "07",
+  "taxMode": "gst"
+ },
+ "statements": [
+  {
+   "range": "all",
+   "html": "<div class=\"statement-doc\" style=\"font-family:Inter,Arial,Helvetica,sans-serif;color:#0f172a;background:#fff;width:100%;box-sizing:border-box;padding:4px 6px\">\n    <table style=\"width:100%;border-collapse:collapse\"><tr>\n      <td style=\"vertical-align:top\"><div style=\"font-size:17px;font-weight:800\">My Shop</div><div style=\"font-size:11px;color:#475569;line-height:1.5\">Line 1<br>Delhi<br>GSTIN: 07ABCPE1234F1ZD<br>Phone: 9000000000 · a@b.in</div></td>\n      <td style=\"vertical-align:top;text-align:right;padding-right:4px;width:45%\"><div style=\"font-size:18px;font-weight:800;color:#1e293b;white-space:nowrap\">STATEMENT OF ACCOUNT</div><div style=\"font-size:11.5px;color:#475569;margin-top:2px\">2 May 2025 to 13 Dec 2026</div><div style=\"font-size:11px;color:#64748b\">Created on 13 Dec 2026</div></td>\n    </tr></table>\n    <div style=\"margin:12px 0;padding:9px 12px;border:1px solid #e2e8f0;border-radius:6px\"><div style=\"font-size:10px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.03em\">Statement for</div><div style=\"font-size:14px;font-weight:700\">Asha &lt;Stores&gt;</div><div style=\"font-size:11px;color:#475569;line-height:1.5\">12, MG Road<br>Pune<br>GSTIN: 27AAAPL1234C1Z5<br>Phone: 9876543210</div></div>\n    <table style=\"width:100%;margin:0 0 12px;border-collapse:collapse;table-layout:fixed\"><tr>\n      <td style=\"width:25%;padding:0 6px 0 0\"><div style=\"border:1px solid #e2e8f0;background:#f8fafc;border-radius:6px;padding:8px 10px\"><div style=\"font-size:10px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.03em\">Opening balance</div><div style=\"font-size:15px;font-weight:700;color:#0f172a;white-space:nowrap\">₹0.00</div></div></td><td style=\"width:25%;padding:0 4px\"><div style=\"border:1px solid #e2e8f0;background:#f8fafc;border-radius:6px;padding:8px 10px\"><div style=\"font-size:10px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.03em\">Invoiced</div><div style=\"font-size:15px;font-weight:700;color:#0f172a;white-space:nowrap\">₹3,920.55</div></div></td><td style=\"width:25%;padding:0 4px\"><div style=\"border:1px solid #e2e8f0;background:#f8fafc;border-radius:6px;padding:8px 10px\"><div style=\"font-size:10px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.03em\">Received</div><div style=\"font-size:15px;font-weight:700;color:#15803d;white-space:nowrap\">₹1,450.00</div></div></td><td style=\"width:25%;padding:0 4px\"><div style=\"border:1px solid #e2e8f0;background:#f8fafc;border-radius:6px;padding:8px 10px\"><div style=\"font-size:10px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.03em\">Credit notes</div><div style=\"font-size:15px;font-weight:700;color:#7c3aed;white-space:nowrap\">₹150.00</div></div></td><td style=\"width:25%;padding:0 0 0 6px\"><div style=\"border:1px solid #fca5a5;background:#fef2f2;border-radius:6px;padding:8px 10px\"><div style=\"font-size:10px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.03em\">Balance due</div><div style=\"font-size:15px;font-weight:700;color:#b91c1c;white-space:nowrap\">₹2,320.55</div></div></td>\n    </tr></table>\n    <table style=\"width:100%;border-collapse:collapse\">\n      <thead><tr><th style=\"padding:7px 8px;background:#1e293b;color:#fff;font-size:11px;font-weight:700;text-align:left;text-transform:uppercase;letter-spacing:.03em;width:13%\">Date</th><th style=\"padding:7px 8px;background:#1e293b;color:#fff;font-size:11px;font-weight:700;text-align:left;text-transform:uppercase;letter-spacing:.03em\">Particulars</th><th style=\"padding:7px 8px;background:#1e293b;color:#fff;font-size:11px;font-weight:700;text-align:left;text-transform:uppercase;letter-spacing:.03em;text-align:right;width:15%\">Debit (₹)</th><th style=\"padding:7px 8px;background:#1e293b;color:#fff;font-size:11px;font-weight:700;text-align:left;text-transform:uppercase;letter-spacing:.03em;text-align:right;width:15%\">Credit (₹)</th><th style=\"padding:7px 8px;background:#1e293b;color:#fff;font-size:11px;font-weight:700;text-align:left;text-transform:uppercase;letter-spacing:.03em;text-align:right;width:16%\">Balance (₹)</th></tr></thead>\n      <tbody><tr><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;white-space:nowrap\">2 May 2025</td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top\"><b>Invoice 1</b></td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums\">500.00</td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;color:#15803d\"></td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600\">500.00</td></tr><tr><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;white-space:nowrap\">2 May 2025</td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top\">Payment received<div style=\"font-size:10.5px;color:#64748b\">Against invoice 1 · Marked as paid on the invoice</div></td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums\"></td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;color:#15803d\">500.00</td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600\">0.00</td></tr><tr><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;white-space:nowrap\">10 Apr 2026</td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top\"><b>Invoice 2</b> <span style=\"display:inline-block;padding:0 6px;border-radius:9px;background:#fee2e2;color:#b91c1c;font-size:10px;font-weight:700\">Overdue · 237 days</span><div style=\"font-size:10.5px;color:#64748b\">Due date 20 Apr 2026</div></td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums\">1,000.00</td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;color:#15803d\"></td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600\">1,000.00</td></tr><tr><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;white-space:nowrap\">15 Apr 2026</td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top\">Payment received · Cash<div style=\"font-size:10.5px;color:#64748b\">Against invoice 2</div></td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums\"></td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;color:#15803d\">400.00</td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600\">600.00</td></tr><tr><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;white-space:nowrap\">15 Jun 2026</td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top\"><b>Invoice 3</b><div style=\"font-size:10.5px;color:#64748b\">Due date 31 Dec 2026</div></td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums\">2,000.55</td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;color:#15803d\"></td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600\">2,600.55</td></tr><tr><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;white-space:nowrap\">20 Jun 2026</td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top\">Payment received · Cheque · Ref. CHQ 9<div style=\"font-size:10.5px;color:#64748b\">Against invoice 3</div></td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums\"></td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;color:#15803d\">500.00</td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600\">2,100.55</td></tr><tr><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;white-space:nowrap\">1 Jul 2026</td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top\"><b>Credit note CN-1</b><div style=\"font-size:10.5px;color:#64748b\">Against invoice 2 · Goods returned</div></td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums\"></td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;color:#15803d\">250.00</td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600\">1,850.55</td></tr><tr><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;white-space:nowrap\">3 Jul 2026</td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top\">Refund paid · UPI · Ref. R&quot;1<div style=\"font-size:10.5px;color:#64748b\">For credit note CN-1</div></td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums\">100.00</td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;color:#15803d\"></td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600\">1,950.55</td></tr><tr><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;white-space:nowrap\">5 Jul 2026</td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top\"><span style=\"color:#64748b\">Customer credit of ₹100.00 used</span><div style=\"font-size:10.5px;color:#64748b\">Against invoice 3 (no new money)</div></td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums\"></td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;color:#15803d\"></td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600\">1,950.55</td></tr><tr><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;white-space:nowrap\">1 Aug 2026</td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top\"><b>Debit note DN-1</b><div style=\"font-size:10.5px;color:#64748b\">Against invoice 3 · Rate was low</div></td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums\">120.00</td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;color:#15803d\"></td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600\">2,070.55</td></tr><tr><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;white-space:nowrap\">13 Dec 2026</td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top\"><b>Invoice 4</b> <span style=\"display:inline-block;padding:0 6px;border-radius:9px;background:#fee2e2;color:#b91c1c;font-size:10px;font-weight:700\">Overdue · 1 day</span><div style=\"font-size:10.5px;color:#64748b\">Due date 12 Dec 2026</div></td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums\">300.00</td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;color:#15803d\"></td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600\">2,370.55</td></tr><tr><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;white-space:nowrap\">13 Dec 2026</td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top\">Payment received · Other<div style=\"font-size:10.5px;color:#64748b\">Against invoice 4</div></td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums\"></td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;color:#15803d\">50.00</td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600\">2,320.55</td></tr></tbody>\n      <tfoot><tr><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;background:#f1f5f9\"></td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;background:#f1f5f9;font-weight:700\">Closing balance</td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;background:#f1f5f9;font-weight:700\">4,020.55</td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;background:#f1f5f9;font-weight:700;color:#15803d\">1,700.00</td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;background:#f1f5f9;font-weight:800;color:#b91c1c\">2,320.55</td></tr></tfoot>\n    </table>\n    <div style=\"margin-top:10px;font-size:10.5px;color:#64748b\">Debit: invoices billed and refunds paid. Credit: payments received and credit notes. A positive balance is the amount still to be paid. 2 invoices are past the due date.</div>\n    <div style=\"margin-top:4px;font-size:10px;color:#94a3b8\">This is a computer-generated statement.</div>\n  </div>",
+   "share": "*Statement of account: Asha <Stores>*\n2 May 2025 to 13 Dec 2026\nInvoiced: Rs. 3,920.55\nReceived: Rs. 1,450.00\nCredit notes: Rs. 150.00\n*Balance due: Rs. 2,320.55*\n\nFrom: My Shop (9000000000)",
+   "owedNow": 2320.55,
+   "overdue": 2
+  },
+  {
+   "range": "this-fy",
+   "html": "<div class=\"statement-doc\" style=\"font-family:Inter,Arial,Helvetica,sans-serif;color:#0f172a;background:#fff;width:100%;box-sizing:border-box;padding:4px 6px\">\n    <table style=\"width:100%;border-collapse:collapse\"><tr>\n      <td style=\"vertical-align:top\"><div style=\"font-size:17px;font-weight:800\">My Shop</div><div style=\"font-size:11px;color:#475569;line-height:1.5\">Line 1<br>Delhi<br>GSTIN: 07ABCPE1234F1ZD<br>Phone: 9000000000 · a@b.in</div></td>\n      <td style=\"vertical-align:top;text-align:right;padding-right:4px;width:45%\"><div style=\"font-size:18px;font-weight:800;color:#1e293b;white-space:nowrap\">STATEMENT OF ACCOUNT</div><div style=\"font-size:11.5px;color:#475569;margin-top:2px\">1 Apr 2026 to 13 Dec 2026</div><div style=\"font-size:11px;color:#64748b\">Created on 13 Dec 2026</div></td>\n    </tr></table>\n    <div style=\"margin:12px 0;padding:9px 12px;border:1px solid #e2e8f0;border-radius:6px\"><div style=\"font-size:10px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.03em\">Statement for</div><div style=\"font-size:14px;font-weight:700\">Asha &lt;Stores&gt;</div><div style=\"font-size:11px;color:#475569;line-height:1.5\">12, MG Road<br>Pune<br>GSTIN: 27AAAPL1234C1Z5<br>Phone: 9876543210</div></div>\n    <table style=\"width:100%;margin:0 0 12px;border-collapse:collapse;table-layout:fixed\"><tr>\n      <td style=\"width:25%;padding:0 6px 0 0\"><div style=\"border:1px solid #e2e8f0;background:#f8fafc;border-radius:6px;padding:8px 10px\"><div style=\"font-size:10px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.03em\">Opening balance</div><div style=\"font-size:15px;font-weight:700;color:#0f172a;white-space:nowrap\">₹0.00</div></div></td><td style=\"width:25%;padding:0 4px\"><div style=\"border:1px solid #e2e8f0;background:#f8fafc;border-radius:6px;padding:8px 10px\"><div style=\"font-size:10px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.03em\">Invoiced</div><div style=\"font-size:15px;font-weight:700;color:#0f172a;white-space:nowrap\">₹3,420.55</div></div></td><td style=\"width:25%;padding:0 4px\"><div style=\"border:1px solid #e2e8f0;background:#f8fafc;border-radius:6px;padding:8px 10px\"><div style=\"font-size:10px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.03em\">Received</div><div style=\"font-size:15px;font-weight:700;color:#15803d;white-space:nowrap\">₹950.00</div></div></td><td style=\"width:25%;padding:0 4px\"><div style=\"border:1px solid #e2e8f0;background:#f8fafc;border-radius:6px;padding:8px 10px\"><div style=\"font-size:10px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.03em\">Credit notes</div><div style=\"font-size:15px;font-weight:700;color:#7c3aed;white-space:nowrap\">₹150.00</div></div></td><td style=\"width:25%;padding:0 0 0 6px\"><div style=\"border:1px solid #fca5a5;background:#fef2f2;border-radius:6px;padding:8px 10px\"><div style=\"font-size:10px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.03em\">Balance due</div><div style=\"font-size:15px;font-weight:700;color:#b91c1c;white-space:nowrap\">₹2,320.55</div></div></td>\n    </tr></table>\n    <table style=\"width:100%;border-collapse:collapse\">\n      <thead><tr><th style=\"padding:7px 8px;background:#1e293b;color:#fff;font-size:11px;font-weight:700;text-align:left;text-transform:uppercase;letter-spacing:.03em;width:13%\">Date</th><th style=\"padding:7px 8px;background:#1e293b;color:#fff;font-size:11px;font-weight:700;text-align:left;text-transform:uppercase;letter-spacing:.03em\">Particulars</th><th style=\"padding:7px 8px;background:#1e293b;color:#fff;font-size:11px;font-weight:700;text-align:left;text-transform:uppercase;letter-spacing:.03em;text-align:right;width:15%\">Debit (₹)</th><th style=\"padding:7px 8px;background:#1e293b;color:#fff;font-size:11px;font-weight:700;text-align:left;text-transform:uppercase;letter-spacing:.03em;text-align:right;width:15%\">Credit (₹)</th><th style=\"padding:7px 8px;background:#1e293b;color:#fff;font-size:11px;font-weight:700;text-align:left;text-transform:uppercase;letter-spacing:.03em;text-align:right;width:16%\">Balance (₹)</th></tr></thead>\n      <tbody><tr><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top\">1 Apr 2026</td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top\"><b>Opening balance</b></td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums\"></td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums\"></td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:700\">0.00</td></tr><tr><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;white-space:nowrap\">10 Apr 2026</td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top\"><b>Invoice 2</b> <span style=\"display:inline-block;padding:0 6px;border-radius:9px;background:#fee2e2;color:#b91c1c;font-size:10px;font-weight:700\">Overdue · 237 days</span><div style=\"font-size:10.5px;color:#64748b\">Due date 20 Apr 2026</div></td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums\">1,000.00</td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;color:#15803d\"></td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600\">1,000.00</td></tr><tr><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;white-space:nowrap\">15 Apr 2026</td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top\">Payment received · Cash<div style=\"font-size:10.5px;color:#64748b\">Against invoice 2</div></td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums\"></td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;color:#15803d\">400.00</td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600\">600.00</td></tr><tr><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;white-space:nowrap\">15 Jun 2026</td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top\"><b>Invoice 3</b><div style=\"font-size:10.5px;color:#64748b\">Due date 31 Dec 2026</div></td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums\">2,000.55</td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;color:#15803d\"></td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600\">2,600.55</td></tr><tr><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;white-space:nowrap\">20 Jun 2026</td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top\">Payment received · Cheque · Ref. CHQ 9<div style=\"font-size:10.5px;color:#64748b\">Against invoice 3</div></td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums\"></td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;color:#15803d\">500.00</td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600\">2,100.55</td></tr><tr><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;white-space:nowrap\">1 Jul 2026</td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top\"><b>Credit note CN-1</b><div style=\"font-size:10.5px;color:#64748b\">Against invoice 2 · Goods returned</div></td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums\"></td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;color:#15803d\">250.00</td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600\">1,850.55</td></tr><tr><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;white-space:nowrap\">3 Jul 2026</td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top\">Refund paid · UPI · Ref. R&quot;1<div style=\"font-size:10.5px;color:#64748b\">For credit note CN-1</div></td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums\">100.00</td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;color:#15803d\"></td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600\">1,950.55</td></tr><tr><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;white-space:nowrap\">5 Jul 2026</td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top\"><span style=\"color:#64748b\">Customer credit of ₹100.00 used</span><div style=\"font-size:10.5px;color:#64748b\">Against invoice 3 (no new money)</div></td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums\"></td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;color:#15803d\"></td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600\">1,950.55</td></tr><tr><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;white-space:nowrap\">1 Aug 2026</td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top\"><b>Debit note DN-1</b><div style=\"font-size:10.5px;color:#64748b\">Against invoice 3 · Rate was low</div></td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums\">120.00</td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;color:#15803d\"></td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600\">2,070.55</td></tr><tr><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;white-space:nowrap\">13 Dec 2026</td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top\"><b>Invoice 4</b> <span style=\"display:inline-block;padding:0 6px;border-radius:9px;background:#fee2e2;color:#b91c1c;font-size:10px;font-weight:700\">Overdue · 1 day</span><div style=\"font-size:10.5px;color:#64748b\">Due date 12 Dec 2026</div></td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums\">300.00</td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;color:#15803d\"></td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600\">2,370.55</td></tr><tr><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;white-space:nowrap\">13 Dec 2026</td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top\">Payment received · Other<div style=\"font-size:10.5px;color:#64748b\">Against invoice 4</div></td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums\"></td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;color:#15803d\">50.00</td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600\">2,320.55</td></tr></tbody>\n      <tfoot><tr><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;background:#f1f5f9\"></td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;background:#f1f5f9;font-weight:700\">Closing balance</td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;background:#f1f5f9;font-weight:700\">3,520.55</td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;background:#f1f5f9;font-weight:700;color:#15803d\">1,200.00</td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;background:#f1f5f9;font-weight:800;color:#b91c1c\">2,320.55</td></tr></tfoot>\n    </table>\n    <div style=\"margin-top:10px;font-size:10.5px;color:#64748b\">Debit: invoices billed and refunds paid. Credit: payments received and credit notes. A positive balance is the amount still to be paid. 2 invoices are past the due date.</div>\n    <div style=\"margin-top:4px;font-size:10px;color:#94a3b8\">This is a computer-generated statement.</div>\n  </div>",
+   "share": "*Statement of account: Asha <Stores>*\n1 Apr 2026 to 13 Dec 2026\nInvoiced: Rs. 3,420.55\nReceived: Rs. 950.00\nCredit notes: Rs. 150.00\n*Balance due: Rs. 2,320.55*\n\nFrom: My Shop (9000000000)",
+   "owedNow": 2320.55,
+   "overdue": 2
+  },
+  {
+   "range": "last-fy",
+   "html": "<div class=\"statement-doc\" style=\"font-family:Inter,Arial,Helvetica,sans-serif;color:#0f172a;background:#fff;width:100%;box-sizing:border-box;padding:4px 6px\">\n    <table style=\"width:100%;border-collapse:collapse\"><tr>\n      <td style=\"vertical-align:top\"><div style=\"font-size:17px;font-weight:800\">My Shop</div><div style=\"font-size:11px;color:#475569;line-height:1.5\">Line 1<br>Delhi<br>GSTIN: 07ABCPE1234F1ZD<br>Phone: 9000000000 · a@b.in</div></td>\n      <td style=\"vertical-align:top;text-align:right;padding-right:4px;width:45%\"><div style=\"font-size:18px;font-weight:800;color:#1e293b;white-space:nowrap\">STATEMENT OF ACCOUNT</div><div style=\"font-size:11.5px;color:#475569;margin-top:2px\">1 Apr 2025 to 31 Mar 2026</div><div style=\"font-size:11px;color:#64748b\">Created on 13 Dec 2026</div></td>\n    </tr></table>\n    <div style=\"margin:12px 0;padding:9px 12px;border:1px solid #e2e8f0;border-radius:6px\"><div style=\"font-size:10px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.03em\">Statement for</div><div style=\"font-size:14px;font-weight:700\">Asha &lt;Stores&gt;</div><div style=\"font-size:11px;color:#475569;line-height:1.5\">12, MG Road<br>Pune<br>GSTIN: 27AAAPL1234C1Z5<br>Phone: 9876543210</div></div>\n    <table style=\"width:100%;margin:0 0 12px;border-collapse:collapse;table-layout:fixed\"><tr>\n      <td style=\"width:25%;padding:0 6px 0 0\"><div style=\"border:1px solid #e2e8f0;background:#f8fafc;border-radius:6px;padding:8px 10px\"><div style=\"font-size:10px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.03em\">Opening balance</div><div style=\"font-size:15px;font-weight:700;color:#0f172a;white-space:nowrap\">₹0.00</div></div></td><td style=\"width:25%;padding:0 4px\"><div style=\"border:1px solid #e2e8f0;background:#f8fafc;border-radius:6px;padding:8px 10px\"><div style=\"font-size:10px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.03em\">Invoiced</div><div style=\"font-size:15px;font-weight:700;color:#0f172a;white-space:nowrap\">₹500.00</div></div></td><td style=\"width:25%;padding:0 4px\"><div style=\"border:1px solid #e2e8f0;background:#f8fafc;border-radius:6px;padding:8px 10px\"><div style=\"font-size:10px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.03em\">Received</div><div style=\"font-size:15px;font-weight:700;color:#15803d;white-space:nowrap\">₹500.00</div></div></td><td style=\"width:25%;padding:0 0 0 6px\"><div style=\"border:1px solid #bbf7d0;background:#f0fdf4;border-radius:6px;padding:8px 10px\"><div style=\"font-size:10px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.03em\">Balance due</div><div style=\"font-size:15px;font-weight:700;color:#15803d;white-space:nowrap\">₹0.00</div></div></td>\n    </tr></table>\n    <table style=\"width:100%;border-collapse:collapse\">\n      <thead><tr><th style=\"padding:7px 8px;background:#1e293b;color:#fff;font-size:11px;font-weight:700;text-align:left;text-transform:uppercase;letter-spacing:.03em;width:13%\">Date</th><th style=\"padding:7px 8px;background:#1e293b;color:#fff;font-size:11px;font-weight:700;text-align:left;text-transform:uppercase;letter-spacing:.03em\">Particulars</th><th style=\"padding:7px 8px;background:#1e293b;color:#fff;font-size:11px;font-weight:700;text-align:left;text-transform:uppercase;letter-spacing:.03em;text-align:right;width:15%\">Debit (₹)</th><th style=\"padding:7px 8px;background:#1e293b;color:#fff;font-size:11px;font-weight:700;text-align:left;text-transform:uppercase;letter-spacing:.03em;text-align:right;width:15%\">Credit (₹)</th><th style=\"padding:7px 8px;background:#1e293b;color:#fff;font-size:11px;font-weight:700;text-align:left;text-transform:uppercase;letter-spacing:.03em;text-align:right;width:16%\">Balance (₹)</th></tr></thead>\n      <tbody><tr><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top\">1 Apr 2025</td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top\"><b>Opening balance</b></td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums\"></td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums\"></td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:700\">0.00</td></tr><tr><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;white-space:nowrap\">2 May 2025</td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top\"><b>Invoice 1</b></td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums\">500.00</td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;color:#15803d\"></td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600\">500.00</td></tr><tr><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;white-space:nowrap\">2 May 2025</td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top\">Payment received<div style=\"font-size:10.5px;color:#64748b\">Against invoice 1 · Marked as paid on the invoice</div></td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums\"></td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;color:#15803d\">500.00</td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600\">0.00</td></tr></tbody>\n      <tfoot><tr><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;background:#f1f5f9\"></td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;background:#f1f5f9;font-weight:700\">Closing balance</td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;background:#f1f5f9;font-weight:700\">500.00</td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;background:#f1f5f9;font-weight:700;color:#15803d\">500.00</td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;background:#f1f5f9;font-weight:800;color:#15803d\">0.00</td></tr></tfoot>\n    </table>\n    <div style=\"margin-top:10px;font-size:10.5px;color:#64748b\">Debit: invoices billed. Credit: payments received. A positive balance is the amount still to be paid. 2 invoices are past the due date.</div>\n    <div style=\"margin-top:4px;font-size:10px;color:#94a3b8\">This is a computer-generated statement.</div>\n  </div>",
+   "share": "*Statement of account: Asha <Stores>*\n1 Apr 2025 to 31 Mar 2026\nInvoiced: Rs. 500.00\nReceived: Rs. 500.00\n\n*Balance due: Rs. 0.00*\n\nFrom: My Shop (9000000000)",
+   "owedNow": 2320.55,
+   "overdue": 2
+  },
+  {
+   "range": "this-month",
+   "html": "<div class=\"statement-doc\" style=\"font-family:Inter,Arial,Helvetica,sans-serif;color:#0f172a;background:#fff;width:100%;box-sizing:border-box;padding:4px 6px\">\n    <table style=\"width:100%;border-collapse:collapse\"><tr>\n      <td style=\"vertical-align:top\"><div style=\"font-size:17px;font-weight:800\">My Shop</div><div style=\"font-size:11px;color:#475569;line-height:1.5\">Line 1<br>Delhi<br>GSTIN: 07ABCPE1234F1ZD<br>Phone: 9000000000 · a@b.in</div></td>\n      <td style=\"vertical-align:top;text-align:right;padding-right:4px;width:45%\"><div style=\"font-size:18px;font-weight:800;color:#1e293b;white-space:nowrap\">STATEMENT OF ACCOUNT</div><div style=\"font-size:11.5px;color:#475569;margin-top:2px\">1 Dec 2026 to 13 Dec 2026</div><div style=\"font-size:11px;color:#64748b\">Created on 13 Dec 2026</div></td>\n    </tr></table>\n    <div style=\"margin:12px 0;padding:9px 12px;border:1px solid #e2e8f0;border-radius:6px\"><div style=\"font-size:10px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.03em\">Statement for</div><div style=\"font-size:14px;font-weight:700\">Asha &lt;Stores&gt;</div><div style=\"font-size:11px;color:#475569;line-height:1.5\">12, MG Road<br>Pune<br>GSTIN: 27AAAPL1234C1Z5<br>Phone: 9876543210</div></div>\n    <table style=\"width:100%;margin:0 0 12px;border-collapse:collapse;table-layout:fixed\"><tr>\n      <td style=\"width:25%;padding:0 6px 0 0\"><div style=\"border:1px solid #e2e8f0;background:#f8fafc;border-radius:6px;padding:8px 10px\"><div style=\"font-size:10px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.03em\">Opening balance</div><div style=\"font-size:15px;font-weight:700;color:#0f172a;white-space:nowrap\">₹2,070.55</div></div></td><td style=\"width:25%;padding:0 4px\"><div style=\"border:1px solid #e2e8f0;background:#f8fafc;border-radius:6px;padding:8px 10px\"><div style=\"font-size:10px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.03em\">Invoiced</div><div style=\"font-size:15px;font-weight:700;color:#0f172a;white-space:nowrap\">₹300.00</div></div></td><td style=\"width:25%;padding:0 4px\"><div style=\"border:1px solid #e2e8f0;background:#f8fafc;border-radius:6px;padding:8px 10px\"><div style=\"font-size:10px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.03em\">Received</div><div style=\"font-size:15px;font-weight:700;color:#15803d;white-space:nowrap\">₹50.00</div></div></td><td style=\"width:25%;padding:0 0 0 6px\"><div style=\"border:1px solid #fca5a5;background:#fef2f2;border-radius:6px;padding:8px 10px\"><div style=\"font-size:10px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.03em\">Balance due</div><div style=\"font-size:15px;font-weight:700;color:#b91c1c;white-space:nowrap\">₹2,320.55</div></div></td>\n    </tr></table>\n    <table style=\"width:100%;border-collapse:collapse\">\n      <thead><tr><th style=\"padding:7px 8px;background:#1e293b;color:#fff;font-size:11px;font-weight:700;text-align:left;text-transform:uppercase;letter-spacing:.03em;width:13%\">Date</th><th style=\"padding:7px 8px;background:#1e293b;color:#fff;font-size:11px;font-weight:700;text-align:left;text-transform:uppercase;letter-spacing:.03em\">Particulars</th><th style=\"padding:7px 8px;background:#1e293b;color:#fff;font-size:11px;font-weight:700;text-align:left;text-transform:uppercase;letter-spacing:.03em;text-align:right;width:15%\">Debit (₹)</th><th style=\"padding:7px 8px;background:#1e293b;color:#fff;font-size:11px;font-weight:700;text-align:left;text-transform:uppercase;letter-spacing:.03em;text-align:right;width:15%\">Credit (₹)</th><th style=\"padding:7px 8px;background:#1e293b;color:#fff;font-size:11px;font-weight:700;text-align:left;text-transform:uppercase;letter-spacing:.03em;text-align:right;width:16%\">Balance (₹)</th></tr></thead>\n      <tbody><tr><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top\">1 Dec 2026</td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top\"><b>Opening balance</b></td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums\"></td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums\"></td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:700\">2,070.55</td></tr><tr><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;white-space:nowrap\">13 Dec 2026</td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top\"><b>Invoice 4</b> <span style=\"display:inline-block;padding:0 6px;border-radius:9px;background:#fee2e2;color:#b91c1c;font-size:10px;font-weight:700\">Overdue · 1 day</span><div style=\"font-size:10.5px;color:#64748b\">Due date 12 Dec 2026</div></td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums\">300.00</td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;color:#15803d\"></td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600\">2,370.55</td></tr><tr><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;white-space:nowrap\">13 Dec 2026</td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top\">Payment received · Other<div style=\"font-size:10.5px;color:#64748b\">Against invoice 4</div></td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums\"></td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;color:#15803d\">50.00</td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600\">2,320.55</td></tr></tbody>\n      <tfoot><tr><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;background:#f1f5f9\"></td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;background:#f1f5f9;font-weight:700\">Closing balance</td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;background:#f1f5f9;font-weight:700\">300.00</td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;background:#f1f5f9;font-weight:700;color:#15803d\">50.00</td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;background:#f1f5f9;font-weight:800;color:#b91c1c\">2,320.55</td></tr></tfoot>\n    </table>\n    <div style=\"margin-top:10px;font-size:10.5px;color:#64748b\">Debit: invoices billed. Credit: payments received. A positive balance is the amount still to be paid. 2 invoices are past the due date.</div>\n    <div style=\"margin-top:4px;font-size:10px;color:#94a3b8\">This is a computer-generated statement.</div>\n  </div>",
+   "share": "*Statement of account: Asha <Stores>*\n1 Dec 2026 to 13 Dec 2026\nInvoiced: Rs. 300.00\nReceived: Rs. 50.00\n\n*Balance due: Rs. 2,320.55*\n\nFrom: My Shop (9000000000)",
+   "owedNow": 2320.55,
+   "overdue": 2
+  },
+  {
+   "range": "last-month",
+   "html": "<div class=\"statement-doc\" style=\"font-family:Inter,Arial,Helvetica,sans-serif;color:#0f172a;background:#fff;width:100%;box-sizing:border-box;padding:4px 6px\">\n    <table style=\"width:100%;border-collapse:collapse\"><tr>\n      <td style=\"vertical-align:top\"><div style=\"font-size:17px;font-weight:800\">My Shop</div><div style=\"font-size:11px;color:#475569;line-height:1.5\">Line 1<br>Delhi<br>GSTIN: 07ABCPE1234F1ZD<br>Phone: 9000000000 · a@b.in</div></td>\n      <td style=\"vertical-align:top;text-align:right;padding-right:4px;width:45%\"><div style=\"font-size:18px;font-weight:800;color:#1e293b;white-space:nowrap\">STATEMENT OF ACCOUNT</div><div style=\"font-size:11.5px;color:#475569;margin-top:2px\">1 Nov 2026 to 30 Nov 2026</div><div style=\"font-size:11px;color:#64748b\">Created on 13 Dec 2026</div></td>\n    </tr></table>\n    <div style=\"margin:12px 0;padding:9px 12px;border:1px solid #e2e8f0;border-radius:6px\"><div style=\"font-size:10px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.03em\">Statement for</div><div style=\"font-size:14px;font-weight:700\">Asha &lt;Stores&gt;</div><div style=\"font-size:11px;color:#475569;line-height:1.5\">12, MG Road<br>Pune<br>GSTIN: 27AAAPL1234C1Z5<br>Phone: 9876543210</div></div>\n    <table style=\"width:100%;margin:0 0 12px;border-collapse:collapse;table-layout:fixed\"><tr>\n      <td style=\"width:25%;padding:0 6px 0 0\"><div style=\"border:1px solid #e2e8f0;background:#f8fafc;border-radius:6px;padding:8px 10px\"><div style=\"font-size:10px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.03em\">Opening balance</div><div style=\"font-size:15px;font-weight:700;color:#0f172a;white-space:nowrap\">₹2,070.55</div></div></td><td style=\"width:25%;padding:0 4px\"><div style=\"border:1px solid #e2e8f0;background:#f8fafc;border-radius:6px;padding:8px 10px\"><div style=\"font-size:10px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.03em\">Invoiced</div><div style=\"font-size:15px;font-weight:700;color:#0f172a;white-space:nowrap\">₹0.00</div></div></td><td style=\"width:25%;padding:0 4px\"><div style=\"border:1px solid #e2e8f0;background:#f8fafc;border-radius:6px;padding:8px 10px\"><div style=\"font-size:10px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.03em\">Received</div><div style=\"font-size:15px;font-weight:700;color:#15803d;white-space:nowrap\">₹0.00</div></div></td><td style=\"width:25%;padding:0 0 0 6px\"><div style=\"border:1px solid #fca5a5;background:#fef2f2;border-radius:6px;padding:8px 10px\"><div style=\"font-size:10px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.03em\">Balance due</div><div style=\"font-size:15px;font-weight:700;color:#b91c1c;white-space:nowrap\">₹2,070.55</div></div></td>\n    </tr></table>\n    <table style=\"width:100%;border-collapse:collapse\">\n      <thead><tr><th style=\"padding:7px 8px;background:#1e293b;color:#fff;font-size:11px;font-weight:700;text-align:left;text-transform:uppercase;letter-spacing:.03em;width:13%\">Date</th><th style=\"padding:7px 8px;background:#1e293b;color:#fff;font-size:11px;font-weight:700;text-align:left;text-transform:uppercase;letter-spacing:.03em\">Particulars</th><th style=\"padding:7px 8px;background:#1e293b;color:#fff;font-size:11px;font-weight:700;text-align:left;text-transform:uppercase;letter-spacing:.03em;text-align:right;width:15%\">Debit (₹)</th><th style=\"padding:7px 8px;background:#1e293b;color:#fff;font-size:11px;font-weight:700;text-align:left;text-transform:uppercase;letter-spacing:.03em;text-align:right;width:15%\">Credit (₹)</th><th style=\"padding:7px 8px;background:#1e293b;color:#fff;font-size:11px;font-weight:700;text-align:left;text-transform:uppercase;letter-spacing:.03em;text-align:right;width:16%\">Balance (₹)</th></tr></thead>\n      <tbody><tr><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top\">1 Nov 2026</td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top\"><b>Opening balance</b></td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums\"></td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums\"></td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:700\">2,070.55</td></tr><tr><td colspan=\"5\" style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:center;color:#64748b;padding:16px\">No invoices or payments in this period.</td></tr></tbody>\n      <tfoot><tr><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;background:#f1f5f9\"></td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;background:#f1f5f9;font-weight:700\">Closing balance</td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;background:#f1f5f9;font-weight:700\">0.00</td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;background:#f1f5f9;font-weight:700;color:#15803d\">0.00</td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;background:#f1f5f9;font-weight:800;color:#b91c1c\">2,070.55</td></tr></tfoot>\n    </table>\n    <div style=\"margin-top:10px;font-size:10.5px;color:#64748b\">Debit: invoices billed. Credit: payments received. A positive balance is the amount still to be paid. 2 invoices are past the due date.</div>\n    <div style=\"margin-top:4px;font-size:10px;color:#94a3b8\">This is a computer-generated statement.</div>\n  </div>",
+   "share": "*Statement of account: Asha <Stores>*\n1 Nov 2026 to 30 Nov 2026\nInvoiced: Rs. 0.00\nReceived: Rs. 0.00\n\n*Balance due: Rs. 2,070.55*\n\nFrom: My Shop (9000000000)",
+   "owedNow": 2320.55,
+   "overdue": 2
+  },
+  {
+   "range": "this-quarter",
+   "html": "<div class=\"statement-doc\" style=\"font-family:Inter,Arial,Helvetica,sans-serif;color:#0f172a;background:#fff;width:100%;box-sizing:border-box;padding:4px 6px\">\n    <table style=\"width:100%;border-collapse:collapse\"><tr>\n      <td style=\"vertical-align:top\"><div style=\"font-size:17px;font-weight:800\">My Shop</div><div style=\"font-size:11px;color:#475569;line-height:1.5\">Line 1<br>Delhi<br>GSTIN: 07ABCPE1234F1ZD<br>Phone: 9000000000 · a@b.in</div></td>\n      <td style=\"vertical-align:top;text-align:right;padding-right:4px;width:45%\"><div style=\"font-size:18px;font-weight:800;color:#1e293b;white-space:nowrap\">STATEMENT OF ACCOUNT</div><div style=\"font-size:11.5px;color:#475569;margin-top:2px\">1 Oct 2026 to 13 Dec 2026</div><div style=\"font-size:11px;color:#64748b\">Created on 13 Dec 2026</div></td>\n    </tr></table>\n    <div style=\"margin:12px 0;padding:9px 12px;border:1px solid #e2e8f0;border-radius:6px\"><div style=\"font-size:10px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.03em\">Statement for</div><div style=\"font-size:14px;font-weight:700\">Asha &lt;Stores&gt;</div><div style=\"font-size:11px;color:#475569;line-height:1.5\">12, MG Road<br>Pune<br>GSTIN: 27AAAPL1234C1Z5<br>Phone: 9876543210</div></div>\n    <table style=\"width:100%;margin:0 0 12px;border-collapse:collapse;table-layout:fixed\"><tr>\n      <td style=\"width:25%;padding:0 6px 0 0\"><div style=\"border:1px solid #e2e8f0;background:#f8fafc;border-radius:6px;padding:8px 10px\"><div style=\"font-size:10px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.03em\">Opening balance</div><div style=\"font-size:15px;font-weight:700;color:#0f172a;white-space:nowrap\">₹2,070.55</div></div></td><td style=\"width:25%;padding:0 4px\"><div style=\"border:1px solid #e2e8f0;background:#f8fafc;border-radius:6px;padding:8px 10px\"><div style=\"font-size:10px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.03em\">Invoiced</div><div style=\"font-size:15px;font-weight:700;color:#0f172a;white-space:nowrap\">₹300.00</div></div></td><td style=\"width:25%;padding:0 4px\"><div style=\"border:1px solid #e2e8f0;background:#f8fafc;border-radius:6px;padding:8px 10px\"><div style=\"font-size:10px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.03em\">Received</div><div style=\"font-size:15px;font-weight:700;color:#15803d;white-space:nowrap\">₹50.00</div></div></td><td style=\"width:25%;padding:0 0 0 6px\"><div style=\"border:1px solid #fca5a5;background:#fef2f2;border-radius:6px;padding:8px 10px\"><div style=\"font-size:10px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.03em\">Balance due</div><div style=\"font-size:15px;font-weight:700;color:#b91c1c;white-space:nowrap\">₹2,320.55</div></div></td>\n    </tr></table>\n    <table style=\"width:100%;border-collapse:collapse\">\n      <thead><tr><th style=\"padding:7px 8px;background:#1e293b;color:#fff;font-size:11px;font-weight:700;text-align:left;text-transform:uppercase;letter-spacing:.03em;width:13%\">Date</th><th style=\"padding:7px 8px;background:#1e293b;color:#fff;font-size:11px;font-weight:700;text-align:left;text-transform:uppercase;letter-spacing:.03em\">Particulars</th><th style=\"padding:7px 8px;background:#1e293b;color:#fff;font-size:11px;font-weight:700;text-align:left;text-transform:uppercase;letter-spacing:.03em;text-align:right;width:15%\">Debit (₹)</th><th style=\"padding:7px 8px;background:#1e293b;color:#fff;font-size:11px;font-weight:700;text-align:left;text-transform:uppercase;letter-spacing:.03em;text-align:right;width:15%\">Credit (₹)</th><th style=\"padding:7px 8px;background:#1e293b;color:#fff;font-size:11px;font-weight:700;text-align:left;text-transform:uppercase;letter-spacing:.03em;text-align:right;width:16%\">Balance (₹)</th></tr></thead>\n      <tbody><tr><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top\">1 Oct 2026</td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top\"><b>Opening balance</b></td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums\"></td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums\"></td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:700\">2,070.55</td></tr><tr><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;white-space:nowrap\">13 Dec 2026</td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top\"><b>Invoice 4</b> <span style=\"display:inline-block;padding:0 6px;border-radius:9px;background:#fee2e2;color:#b91c1c;font-size:10px;font-weight:700\">Overdue · 1 day</span><div style=\"font-size:10.5px;color:#64748b\">Due date 12 Dec 2026</div></td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums\">300.00</td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;color:#15803d\"></td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600\">2,370.55</td></tr><tr><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;white-space:nowrap\">13 Dec 2026</td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top\">Payment received · Other<div style=\"font-size:10.5px;color:#64748b\">Against invoice 4</div></td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums\"></td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;color:#15803d\">50.00</td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600\">2,320.55</td></tr></tbody>\n      <tfoot><tr><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;background:#f1f5f9\"></td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;background:#f1f5f9;font-weight:700\">Closing balance</td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;background:#f1f5f9;font-weight:700\">300.00</td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;background:#f1f5f9;font-weight:700;color:#15803d\">50.00</td><td style=\"padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11.5px;vertical-align:top;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;background:#f1f5f9;font-weight:800;color:#b91c1c\">2,320.55</td></tr></tfoot>\n    </table>\n    <div style=\"margin-top:10px;font-size:10.5px;color:#64748b\">Debit: invoices billed. Credit: payments received. A positive balance is the amount still to be paid. 2 invoices are past the due date.</div>\n    <div style=\"margin-top:4px;font-size:10px;color:#94a3b8\">This is a computer-generated statement.</div>\n  </div>",
+   "share": "*Statement of account: Asha <Stores>*\n1 Oct 2026 to 13 Dec 2026\nInvoiced: Rs. 300.00\nReceived: Rs. 50.00\n\n*Balance due: Rs. 2,320.55*\n\nFrom: My Shop (9000000000)",
+   "owedNow": 2320.55,
+   "overdue": 2
+  }
+ ],
+ "gstins": [
+  {
+   "value": "",
+   "result": {
+    "status": "empty",
+    "gstin": ""
+   }
+  },
+  {
+   "value": "123",
+   "result": {
+    "status": "error",
+    "gstin": "123",
+    "message": "A GSTIN has 15 characters (this has 3)."
+   }
+  },
+  {
+   "value": "27AAAPL1234C1Z5",
+   "result": {
+    "status": "warn",
+    "kind": "typo",
+    "gstin": "27AAAPL1234C1Z5",
+    "stateCode": "27",
+    "stateName": "Maharashtra",
+    "pan": "AAAPL1234C",
+    "holderType": "Individual / proprietor",
+    "message": "The last (check) character does not match the rest, so a character may be mistyped. Use Verify to look it up on the GST portal."
+   }
+  },
+  {
+   "value": "27AAAPL1234C1ZX",
+   "result": {
+    "status": "warn",
+    "kind": "typo",
+    "gstin": "27AAAPL1234C1ZX",
+    "stateCode": "27",
+    "stateName": "Maharashtra",
+    "pan": "AAAPL1234C",
+    "holderType": "Individual / proprietor",
+    "message": "The last (check) character does not match the rest, so a character may be mistyped. Use Verify to look it up on the GST portal."
+   }
+  },
+  {
+   "value": "50AAAPL1234C1Z5",
+   "result": {
+    "status": "error",
+    "gstin": "50AAAPL1234C1Z5",
+    "message": "State code 50 is not a valid GST state code."
+   }
+  },
+  {
+   "value": "97AAAXL1234C1Z5",
+   "result": {
+    "status": "warn",
+    "kind": "typo",
+    "gstin": "97AAAXL1234C1Z5",
+    "stateCode": "97",
+    "stateName": "Other Territory",
+    "pan": "AAAXL1234C",
+    "holderType": "",
+    "message": "The last (check) character does not match the rest, so a character may be mistyped. Use Verify to look it up on the GST portal."
+   }
+  },
+  {
+   "value": "abcdefghijklmno",
+   "result": {
+    "status": "error",
+    "gstin": "ABCDEFGHIJKLMNO",
+    "message": "Format looks wrong. A GSTIN looks like 27AAAPL1234C1Z5."
+   }
+  },
+  {
+   "value": "07abcpe1234f1zd",
+   "result": {
+    "status": "ok",
+    "gstin": "07ABCPE1234F1ZD",
+    "stateCode": "07",
+    "stateName": "Delhi",
+    "pan": "ABCPE1234F",
+    "holderType": "Individual / proprietor",
+    "message": "Looks valid · Delhi · PAN ABCPE1234F · Individual / proprietor"
+   }
+  }
+ ],
+ "contacts": [
+  {
+   "value": "",
+   "phone": "",
+   "email": ""
+  },
+  {
+   "value": "9876543210",
+   "phone": "",
+   "email": "Enter a valid email address, for example name@example.com."
+  },
+  {
+   "value": "+91 98765 43210",
+   "phone": "",
+   "email": "Enter a valid email address, for example name@example.com."
+  },
+  {
+   "value": "098765-43210",
+   "phone": "",
+   "email": "Enter a valid email address, for example name@example.com."
+  },
+  {
+   "value": "+44 20 7946 0958",
+   "phone": "",
+   "email": "Enter a valid email address, for example name@example.com."
+  },
+  {
+   "value": "12345",
+   "phone": "Enter a 10-digit phone number. You can add +91 or a leading 0.",
+   "email": "Enter a valid email address, for example name@example.com."
+  },
+  {
+   "value": "9999999999",
+   "phone": "This phone number does not look real (all the digits are the same).",
+   "email": "Enter a valid email address, for example name@example.com."
+  },
+  {
+   "value": "abc",
+   "phone": "The phone number can only have digits, spaces, + and -.",
+   "email": "Enter a valid email address, for example name@example.com."
+  },
+  {
+   "value": "++91 1",
+   "phone": "The phone number can only have digits, spaces, + and -.",
+   "email": "Enter a valid email address, for example name@example.com."
+  },
+  {
+   "value": "a@b.in",
+   "phone": "The phone number can only have digits, spaces, + and -.",
+   "email": ""
+  },
+  {
+   "value": "a..b@c.com",
+   "phone": "The phone number can only have digits, spaces, + and -.",
+   "email": "Enter a valid email address, for example name@example.com."
+  },
+  {
+   "value": "no-at.com",
+   "phone": "The phone number can only have digits, spaces, + and -.",
+   "email": "Enter a valid email address, for example name@example.com."
+  }
+ ]
+}

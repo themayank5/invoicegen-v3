@@ -1,0 +1,61 @@
+@let v = view();
+<div class="customer-drawer-backdrop no-print is-open" (click)="closed.emit()"></div>
+<aside class="customer-drawer invoice-preview-drawer no-print is-open" [class.is-editing]="!!editing()" id="invoicePreviewDrawer" role="dialog" aria-modal="true" aria-labelledby="invoicePreviewTitle" aria-describedby="invoicePreviewIntro">
+  <div class="customer-drawer-form">
+    <header class="customer-drawer-header">
+      <div>
+        <h2 id="invoicePreviewTitle">{{ v.title }}</h2>
+        <p id="invoicePreviewIntro">{{ v.intro }}</p>
+        @if (versions().length) {
+          <div id="invoicePreviewVersions" class="preview-versions">
+            <label class="preview-version-pick">Changed {{ versions().length }} time{{ versions().length === 1 ? '' : 's' }} after it was first saved. Show:
+              <select class="form-select form-select-sm" (change)="version.set($any($event.target).value)">
+                <option value="" [selected]="version() === ''">Current version ({{ money(record().total) }})</option>
+                @for (x of versions(); track x.value) { <option [value]="x.value" [selected]="version() === x.value">{{ x.text }}</option> }
+              </select>
+            </label>
+            @if (version() !== '') { <div class="preview-version-note">You are looking at an earlier version. It is kept for your records only.</div> }
+          </div>
+        }
+      </div>
+      <button type="button" class="btn-close" aria-label="Close invoice preview" (click)="closed.emit()"></button>
+    </header>
+    <div class="customer-drawer-body invoice-preview-body">
+      @if (problem()) { <div id="invoicePreviewSaveStatus" class="alert alert-danger mx-3 mt-3 mb-0" role="alert">{{ problem() }}</div> }
+      <div id="archivePreviewSheets" #holder>
+        @if (editing()) {
+          @if (editModel(); as sheet) { <section [appSheet]="sheet" [editor]="editor()"></section> }
+        } @else {
+          @for (sheet of models(); track $index) { <section [appSheet]="sheet"></section> }
+        }
+      </div>
+    </div>
+    <footer class="customer-drawer-footer invoice-preview-footer">
+      @if (editing()) {
+      <div id="invoicePreviewEditActions" class="invoice-preview-footer-actions">
+        <button type="button" class="btn btn-outline-secondary" id="btnCancelArchivedEdit" (click)="cancelEdit()">Cancel Edit</button>
+        <button type="button" class="btn btn-outline-primary" id="btnSaveDraftArchivedInvoice" (click)="saveEdit('draft')">Save Draft</button>
+        <button type="button" class="btn btn-primary" id="btnSavePrintArchivedInvoice" (click)="saveEdit('saved')">{{ editing()!['docType'] === 'quotation' ? 'Save & Print Quotation' : 'Save & Print Invoice' }}</button>
+      </div>
+      } @else {
+      <div id="invoicePreviewReadActions" class="invoice-preview-footer-actions">
+        <button type="button" class="btn btn-outline-secondary" id="btnBackToInvoices" (click)="closed.emit()">Back</button>
+        @if (v.edit) { <button type="button" class="btn btn-primary" id="btnEditArchivedInvoice" (click)="edit()">Edit</button> }
+        @if (v.editQuote) { <button type="button" class="btn btn-primary" id="btnEditQuotation" (click)="openQuotation('edit')">Edit Quotation</button> }
+        @if (v.convert) { <button type="button" class="btn btn-success" id="btnConvertQuotation" (click)="openQuotation('convert')">Convert to Invoice</button> }
+        @if (v.notes) { <button type="button" class="btn btn-outline-danger" id="btnCreditNoteFromInvoice" title="Goods returned, a wrong rate, or a discount after the sale" (click)="note.emit({ kind: 'credit', record: record() })">Credit note</button> }
+        @if (v.eway) { <button type="button" class="btn btn-outline-secondary" id="btnEwayBill" title="Details for the e-way bill, and the number once you have it" (click)="eway.emit(record())">{{ v.ewayText }}</button> }
+        @if (v.notes) { <button type="button" class="btn btn-outline-primary" id="btnDebitNoteFromInvoice" title="A rate that was too low, or an item that was not billed" (click)="note.emit({ kind: 'debit', record: record() })">Debit note</button> }
+        @if (v.cancel) { <button type="button" class="btn btn-outline-secondary" id="btnCancelInvoice" title="For an invoice that should not have existed" (click)="cancel.emit(record())">{{ v.cancel }}</button> }
+        @if (v.restore) { <button type="button" class="btn btn-outline-success" id="btnRestoreInvoice" (click)="restore.emit(record())">{{ v.restore }}</button> }
+        @if (v.print) { <button type="button" class="btn btn-outline-primary" id="btnPrintArchivedInvoice" #printButton (click)="print()">{{ v.print }}</button> }
+        @if (v.savePrint) { <button type="button" class="btn btn-success" id="btnSavePrintDraftInvoice" (click)="saveAndPrint()">{{ v.savePrint }}</button> }
+      </div>
+      }
+    </footer>
+  </div>
+</aside>
+@if (editor()?.customerDrawer(); as drawer) {
+  <app-invoice-customer-drawer [mode]="drawer.mode" [otherAddress]="!!drawer.otherAddress" [customer]="editing()!['customer']" [customers]="editor()!.customers()"
+    (closed)="editor()!.customerDrawer.set(null)" (saved)="editor()!.saveCustomer($event)" />
+}

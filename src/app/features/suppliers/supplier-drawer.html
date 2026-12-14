@@ -1,0 +1,49 @@
+<div class="customer-drawer-backdrop no-print is-open" (click)="closed.emit()"></div>
+<aside class="customer-drawer profile-drawer add-drawer is-open no-print" role="dialog" aria-modal="true" aria-labelledby="supplierDrawerTitle">
+  <form class="customer-drawer-form add-drawer-form" novalidate (submit)="save($event)">
+    <header class="customer-drawer-header">
+      <div>
+        <h2 id="supplierDrawerTitle">{{ supplier() ? 'Edit ' + supplier()!.name : 'Add a supplier' }}</h2>
+        <p>A business you buy goods or services from.</p>
+      </div>
+      <button type="button" class="btn-close" aria-label="Close" (click)="closed.emit()"></button>
+    </header>
+    <div class="customer-drawer-body">
+      <div class="profile-drawer-grid">
+        <label class="customer-drawer-field">Supplier name
+          <input #first class="form-control" data-field="name" [formField]="fields.name" [class.is-invalid]="wrong() === 'name'" placeholder="Business name">
+        </label>
+        <label class="customer-drawer-field">GSTIN
+          <input class="form-control" data-field="gstin" [formField]="fields.gstin" (input)="onGstin($event)" placeholder="Optional – needed for input tax credit" autocomplete="off"
+            [class.is-invalid]="wrong() === 'gstin' || gstinCheck().status === 'error'" [class.gstin-warn]="gstinCheck().status === 'warn'"
+            [title]="gstinCheck().status === 'error' || gstinCheck().status === 'warn' ? gstinCheck().message : ''">
+        </label>
+        <label class="customer-drawer-field">Phone
+          <input class="form-control" data-field="phone" [formField]="fields.phone" appContact="phone" [class.is-invalid]="wrong() === 'phone'" inputmode="tel" placeholder="Optional">
+        </label>
+        <label class="customer-drawer-field">Email
+          <input class="form-control" data-field="email" [formField]="fields.email" appContact="email" [class.is-invalid]="wrong() === 'email'" type="text" inputmode="email" placeholder="Optional">
+        </label>
+        <label class="customer-drawer-field profile-drawer-wide">Address
+          <input class="form-control" [formField]="fields.address" placeholder="Optional">
+        </label>
+        <label class="customer-drawer-field">State
+          <select class="form-select" [formField]="fields.state">
+            <option value="">Choose the state</option>
+            @for (s of states; track s[0]) { <option [value]="s[0]">{{ s[1] }} ({{ s[0] }})</option> }
+          </select>
+        </label>
+      </div>
+      @if (error()) {
+        <div class="customer-drawer-error" role="alert">{{ error() }}</div>
+      }
+      <app-csv-import noun="suppliers" pickTitle="Choose a supplier CSV file to import"
+        help="Easiest: download the template. It has the same fields as this form and one example row (not imported). Required: Supplier name. Optional: GSTIN, Phone, Email, Address, State. Suppliers already in the list are skipped."
+        (template)="template()" (file)="importFile($event)" />
+    </div>
+    <footer class="customer-drawer-footer">
+      <button type="button" class="btn btn-outline-secondary" (click)="closed.emit()">Cancel</button>
+      <button type="submit" class="btn btn-primary" [disabled]="busy()">{{ supplier() ? 'Save changes' : 'Add Supplier' }}</button>
+    </footer>
+  </form>
+</aside>

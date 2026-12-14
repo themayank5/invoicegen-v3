@@ -1,0 +1,220 @@
+<main id="dashboardPage">
+  <div class="dashboard-page-body" id="edBody">
+  <section class="dashboard-card">
+  @if (!database.data()) {
+    <div class="alert alert-info" role="status">Connect your data folder with the <strong>Database</strong> button to see your purchases.</div>
+  } @else {
+    <div class="kpi-grid">
+      @for (card of cards().cards; track card.label) {
+        <div class="kpi-card" [class]="card.color">
+          <span class="kpi-label">{{ card.label }}</span><span class="kpi-value">{{ card.value }}</span><span class="kpi-sub">{{ card.sub }}</span>
+        </div>
+      }
+      <button type="button" class="kpi-card kpi-amber is-clickable" data-purchase-due-kpi [class.is-selected]="billFilter() === 'due'" [attr.aria-pressed]="billFilter() === 'due'"
+        [title]="billFilter() === 'due' ? 'Show all bills again' : 'Show the bills not fully paid'" (click)="toggleDue()">
+        <span class="kpi-label">You Owe</span><span class="kpi-value">{{ cards().owed.value }}</span>
+        <span class="kpi-sub">{{ cards().owed.sub }}</span>
+        @if (cards().owed.overdue) { <span class="kpi-overdue">{{ cards().owed.overdue }} overdue</span> }
+      </button>
+    </div>
+
+    <div class="archive-tabs purchase-tabs" role="tablist" aria-label="Purchases">
+      <button type="button" class="archive-tab" role="tab" [class.is-active]="tab() === 'bills'" [attr.aria-selected]="tab() === 'bills'" (click)="chooseTab('bills')">Bills<span class="archive-tab-count">{{ counts().bills }}</span></button>
+      <button type="button" class="archive-tab" role="tab" [class.is-active]="tab() === 'supplies'" [attr.aria-selected]="tab() === 'supplies'" (click)="chooseTab('supplies')">Not billed (challans)<span class="archive-tab-count">{{ counts().supplies }}</span></button>
+      <button type="button" class="archive-tab" role="tab" [class.is-active]="tab() === 'items'" [attr.aria-selected]="tab() === 'items'" (click)="chooseTab('items')">Items bought<span class="archive-tab-count">{{ counts().items }}</span></button>
+    </div>
+
+    <div class="customer-directory-heading purchase-heading">
+      <div class="purchase-heading-text"><strong>{{ heading() }}</strong><div class="form-text">{{ intro() }}</div></div>
+      <div class="customer-directory-tools purchase-tools">
+        <div class="directory-search-control">
+          <input class="form-control form-control-sm" type="search" data-purchase-search aria-label="Search" [placeholder]="placeholder()" [value]="search()" (input)="onSearch($any($event.target).value)">
+          <svg class="directory-search-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"></circle><path d="m10.5 10.5 3 3"></path></svg>
+        </div>
+        <select class="form-select form-select-sm customer-filter-select purchase-supplier-filter" aria-label="Supplier" (change)="supplierChoice.set($any($event.target).value)">
+          <option value="" [selected]="!supplierId()">All suppliers</option>
+          @for (s of supplierOptions(); track s.id) { <option [value]="s.id" [selected]="s.id === supplierId()">{{ s.name }}</option> }
+        </select>
+        @if (tab() === 'bills') {
+          <select class="form-select form-select-sm customer-filter-select invoice-pay-filter" aria-label="Payment status" (change)="billFilter.set($any($event.target).value)">
+            @for (f of billFilters; track f[0]) { <option [value]="f[0]" [selected]="f[0] === billFilter()">{{ f[1] }}</option> }
+          </select>
+        }
+        @if (tab() === 'supplies') {
+          <select class="form-select form-select-sm customer-filter-select" aria-label="Challans to show" (change)="supplyFilter.set($any($event.target).value)">
+            @for (f of supplyFilters; track f[0]) { <option [value]="f[0]" [selected]="f[0] === supplyFilter()">{{ f[1] }}</option> }
+          </select>
+        }
+        <div class="purchase-add-group">
+          <button type="button" class="btn btn-primary directory-add-btn has-hint" aria-describedby="hintSupplyNew" (click)="newRecord('supply')">+ Challan (bill later)<span class="btn-hint" id="hintSupplyNew" role="tooltip">Goods came with a challan. Stock is added now; the supplier's bill comes later (month end).</span></button>
+          @if (tab() === 'bills') {
+            <button type="button" class="btn btn-outline-primary directory-add-btn has-hint" data-purchase-new aria-describedby="hintPurchaseNew" (click)="newRecord('bill')">+ Bill (billed now)<span class="btn-hint" id="hintPurchaseNew" role="tooltip">Goods came with the supplier's bill. Stock and the bill are saved together.</span></button>
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="customer-directory-table-wrap">
+      @for (current of [tab()]; track current) {
+      <table appMobileCards class="table table-sm table-striped table-hover table-bordered align-middle customer-directory-table purchase-table" [class]="'purchase-tab-' + current">
+        <thead class="table-light">
+          <tr>
+            <th scope="col">#</th>
+            @for (col of columns(); track col[0]) {
+              <th scope="col" [class]="col[2]" [attr.aria-sort]="sort().key === col[0] ? (sort().dir === 'asc' ? 'ascending' : 'descending') : 'none'">
+                <button type="button" class="sort-header" [class.is-sorted]="sort().key === col[0]" (click)="sortBy(col[0])">
+                  {{ col[1] }}<span class="sort-icon" aria-hidden="true">{{ sort().key === col[0] ? (sort().dir === 'asc' ? '▲' : '▼') : '⇅' }}</span>
+                </button>
+              </th>
+            }
+            @if (current !== 'items') { <th scope="col">Action</th> }
+          </tr>
+        </thead>
+        <tbody>
+          @switch (current) {
+            @case ('bills') {
+              @for (row of billRows(); track row.bill; let i = $index) {
+                @let b = row.bill;
+                <tr [class.is-expanded]="row.open">
+                  <th scope="row" class="directory-row-number">{{ start() + i + 1 }}</th>
+                  <td><b>{{ b.billNo }}</b>
+                    @if (b.fromSupplies.length) {
+                      <div class="item-sub">Final bill</div><button type="button" class="bill-expand" [title]="'Open ' + b.supplierName + ': each challan with its items'" (click)="supplierOpen.set(b.supplierId)">{{ b.fromSupplies.length }} challan{{ b.fromSupplies.length === 1 ? '' : 's' }} ›</button>
+                    } @else {
+                      <button type="button" class="bill-expand" [attr.aria-expanded]="row.open" (click)="toggle(b.id, row.open)">{{ row.open ? 'Hide items ▴' : 'Show ' + b.lines.length + (b.lines.length === 1 ? ' item ▾' : ' items ▾') }}</button>
+                    }
+                  </td>
+                  <td><button type="button" class="bills-link" [title]="'Open ' + b.supplierName + ': every supply, and the final bill'" (click)="supplierOpen.set(b.supplierId)">{{ b.supplierName }}</button></td>
+                  <td><div class="cell-stack"><span class="text-nowrap">{{ date(b.billDate) }}</span>@if (b.dueDate) { <div class="item-sub">Due {{ date(b.dueDate) }}</div> }</div></td>
+                  <td class="text-end"><div class="cell-stack"><span class="text-nowrap">{{ money(gstOf(b)) }}</span><div class="item-sub">{{ b.igst ? 'IGST' : 'CGST + SGST' }}</div></div></td>
+                  <td class="text-end text-nowrap"><div class="cell-stack"><b>{{ money(b.total) }}</b>@if (row.returned) { <div class="item-sub text-danger">Returned − {{ money(row.returned) }}</div> }</div></td>
+                  <td class="invoice-payment-cell">
+                    <div class="pay-cell">
+                      @let x = row.pay;
+                      @if (x.net <= 0 && x.paid <= 0) {
+                        <button type="button" class="badge pay-badge is-paid" title="See the payments made for this bill" (click)="paying.set(b.id)">All returned</button>
+                      } @else if (x.state === 'paid') {
+                        <button type="button" class="badge pay-badge is-paid" title="See the payments made for this bill" (click)="paying.set(b.id)">Paid</button>
+                        @if (x.excess > 0) {
+                          <div class="pay-sub text-success">Supplier owes you {{ money(x.excess) }}</div>
+                          <button type="button" class="pay-record-link" title="The supplier gave the money back" (click)="paying.set(b.id)">Record refund</button>
+                        }
+                      } @else {
+                        <button type="button" class="badge pay-badge" [class.is-part]="x.state === 'part'" [class.is-notpaid]="x.state === 'notpaid'" title="See the payments made for this bill" (click)="paying.set(b.id)">{{ x.state === 'part' ? 'Part paid' : 'Not paid' }}</button>
+                        @if (x.overdue) { <span class="due-tag is-overdue">Overdue · {{ x.daysLate }} day{{ x.daysLate === 1 ? '' : 's' }}</span> }
+                        @if (x.state === 'part') { <div class="pay-sub">{{ money(x.paid) }} of {{ money(x.net) }}</div> }
+                        @if (x.due > 0) { <button type="button" class="pay-record-link" (click)="paying.set(b.id)">+ Pay</button> }
+                      }
+                    </div>
+                  </td>
+                  <td class="text-end text-nowrap">@if (row.pay.due > 0) { <b class="pay-due">{{ money(row.pay.due) }}</b> } @else { <span class="text-muted">—</span> }</td>
+                  <td class="directory-row-actions">
+                    <button type="button" class="btn btn-sm btn-outline-primary" (click)="editBill(b.id)">Edit</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary" title="Goods sent back to the supplier (debit note)" (click)="returning.set(b.id)">Return{{ b.returns.length ? ' (' + b.returns.length + ')' : '' }}</button>
+                    <button type="button" class="btn btn-sm btn-outline-danger" (click)="deleteBill(b.id)">Delete</button>
+                  </td>
+                </tr>
+                @if (row.open) {
+                  <tr class="bill-lines-row"><td colspan="9"><ng-container [ngTemplateOutlet]="lines" [ngTemplateOutletContext]="{ record: b, label: 'Item on this bill' }" /></td></tr>
+                }
+              } @empty {
+                <tr><td colspan="9" class="customer-directory-empty">{{ emptyText() }}</td></tr>
+              }
+            }
+            @case ('supplies') {
+              @for (row of supplyRows(); track row.supply; let i = $index) {
+                @let s = row.supply;
+                <tr [class.is-expanded]="row.open">
+                  <th scope="row" class="directory-row-number">{{ start() + i + 1 }}</th>
+                  <td><b>{{ s.challanNo }}</b><button type="button" class="bill-expand" [attr.aria-expanded]="row.open" (click)="toggle(s.id, row.open)">{{ row.open ? 'Hide items ▴' : 'Show ' + s.lines.length + (s.lines.length === 1 ? ' item ▾' : ' items ▾') }}</button></td>
+                  <td><button type="button" class="bills-link" [title]="'Open ' + s.supplierName + ': every supply, and the final bill'" (click)="supplierOpen.set(s.supplierId)">{{ s.supplierName }}</button></td>
+                  <td class="text-nowrap">{{ date(s.date) }}</td>
+                  <td class="text-end text-nowrap"><b>{{ money(s.total) }}</b></td>
+                  <td class="text-end text-nowrap">
+                    @if (row.advance) { {{ money(row.advance) }} } @else { <span class="text-muted">—</span> }
+                    @if (!row.billed && row.pay.due > 0) { <div><button type="button" class="pay-record-link ms-auto" (click)="paying.set(s.id)">+ Pay in advance</button></div> }
+                  </td>
+                  <td>
+                    @if (row.billed) { <span class="badge pay-badge-sm is-paid">Billed in {{ row.billed.billNo }}</span> }
+                    @else { <button type="button" class="badge pay-badge-sm is-notbilled border-0" [title]="'Open ' + s.supplierName + ' to make the final bill'" (click)="supplierOpen.set(s.supplierId)">Not billed</button> }
+                  </td>
+                  <td class="directory-row-actions">
+                    @if (row.billed) {
+                      <button type="button" class="btn btn-sm btn-outline-primary" (click)="editBill(row.billed.id)">Open bill</button>
+                    } @else {
+                      <button type="button" class="btn btn-sm btn-outline-primary" (click)="editSupply(s.id)">Edit</button>
+                      <button type="button" class="btn btn-sm btn-outline-danger" (click)="deleteSupply(s.id)">Delete</button>
+                    }
+                  </td>
+                </tr>
+                @if (row.open) {
+                  <tr class="bill-lines-row"><td colspan="8"><ng-container [ngTemplateOutlet]="lines" [ngTemplateOutletContext]="{ record: s, label: 'Item in this supply' }" /></td></tr>
+                }
+              } @empty {
+                <tr><td colspan="8" class="customer-directory-empty">{{ emptyText() }}</td></tr>
+              }
+            }
+            @default {
+              @for (e of itemRows(); track e; let i = $index) {
+                <tr>
+                  <th scope="row" class="directory-row-number">{{ start() + i + 1 }}</th>
+                  <td><b>{{ e.name }}</b>@if (!inItems(e.name)) { <div class="item-sub">Not in Item Details</div> }</td>
+                  <td><button type="button" class="bills-link" [title]="'Open ' + e.supplier + ': every supply, and the final bill'" (click)="supplierOpen.set(e.supplierId)">{{ e.supplier }}</button></td>
+                  <td class="text-center">{{ e.times }}</td>
+                  <td class="text-end text-nowrap">{{ qty(e.qty) }} {{ e.unit }}</td>
+                  <td class="text-end text-nowrap">{{ money(e.lastRate) }}</td>
+                  <td><div class="cell-stack"><span class="text-nowrap">{{ date(e.lastDate) }}</span><div class="item-sub">{{ e.lastNo }}</div></div></td>
+                  <td class="text-end text-nowrap">{{ money(e.amount) }}</td>
+                </tr>
+              } @empty {
+                <tr><td colspan="8" class="customer-directory-empty">{{ emptyText() }}</td></tr>
+              }
+            }
+          }
+        </tbody>
+      </table>
+      }
+    </div>
+    <app-pager [total]="total()" [(page)]="page" [(pageSize)]="pageSize" />
+
+  }
+  </section>
+  </div>
+</main>
+
+<!-- outside the page card, so they do not take its text size -->
+@if (paying()) {
+  <app-payment-drawer [recordId]="paying()" (closed)="paying.set('')" (saved)="onPaid($event)" />
+}
+@if (supplierOpen()) {
+  <app-supplier-books-drawer [supplierId]="supplierOpen()" (closed)="supplierOpen.set('')"
+    (newSupply)="newRecord('supply', supplierOpen())" (finalBill)="newRecord('bill', supplierOpen(), $event)"
+    (editSupply)="editSupply($event)" (editBill)="editBill($event)" (deleteSupply)="deleteSupply($event)"
+    (pay)="paying.set($event)" (giveBack)="returning.set($event)" (openDocument)="document.set($event)" />
+}
+@if (returning()) {
+  <app-debit-note-drawer [billId]="returning()" (closed)="returning.set('')" (openDocument)="document.set($event)" />
+}
+@if (form(); as open) {
+  <app-purchase-drawer [form]="open" (closed)="form.set(null)" (saved)="onSaved($event)" />
+}
+@if (document(); as request) {
+  <app-supplier-document [request]="request" (closed)="document.set(null)" />
+}
+
+<ng-template #lines let-record="record" let-label="label">
+  <div class="bill-lines">
+    <div class="bl-row bl-head"><span>{{ label }}</span><span>Qty</span><span>Rate (before GST)</span><span>GST</span><span>Amount</span></div>
+    @for (l of record.lines; track $index) {
+      <div class="bl-row" [class.is-match]="matches(l)">
+        <span class="bl-name">{{ l.name }}@if (!inItems(l.name)) {&ngsp;<span class="badge text-bg-light border" title="Not in Item Details: stock was not changed">not in items</span>}</span>
+        <span class="bl-qty">{{ qty(+l.qty) }} {{ l.unit || 'Nos' }}</span>
+        <span class="bl-rate"><span class="bl-x">× </span>{{ money(+l.rate) }}</span>
+        <span class="bl-gst"><span class="bl-x">GST </span>{{ +l.gst || 0 }}%</span>
+        <span class="bl-amt">{{ money(lineAmount(l)) }}</span>
+      </div>
+    }
+    <div class="bl-total">Taxable {{ money(record.taxable) }} + GST {{ money(gstOf(record)) }} = <b>{{ money(record.total) }}</b></div>
+    @if (record.note) { <div class="bill-lines-note">Note: {{ record.note }}</div> }
+  </div>
+</ng-template>

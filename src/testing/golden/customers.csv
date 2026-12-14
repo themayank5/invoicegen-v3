@@ -1,0 +1,6 @@
+﻿name,address,phone,email,gstin,active,price_list,contacts,shipping_addresses
+"Sharma General Store","12 Gandhi Road, Karol Bagh, New Delhi 110005","9000000001","customer1@example.com","07AAAAA0000A1Z5","yes","retail","[{""name"":""Rajesh Sharma"",""role"":""Accounts"",""phone"":""9000000101"",""email"":""rajesh@example.com""}]",""
+"Gupta Traders","45 Station Road, Andheri East, Mumbai 400069","9000000002","customer2@example.com","27AAAAA0000A1Z5","yes","wholesale","[{""name"":""Anita Gupta"",""role"":""Purchase"",""phone"":""9000000102"",""email"":""anita@example.com""}]","[{""label"":""Warehouse"",""address"":""Plot 2, Industrial Area Phase 2, Mumbai 400093"",""phone"":"""",""email"":""""}]"
+"Patel Kirana & Supplies","8 MG Road, Indiranagar, Bengaluru 560038","9000000003","customer3@example.com","29AAAAA0000A1Z5","yes","retail","",""
+"Iyer Stationery Mart","21 Anna Salai, T Nagar, Chennai 600017","9000000004","customer4@example.com","33AAAAA0000A1Z5","yes","wholesale","",""
+"Khan Electronics","7 Park Street, Salt Lake, Kolkata 700091","9000000005","customer5@example.com","","yes","retail","",""

@@ -1,0 +1,6 @@
+Customer Name,Billing Address,Mobile,Customer Type,Status,Shipping Address,Extra
+"Asha","12, MG Road",98765 43210,WHOLESALE,inactive,Godown 4,x
+"Example Co","nowhere",,,,,
+,"no name",,,,,
+"No Address",,,,,,
+"'=Formula","Pune","+91 9876543210",,no,"[{""label"":""  Shop  "",""address"":"" Lane 2 ""},{""label"":""empty""}]",

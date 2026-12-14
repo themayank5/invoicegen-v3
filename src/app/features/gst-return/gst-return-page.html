@@ -1,0 +1,28 @@
+<main id="dashboardPage">
+  <div class="dashboard-page-body" id="edBody">
+  <section class="dashboard-card">
+    @if (!database.connected()) {
+      <div class="alert alert-warning" role="status">Connect Database to load your saved invoices.</div>
+    }
+    @if (composition()) {
+      <div class="alert alert-info" role="note"><strong>You are a composition scheme seller.</strong> You do not file GSTR-1. You pay a small tax on your turnover with form CMP-08 each quarter and file GSTR-4 each year. InvoiceGen prepares only GSTR-1, so the pages below do not apply to your bills.</div>
+    }
+    <div class="archive-tabs gstr-tabs" role="tablist" aria-label="GST returns">
+      @for (t of tabs; track t.key) {
+        <button type="button" class="archive-tab" [class.is-active]="tab() === t.key" role="tab" [attr.aria-selected]="tab() === t.key" [attr.data-gstr-tab]="t.key" (click)="choose(t.key, $event)">{{ t.name }}@if (t.tag) {&ngsp;<span class="gstr-soon">{{ t.tag }}</span>}</button>
+      }
+    </div>
+    <div id="gstrBody">
+      <app-gstr-card [form]="tab()" />
+      @switch (tab()) {
+        @case ('gstr1') {<app-gstr1-tab (view)="preview.set($event)" />}
+        @case ('gstr3b') {<app-gstr3b-tab />}
+      }
+    </div>
+  </section>
+  </div>
+</main>
+
+@if (preview(); as record) {
+  <app-invoice-preview [record]="record" (closed)="closePreview()" (cancel)="handOver('cancel', $event)" (note)="handOver($event.kind, $event.record)" (eway)="handOver('eway', $event)" />
+}

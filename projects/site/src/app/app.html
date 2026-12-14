@@ -1,0 +1,57 @@
+<a class="skip" href="#main">Skip to content</a>
+
+@if (info.draft) {
+  <div class="draft-bar text-center small px-3 py-1">Draft website. Details highlighted in yellow are still to be filled in, and the policy pages need a lawyer's check.</div>
+}
+
+<header class="navbar navbar-expand-lg bg-white border-bottom sticky-top">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" routerLink="/"><img class="brand-logo" src="icons/icon-192.png" alt="" width="34" height="34">{{ info.product }}</a>
+    <button type="button" class="navbar-toggler" [attr.aria-expanded]="menuOpen()" aria-controls="site-menu" aria-label="Menu" (click)="menuOpen.set(!menuOpen())"><span class="navbar-toggler-icon"></span></button>
+    <nav id="site-menu" class="collapse navbar-collapse" [class.show]="menuOpen()" aria-label="Main">
+      <div class="navbar-nav ms-auto align-items-lg-center gap-lg-2 py-2 py-lg-0">
+        @for (link of menu; track link[0]) {
+          <a class="nav-link fw-medium" [routerLink]="link[0]" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page">{{ link[1] }}</a>
+        }
+        <div class="d-flex align-items-center gap-2 ms-lg-2 mt-2 mt-lg-0">
+          @if (onHome()) {
+            <div class="btn-group btn-group-sm" role="group" aria-label="Language">
+              <button type="button" class="btn" [class.btn-primary]="language.code() === 'en'" [class.btn-outline-secondary]="language.code() !== 'en'" [attr.aria-pressed]="language.code() === 'en'" (click)="language.choose('en')">English</button>
+              <button type="button" class="btn" [class.btn-primary]="language.code() === 'hi'" [class.btn-outline-secondary]="language.code() !== 'hi'" [attr.aria-pressed]="language.code() === 'hi'" (click)="language.choose('hi')">हिन्दी</button>
+            </div>
+          }
+          <a class="btn btn-primary fw-semibold" [href]="info.appUrl">Try it for free</a>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <router-outlet />
+</main>
+
+<footer class="site-footer pt-5 pb-4">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-12 col-lg-5">
+        <p class="fs-5 fw-bold text-white">{{ info.product }}</p>
+        <p><app-fill [v]="info.company" /><br><app-fill [v]="info.address" /></p>
+        <p class="mb-0"><app-fill [v]="info.email" /> · <app-fill [v]="info.phone" /></p>
+      </div>
+      <nav class="col-6 col-lg" aria-label="Product">
+        <h2>Product</h2>
+        @for (link of product; track link[0]) {<a [routerLink]="link[0]">{{ link[1] }}</a>}
+      </nav>
+      <nav class="col-6 col-lg" aria-label="Your data">
+        <h2>Your data</h2>
+        @for (link of data; track link[0]) {<a [routerLink]="link[0]">{{ link[1] }}</a>}
+      </nav>
+      <nav class="col-6 col-lg" aria-label="Legal">
+        <h2>Legal</h2>
+        @for (link of legal; track link[0]) {<a [routerLink]="link[0]">{{ link[1] }}</a>}
+      </nav>
+    </div>
+    <div class="border-top border-secondary mt-4 pt-3">© {{ year }} <app-fill [v]="info.company" /></div>
+  </div>
+</footer>

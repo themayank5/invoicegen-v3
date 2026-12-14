@@ -1,0 +1,84 @@
+@let r = row();
+@let item = r.item;
+@let i = info();
+<div class="customer-drawer-backdrop no-print is-open" (click)="closed.emit()"></div>
+<aside class="customer-drawer item-detail-drawer is-open no-print" role="dialog" aria-modal="true" aria-labelledby="itemDetailTitle">
+  <div class="customer-drawer-form">
+    <header class="customer-drawer-header">
+      <div>
+        <h2 id="itemDetailTitle">{{ item.name }}</h2>
+        <p>HSN/SAC {{ item.hsn }} · {{ item.unit }}</p>
+      </div>
+      <button type="button" class="btn-close" aria-label="Close" (click)="closed.emit()"></button>
+    </header>
+    <div class="customer-drawer-body">
+      @if (i.notes.length) {
+        <div class="alert alert-warning py-2 px-3 small mb-3"><ul class="mb-0 ps-3">@for (note of i.notes; track note) { <li>{{ note }}</li> }</ul></div>
+      }
+      <div class="item-detail-grid">
+        <div class="item-detail-cell"><span>Purchase price</span><strong>{{ item.cost > 0 ? money(item.cost) : '—' }}</strong></div>
+        <div class="item-detail-cell"><span>Retail price</span><strong>{{ money(item.rate) }}</strong></div>
+        <div class="item-detail-cell"><span>Wholesale price</span><strong>@if (item.wholesaleRate > 0) { {{ money(item.wholesaleRate) }} } @else { <span class="text-muted">Same as retail</span> }</strong></div>
+        <div class="item-detail-cell"><span>Retail margin</span><strong>@if (i.margin === null) { — } @else {
+          <span [class.text-success]="i.margin >= 0" [class.text-danger]="i.margin < 0">{{ percent(i.margin) }} ({{ money(item.rate - item.cost) }})</span> }</strong></div>
+        @if (i.wholesaleMargin !== null) {
+          <div class="item-detail-cell"><span>Wholesale margin</span><strong><span [class.text-success]="i.wholesaleMargin >= 0" [class.text-danger]="i.wholesaleMargin < 0">{{ percent(i.wholesaleMargin) }} ({{ money(item.wholesaleRate - item.cost) }})</span></strong></div>
+        }
+        @if (tax().taxMode === 'gst') {
+        <div class="item-detail-cell"><span>GST</span><strong>{{ item.gst }}%</strong></div>
+        } @else if (tax().taxMode === 'own') {
+        <div class="item-detail-cell"><span>{{ tax().taxName }}</span><strong>{{ item.fee > 0 ? item.fee + '%' : '—' }}</strong></div>
+        }
+        <div class="item-detail-cell"><span>Unit</span><strong>{{ item.unit }}</strong></div>
+        <div class="item-detail-cell"><span>Status</span><strong>{{ item.active ? 'Active' : 'Inactive' }}</strong></div>
+      </div>
+      <h3 class="item-detail-heading">Sales</h3>
+      <div class="item-detail-grid">
+        <div class="item-detail-cell"><span>Invoices</span><strong>{{ i.lines.length }}</strong></div>
+        <div class="item-detail-cell"><span>Quantity sold</span><strong>{{ r.sold ? qty(r.qty) + ' ' + item.unit : '—' }}</strong></div>
+        <div class="item-detail-cell"><span>Revenue</span><strong>{{ r.sold ? money(r.revenue) : '—' }}</strong></div>
+        <div class="item-detail-cell"><span>Last sold</span><strong>{{ r.last ? date(r.last) : '—' }}</strong></div>
+      </div>
+      <h3 class="item-detail-heading">Price history</h3>
+      @if (i.history.length) {
+        <table class="table table-sm item-detail-table">
+          <thead><tr><th>Date</th><th class="text-end">Rate</th><th class="text-end">Change</th></tr></thead>
+          <tbody>
+            @for (entry of i.history; track $index) {
+              <tr>
+                <td>{{ entry.date ? date(entry.date) : 'Earlier' }}</td>
+                <td class="text-end">{{ money(entry.rate) }}</td>
+                <td class="text-end">
+                  @if (entry.change === null) { <span class="text-muted">First rate</span> }
+                  @else if (entry.change === 0) { <span class="text-muted">No change</span> }
+                  @else { <span [class.text-success]="entry.change > 0" [class.text-danger]="entry.change < 0">{{ entry.change > 0 ? '▲' : '▼' }} {{ Math.abs(entry.change).toFixed(1) }}%</span> }
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      } @else {
+        <p class="text-muted small">No rate changes recorded yet. Changes are tracked from now on when you edit the rate.</p>
+      }
+      <h3 class="item-detail-heading">Recent invoices</h3>
+      @if (i.lines.length) {
+        <table class="table table-sm item-detail-table">
+          <thead><tr><th>Invoice</th><th>Customer</th><th>Date</th><th class="text-end">Qty</th><th class="text-end">Amount</th></tr></thead>
+          <tbody>
+            @for (line of i.lines.slice(0, 10); track $index) {
+              <tr><td>{{ line.invoice.invoiceNo }}</td><td>{{ line.invoice.customerName }}</td><td>{{ line.date ? date(line.date) : '—' }}</td>
+                <td class="text-end">{{ qty(line.qty) }}</td><td class="text-end">{{ money(line.amount) }}</td></tr>
+            }
+          </tbody>
+        </table>
+        @if (i.lines.length > 10) { <p class="text-muted small">Showing the latest 10 of {{ i.lines.length }} invoices.</p> }
+      } @else {
+        <p class="text-muted small">This item has not been billed on a saved invoice yet.</p>
+      }
+    </div>
+    <footer class="customer-drawer-footer">
+      <button type="button" class="btn btn-outline-secondary" (click)="closed.emit()">Close</button>
+      <button type="button" class="btn btn-primary" (click)="edit.emit()">Edit item</button>
+    </footer>
+  </div>
+</aside>

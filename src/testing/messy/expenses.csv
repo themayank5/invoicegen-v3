@@ -1,0 +1,3 @@
+ID,Date,Payee,Amount,GST,CGST,SGST,Mode,Credit Blocked,GSTIN
+"E1","2026-01-01","Airtel",100,18,9,9,,1,07aaacb2894g1zp
+"E2","","nobody",5,,,,,,

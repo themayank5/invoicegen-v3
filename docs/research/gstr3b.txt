@@ -1,0 +1,270 @@
+GST RULE CHECK FOR INVOICEGEN, as in force on 10 Dec 2026. Items D1-D8, E1-E14, L1(a)-(e). No files edited.
+
+NOTE ON SOURCES
+"Opened" below means I actually fetched and read it. The GSTN advisories were read from PDF copies that the MahaGST site hosts. Each one is headed "Downloaded from Goods & Services Tax Portal", so it is the GSTN text. I could not load the gst.gov.in advisory pages themselves, because they are JavaScript pages.
+Short names used:
+- CBIC-Rule = taxinformation.cbic.gov.in/content/html/tax_repository/gst/rules/cgst_rules/active/...
+- CBIC-Act = the same site, .../gst/acts/2017_CGST_act/active/...
+- TUT = https://tutorial.gst.gov.in/userguide/returns/Create_and_Submit_GSTR3B.htm
+- ADV-5Dec25 = https://www.mahagst.gov.in/public/uploads/gstnadvisory/1768891338_386 Advisory on reporting values in Table 3.2 of GSTR-3B.pdf
+- ADV-16May25 = https://www.mahagst.gov.in/public/uploads/gstnadvisory/1760596602_350 Attention - Advisory on reporting values in Table 3.2 of GSTR-3B.pdf
+- ADV-7Jun25 = https://www.mahagst.gov.in/public/uploads/gstnadvisory/1760596521_352 Advisory regarding non-editable of auto-populated liability in GSTR-3B.pdf
+- ADV-27Jan25 = https://www.mahagst.gov.in/public/uploads/gstnadvisory/1760597577_326 Attention – Hard - Locking of auto-populated liability in GSTR-3B.pdf
+
+5-LINE SUMMARY
+1. TABLE 3.2 DATE (L1a, D3, E13): the answer is the November 2025 tax period (GSTR-3B filed in December 2025), from GSTN advisory dated 5 Dec 2025 (opened). The April 2025 date was announced on 11 April 2025 but deferred on 16 May 2025 (opened). A July 2025 date was announced for "auto-populated liability" on 7 Jun 2025 (opened), and a "July 2025 re-introduction" is reported only in news coverage; I found no primary text for it. The app's E13 ("since July 2025") is not confirmed for Table 3.1. The portal user guide (TUT) still says Table 3.1 and 3.2 are editable, so sources conflict (LOW).
+2. SECTION 50 INTEREST (E10, L1c): the base is the net cash tax paid late, but only for tax declared in a late-filed return. Tax not declared in a return is charged on the gross unpaid amount. The GSTN calculation changed again from the January 2026 period (ledger minimum-balance deduction, 5.1 not editable downward).
+3. SECTION 16(4) (E3, L1e): the app's understanding is correct. For 2026-27 bills the date is 30 Nov 2027 (or the annual return date if earlier). For 2025-26 bills the date was 30 Nov 2026, which has already passed.
+4. WRONG or incomplete in the app: E6 (every GSTIN bill counted as credit; the "GST Credit (ITC)" label is misleading), E9 (the order after IGST credit is now "any order"; the Feb 2026 portal cross-use is in the interest advisory), D3 (composition and UIN buyers cannot be told apart, so 3.2 will be understated), E2 (credit depends on the supplier reporting and on GSTR-2B, so typed purchase bills cannot be assumed claimable).
+5. Correct as understood: Rule 86B (Rs 50 lakh a month, 99% credit use, so at least 1% cash), the 180-day Rule 37, Rule 37A, the QRMP PMT-06 payment, and late fee (Rs 50 a day, Rs 20 a day for nil, with caps).
+
+GSTR-3B STRUCTURE (TUT, opened, plus the 5 Dec 2025 advisory and the 30 Jan 2026 interest advisory)
+- 3.1(a), (b), (c), (e): filled from GSTR-1, GSTR-1A and IFF (the invoice furnishing facility).
+- 3.1(d) (inward reverse charge): filled from GSTR-2B.
+- 3.1.1(i): GSTR-1/1A table 15. 3.1.1(ii): table 14.
+- 3.2 (inter-state to unregistered, composition, UIN): filled from GSTR-1/1A/IFF. Advances stopped flowing into 3.2 from the October 2025 period.
+- 4(A)(1), (3), (4), (5): from GSTR-2B. 4(A)(2) (import of services) is manual.
+- 4(B)(1) is manual: reversals under Rules 38, 42, 43 and section 17(5).
+- 4(B)(2) is manual: reversals under Rule 37 and section 16(2)(b)/(c).
+- 4(C) is net credit. 4(D)(1) is credit reclaimed. 4(D)(2) is credit not available per GSTR-2B.
+- 5 is manual (exempt, nil and non-GST inward supplies).
+- 5.1 is interest and late fee, system-computed.
+- 6.1 is payment of tax. I found no text on a Table 6.2 (TDS/TCS credit); I could not confirm it.
+- IMS (Invoice Management System): accept goes into GSTR-2B "available"; reject goes into "rejected"; pending is held out until acted on. I read this only in commentary, so MEDIUM.
+- If GSTR-1/1A is nil, 3.1 and 3.2 are not filled. If GSTR-2B is not generated, table 4 and 3.1(d) are not filled.
+- A nil return still has to be filed. A filed GSTR-3B cannot be amended.
+
+ITEMS
+
+D1 3.1(a) outward taxable supplies
+1. VERDICT: CORRECT, with a gap (cess).
+2. RULE: the portal fills 3.1(a) from the filed GSTR-1/1A/IFF. That is all outward taxable supplies, including B2C, with notes and amendments. A note reduces the figure in the month the note is reported. Cess is a separate column.
+3. SOURCE: TUT (opened). The exact GSTR-1 table-to-3.1(a) mapping is not stated there; I used knowledge of the form.
+4. CONFIDENCE: MEDIUM.
+5. BETTER: show a cess column, or say clearly that cess is excluded.
+6. CA: no.
+
+D2 3.1(c) nil/exempt, 3.1(e) non-GST
+1. VERDICT: CORRECT.
+2. RULE: both are filled from GSTR-1 (exempt, nil and non-GST outward supplies), taxable value only. 3.1(b) is zero-rated supplies.
+3. SOURCE: TUT (opened); the mapping to GSTR-1 table 8 is from the form (not opened).
+4. CONFIDENCE: MEDIUM.
+5. BETTER: none.
+6. CA: no.
+
+D3 3.2 inter-state to unregistered, composition, UIN
+1. VERDICT: PARTLY WRONG (the (1) and (3) parts are about the app; part (2) is a date).
+   (1) Small B2C inter-state sales: included. Correct.
+   (2) The first non-editable period is November 2025. See the 5-line summary and L1(a).
+   (3) Supplies to composition dealers and UIN holders: the portal collects these automatically from the buyer's GSTIN/UIN in GSTR-1. The app cannot tell them apart, so its 3.2 will be short.
+2. RULE: "from November-2025 tax period onwards, value of supplies auto-populated in Table 3.2 ... shall be made non-editable." Changes are made through GSTR-1A for the same period. GSTR-1A can be filed any time until GSTR-3B is filed (no cut-off). It can also be corrected in a later GSTR-1/IFF.
+3. SOURCE: ADV-5Dec25 (opened, full text).
+4. CONFIDENCE: HIGH for the date; MEDIUM for the composition/UIN point.
+5. BETTER: add a customer-type flag (regular, composition, UIN), or print a note that 3.2 may differ for those buyers.
+6. CA: no.
+
+D4 The portal figure is the one that counts
+1. VERDICT: CORRECT.
+2. RULE: 3.2 is locked from the November 2025 period. TUT and the June 2025 advisory give the fix: correct through GSTR-1A.
+3. SOURCE: ADV-5Dec25, ADV-7Jun25, TUT (all opened).
+4. CONFIDENCE: HIGH for 3.2; LOW for whether 3.1 is hard-locked (see E13).
+5. BETTER: when the app shows a difference, say "fix GSTR-1 or file GSTR-1A, then refresh".
+6. CA: no.
+
+D5 Rs 1 tolerance
+1. VERDICT: UNCLEAR. It is not a legal rule.
+2. RULE: no statutory tolerance exists. The portal rounds per row. It is an app design choice.
+3. SOURCE: NOT FOUND.
+4. CONFIDENCE: n/a.
+5. BETTER: keep Rs 1, or use a per-return rounding allowance.
+6. CA: no.
+
+D6 GSTR-1 first
+1. VERDICT: PARTLY WRONG.
+2. RULE: 3.1 and 3.2 are filled only from GSTR-1/1A/IFF that has been furnished. If it is nil, they stay blank. The sequence rule I found is the other way round: "GSTR-3B for September must be filed before GSTR-1 for October." I found no rule that makes GSTR-1 compulsory before GSTR-3B of the same month; I did not search for it specifically.
+3. SOURCE: TUT (opened).
+4. CONFIDENCE: MEDIUM.
+5. BETTER: say "the portal fills 3.1 from your filed GSTR-1, so file or save GSTR-1 first". Do not say it is a legal requirement.
+6. CA: no.
+
+D7 Quarterly (QRMP) filers
+1. VERDICT: CORRECT.
+2. RULE: a quarterly filer files GSTR-3B only for the last month of the quarter and pays the first two months by challan PMT-06 by the 25th of the next month (Rule 61(3), inserted from 1 Jan 2021). Two methods exist:
+   - Fixed sum (the "35% challan"): the portal pre-fills it as 35% of the cash tax paid in the last quarterly GSTR-3B, or 100% if the last return was monthly. It is not available to new taxpayers or to anyone who has not filed their last GSTR-3B.
+   - Self-assessment: pay the actual tax for the month after setting off credit.
+   If the fixed sum is paid by the 25th, no interest is charged for that month.
+   GSTR-3B due dates for quarterly filers are the 22nd (first group of states) or the 24th (second group) of the month after the quarter (Rule 61(1)(ii), notification 82/2020).
+3. SOURCE: notification 82/2020-CT, opened (https://gstcouncil.gov.in/sites/default/files/2024-05/notfctn-82-central-tax-english-2020.pdf); the GSTN QRMP FAQ PDF (https://tutorial.gst.gov.in/downloads/news/faq_on_qrmp_iff.pdf), read via a downloaded copy; TUT.
+4. CONFIDENCE: HIGH.
+5. BETTER: add a note that this is paid by the 25th, and that the quarterly return is filed only for the last month.
+6. CA: no.
+
+D8 Wording
+1. VERDICT: UNCLEAR. It is a legal-wording question, not a GST rule.
+2. RULE: n/a.
+3. SOURCE: n/a.
+4. CONFIDENCE: n/a.
+5. BETTER: add "the portal's filled-in figures, and the locked ones, are the ones that count".
+6. CA: no. A lawyer on the terms of use (J8).
+
+E1 Which credit rules to check and which to mention
+1. VERDICT: UNCLEAR (a design question).
+2. RULE: sensible checks: (a) a bill from a supplier with no GSTIN; (b) a bill dated before 1 Apr of the previous financial year (the section 16(4) deadline); (c) a bill that is more than 180 days old and unpaid (Rule 37); (d) a bill tagged as one of the section 17(5) blocked categories. Mention only: Rules 42/43, 37A, IMS, and anything that needs the supplier's own filing status.
+3. SOURCE: my own synthesis from the rules read below.
+4. CONFIDENCE: MEDIUM.
+5. BETTER: as above.
+6. CA: no.
+
+E2 Credit only from GSTR-2B (Rule 36(4))
+1. VERDICT: CORRECT, and incomplete for the app.
+2. RULE: Rule 36(4) has been in this form since 1 Jan 2022 (notification 40/2021). No credit unless (a) the supplier has reported the invoice in GSTR-1 (or GSTR-1A, or IFF) and (b) it appears in the buyer's GSTR-2B. The old 5% provisional margin is gone. Section 16(2)(aa) says the same. The "GSTR-1A" words were added from 10 Jul 2024 (notification 12/2024).
+3. SOURCE: CBIC-Rule chapter5/rule36_v1.00.html (opened); CBIC-Act chapter5/section16_v1.00.html (opened).
+4. CONFIDENCE: HIGH.
+5. BETTER: treat a typed purchase bill as "not yet claimable" until it shows in GSTR-2B. Importing the GSTR-2B download and matching it is the right feature, since the portal fills table 4(A) from it anyway.
+6. CA: no.
+
+E3 Section 16(4) deadline
+1. VERDICT: CORRECT.
+2. RULE: credit on an invoice or debit note cannot be taken after 30 November following the end of the financial year of the invoice, or the date the annual return is furnished, whichever is earlier. 2026-27 invoices: 30 Nov 2027 (the GSTR-9 date of 31 Dec 2027 is later, so 30 Nov governs unless the return is filed earlier). 2025-26 invoices: 30 Nov 2026, now passed. Special extensions exist for 2017-18 to 2020-21 (to 30 Nov 2021, inserted by Finance (No. 2) Act 2024). The Rule 37 reclaim after payment is exempt from this limit (Rule 37(4)).
+3. SOURCE: CBIC-Act chapter5/section16_v1.00.html (opened, but my fetch tool returned a summary, not verbatim text).
+4. CONFIDENCE: HIGH. The sub-section (5)/(6) detail came back garbled; I did not rely on it.
+5. BETTER: warn on any purchase bill dated before 1 Apr 2026 now (the 30 Nov 2026 date has passed), and show the 2026-27 cut-off date on the purchase page.
+6. CA: no.
+
+E4 Rule 37 (180 days)
+1. VERDICT: PARTLY WRONG on one detail.
+2. RULE: if the supplier is not paid (value plus tax) within 180 days of the invoice date, the credit must be reversed. The reversal is proportionate to the unpaid part and is reported in GSTR-3B for the tax period immediately following the 180 days, with interest under section 50. When the supplier is paid, the credit is reclaimed (Rule 37(2)). It does not apply to reverse-charge supplies. Rule 37 was substituted from 1 Oct 2022 (19/2022-CT, 26/2022-CT).
+   Tables: reversal in 4(B)(2); reclaim in 4(A)(5), with 4(D)(1) as the memo line.
+   The rule text does not say interest runs from the date the credit was taken. It only says "interest ... under section 50".
+3. SOURCE: CBIC-Rule chapter5/rule37_v1.00.html and TUT (opened).
+4. CONFIDENCE: HIGH for everything except the interest start date, which is not stated.
+5. BETTER: show the 180-day date on each unpaid bill; flag, do not compute interest.
+6. CA: yes. "From which date does interest run on a Rule 37 reversal, and at what rate (18% under section 50(1))?" I did not read the interest-rate notification.
+
+E5 Rules 42 and 43
+1. VERDICT: CORRECT (understood); the formula is not applied by the app.
+2. RULE: common input credit is split.
+   - Rule 42: C2 = credit on common inputs. D1 = (E/F) x C2 is reversed for exempt supplies (E = exempt turnover, F = total turnover). D2 = 5% of C2 is reversed for non-business use. Reported in 4(B)(1). Recomputed for the year, with interest under section 50(1) from 1 April, by the September return of the next year.
+   - Rule 43: capital goods are treated as having a 5-year life; credit on common capital goods is spread over 60 months.
+   - Rule 38 (banks/NBFC): only 50% credit.
+3. SOURCE: CBIC-Rule chapter5/rule42_v1.00.html, rule43_v1.00.html, rule38_v1.00.html (opened; rule 43 page was only partly read).
+4. CONFIDENCE: HIGH (rule 42), MEDIUM (rule 43 footnotes unread).
+5. BETTER: for a seller with both taxable and exempt sales, show a note and the rough ratio E/F. Do not auto-reverse.
+6. CA: yes, if you want the app to compute it: "Which inputs count as exclusive versus common for a grocery trader?" Do not decide that in the app.
+
+E6 Blocked credit (section 17(5))
+1. VERDICT: WRONG (the app counts every GSTIN bill as credit).
+2. RULE: credit is blocked for: (a) motor vehicles for up to 13 people (exceptions); (aa) vessels and aircraft; (ab) their insurance, repair and servicing; (b) food and beverages, outdoor catering, beauty treatment, health services, cosmetic surgery, life and health insurance, club and fitness memberships, employee leave-travel; (c) works contract for immovable property (other than plant and machinery); (d) construction of immovable property on own account; (e) composition-scheme tax; (f) non-resident taxable person; (fa) CSR; (g) personal use; (h) goods lost, stolen, destroyed, gifted, free samples; (i) tax paid under section 74 up to 2023-24. Clause (d) "plant or machinery" was changed to "plant and machinery" retrospectively from 1 Jul 2017 by Finance (No. 7) Act 2025.
+3. SOURCE: CBIC-Act chapter5/section17_v1.00.html (opened).
+4. CONFIDENCE: HIGH.
+5. BETTER: add a "blocked / personal" tick per bill and expense, and rename the labels "GST on purchases (claimable only if conditions are met)".
+6. CA: no.
+
+E7 Rule 37A
+1. VERDICT: CORRECT (understood).
+2. RULE: if the supplier has not filed its GSTR-3B for the period by 30 September following the financial year in which you took the credit, you must reverse it in a GSTR-3B filed by 30 November of that year. After that it carries interest under section 50. When the supplier files, you may take it back. Inserted 10 Jul 2024 (12/2024-CT).
+3. SOURCE: CBIC-Rule chapter5/rule37a_v1.00.html (opened).
+4. CONFIDENCE: HIGH.
+5. BETTER: mention only. The app cannot see the supplier's returns.
+6. CA: no.
+
+E8 Reverse charge
+1. VERDICT: PARTLY WRONG (gap, not an error).
+2. RULE: 3.1(d) and 4(A)(3) are filled from GSTR-2B (RC liability and the matching credit). Reverse-charge tax can only be paid in cash (or from the accumulated RCM balance), never from credit. Import of services goes in 4(A)(2) by hand. The invoice-level "tax payable on reverse charge" line is a Rule 46 particular.
+3. SOURCE: TUT (opened).
+4. CONFIDENCE: HIGH on the table mapping; I did not read the 2017 rules for the invoice line.
+5. BETTER: add a yes/no reverse-charge field on purchases and expenses; show RC tax as "cash only".
+6. CA: no.
+
+E9 Using credit to pay tax (sections 49, 49A, 49B; Rule 88A)
+1. VERDICT: PARTLY WRONG.
+2. RULE: IGST credit is used first, against IGST. The balance of IGST credit can then be used against CGST and SGST "in any order" (Rule 88A as printed on CBIC today; the older text said CGST then SGST). CGST or SGST credit can be used against IGST only after IGST credit is used up. CGST credit cannot pay SGST, and the reverse (I take this from section 49(5), which I did not open). From the February 2026 period the portal lets you use CGST or SGST credit to pay IGST in any order. Interest, late fee and RC liability are paid in cash only.
+3. SOURCE: CBIC-Rule chapter9/rule88a_v1.00.html; CBIC-Act section49a and section49b (opened; 49B only gives the power to set the order); TUT; the Feb 2026 update in https://taxguru.in/goods-and-service-tax/update-advisory-interest-collection-related-enhancements-gstr-3b.html (commentary; the primary GSTN advisory PDF link from the portal returned 404).
+4. CONFIDENCE: MEDIUM (the Rule 88A fetch lacked footnotes after 2019, so I could not see later amendments).
+5. BETTER: use the order IGST, then CGST or SGST in any order; never CGST against SGST.
+6. CA: no.
+
+E10 Section 50 interest
+1. VERDICT: PARTLY WRONG (the app only mentions it, which is safe).
+2. RULE:
+   - Rate: not more than 18% (section 50(1)); wrongly availed and utilised credit is not more than 24% (section 50(3)). I did not open the notification that sets the actual 18%.
+   - Base: from the day after the due date (section 50(2)), per day. For tax declared in a LATE-FILED return, interest is only on the part paid by debiting the electronic cash ledger (proviso, substituted by Finance Act 2021 w.e.f. 1 Jul 2017, in force 1 Jun 2021 by notification 16/2021-CT).
+   - Rule 88B (inserted 5 Jul 2022 w.e.f. 1 Jul 2017): (1) is the net-cash rule just stated; (2) in all other cases interest runs on the gross unpaid tax; (3) wrongly availed credit runs from the date of utilisation. A proviso of 10 Jul 2024 (12/2024-CT) excludes cash that sat in the ledger from the due date.
+   - From the January 2026 period the portal's 5.1 uses (net liability minus the minimum cash balance held until the debit) x days/365 x rate, and 5.1 cannot be reduced below the system figure. This is from commentary on the GSTN advisory dated 30 Jan 2026 (I read the covering notice only).
+3. SOURCE: CBIC-Act chapter10/section50_v1.00.html and CBIC-Rule chapter9/rule88b_v1.00.html (opened). The 30 Jan 2026 advisory covering notice: https://www.mahagst.gov.in/public/uploads/gstnadvisory/1771847696_393 Advisory on Interest Collection and Related Enhancements in GSTR-3B.pdf (opened); detail from taxguru (commentary).
+4. CONFIDENCE: HIGH for base and rule; MEDIUM for the 2026 portal method.
+5. BETTER: mention only; "the portal calculates interest in 5.1 and you can only increase it."
+6. CA: no.
+
+E11 Section 47 late fee (GSTR-3B)
+1. VERDICT: CORRECT that the app should mention; amounts as below.
+2. RULE: the notified rate is Rs 25 a day under CGST plus Rs 25 under SGST, so Rs 50 a day, and for a nil return Rs 10 plus Rs 10, so Rs 20 a day (notification 76/2018-CT). Caps from the June 2021 period (notification 19/2021-CT, 1 Jun 2021), by turnover of the preceding year and for CGST+SGST together:
+   - nil return: Rs 500 (250 each);
+   - turnover up to Rs 1.5 crore: Rs 2,000 (1,000 each);
+   - Rs 1.5 crore to Rs 5 crore: Rs 5,000 (2,500 each);
+   - above Rs 5 crore: Rs 10,000 (the section 47 cap of Rs 5,000 each; I did not open the section 47 text).
+   No late fee on IGST (TUT).
+3. SOURCE: notifications 76/2018 and 19/2021, both opened and read: https://gstcouncil.gov.in/sites/default/files/2024-05/notfctn-76-central-tax-english-2018.pdf and https://gstcouncil.gov.in/sites/default/files/2024-05/notfctn-19-central-tax-english-2021.pdf; TUT.
+4. CONFIDENCE: HIGH for the Rs 25/10 per day, the nil cap and the first two tiers; MEDIUM for the top tier.
+5. BETTER: mention only, or add a small calculator with the figures above and a date stamp.
+6. CA: no.
+
+E12 Rule 86B
+1. VERDICT: CORRECT (the app says nothing; the understood rule is right).
+2. RULE: if taxable supplies (excluding exempt and zero-rated) are more than Rs 50 lakh in a month, the credit ledger may pay at most 99% of the output tax, so at least 1% must be paid in cash. Exceptions: income tax over Rs 1 lakh in each of the last two years (by the proprietor, karta, MD or two partners and so on), a refund of over Rs 1 lakh in the preceding year, cash already paid above 1% of output tax cumulatively in the year, government bodies; the Commissioner can lift it. A clause (f) for retail-price goods was added from 1 Feb 2026 (notification 20/2025-CT). In force since 1 Jan 2021 (94/2020-CT).
+3. SOURCE: https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/rules/cgst_rules/active/chapter9/rule86b_v1.00.html (opened).
+4. CONFIDENCE: HIGH.
+5. BETTER: mention only, for monthly taxable supplies above Rs 50 lakh.
+6. CA: no.
+
+E13 Hard-locked liability
+1. VERDICT: PARTLY WRONG / UNCLEAR for Table 3.1; the 3.2 date is firm.
+2. RULE: the timeline in the primary advisories:
+   - 17 Oct 2024: hard lock announced for January 2025 (not read).
+   - 27 Jan 2025: deferred (read).
+   - 11 Apr 2025: Table 3.2 non-editable from April 2025 (referenced in the 16 May advisory; not read directly).
+   - 16 May 2025: Table 3.2 stays editable "for the time being" (read).
+   - 7 Jun 2025: auto-populated liability becomes non-editable from the July 2025 period, with GSTR-1A as the fix (read).
+   - 5 Dec 2025: Table 3.2 non-editable from November 2025, with GSTR-1A as the fix (read).
+   A July 2025 re-introduction advisory (about 19-21 July 2025) is reported in news coverage (Taxscan) only; I found no primary text. TUT still says 3.1 and 3.2 are editable with warnings, so for Table 3.1 I cannot say it is hard-locked since July 2025.
+   How to react when the app's figure is lower than the portal's: find the GSTR-1 entry that differs; if it is wrong, file GSTR-1A for the same period before GSTR-3B (no cut-off); or correct in a later GSTR-1/IFF.
+3. SOURCE: ADV-27Jan25, ADV-16May25, ADV-7Jun25, ADV-5Dec25 (all opened); https://www.taxscan.in/gst/auto-populated-liabilities-in-table-32-of-hard-locked-gstr-3b-to-be-re-introduced-on-gst-portal-from-july-2025-tax-period-gstn-1428313 (news; paywalled).
+4. CONFIDENCE: HIGH for 3.2 from Nov 2025; LOW for 3.1.
+5. BETTER: change the app's note to say "3.2 locked from Nov 2025; other tables may also be locked; correct through GSTR-1A".
+6. CA: yes, one question only: "Is table 3.1(a)-(e) of GSTR-3B actually non-editable for my client's July to November 2025 periods and since?" This is checked on the live portal, not law.
+
+E14 IMS
+1. VERDICT: CORRECT (understood), with a caution that the sources are commentary.
+2. RULE: the buyer accepts, rejects or leaves pending each supplier invoice on the portal. Accepted ones go into GSTR-2B "available" credit; rejected ones go into "rejected"; pending ones are held out of GSTR-2B. Doing nothing is treated as deemed acceptance. GSTR-2B is generated on the 14th. If an action is taken after that, GSTR-2B has to be recomputed.
+3. SOURCE: commentary: https://tallysolutions.com/gst/ims-impact-on-gstr-2b-gstr-3b/ , https://icmai.in/upload/Taxation/Courses/PPT/ACCGST14_PPT_2407_2025.pdf (search results; I did not open the GSTN advisory text).
+4. CONFIDENCE: MEDIUM.
+5. BETTER: tell sellers that their customers may reject or hold invoices; a rejected invoice does not give the buyer credit, which matters for payment and follow-up.
+6. CA: no.
+
+L1(a) First non-editable period of Table 3.2
+Answer: the November 2025 tax period. See E13 and D3. Source: ADV-5Dec25 (HIGH).
+
+L1(b) Late fee amounts and caps
+Answer: see E11. HIGH for the per-day and first two tiers.
+
+L1(c) Interest on gross or net cash tax
+Answer: see E10. Net cash (cash ledger debit) only for tax declared in a late-filed return; gross for other cases. HIGH.
+
+L1(d) Rule 86B
+Answer: see E12. Limit Rs 50 lakh of taxable supplies in a month; 1% in cash. HIGH.
+
+L1(e) Section 16(4)
+Answer: see E3. For 2026-27 invoices the date is 30 Nov 2027 or the annual return date, whichever is earlier. HIGH.
+
+WHAT A SMALL SELLER WHO ONLY CHECKS SALES FIGURES SHOULD LOOK AT
+- On the portal, open the "SYSTEM GENERATED GSTR-3B" download and read Table 3.1(a) (taxable value, IGST, CGST, SGST), 3.1(c), 3.1(e) and 3.2 (by state). Compare them with the app's GSTR-3B check sheet, row by row.
+- Also compare the portal's GSTR-1 summary (it is where those figures come from). A difference in the 3.1 figures nearly always means a GSTR-1 entry differs.
+- Table 3.2 cannot be edited from the November 2025 period; the seller can only fix it through GSTR-1A.
+- Table 6.1 "Tax Liability Breakup" (preview) shows what will be charged; interest in 5.1 is calculated by the portal.
+- Credit side (table 4) comes from GSTR-2B, so the seller should download GSTR-2B and look there, not at the app's purchase bills.
+
+NOT FOUND
+- The primary text of the 11 April 2025 and the July 2025 GSTN advisories.
+- The text of section 47 and section 49(5) (the CBIC pages errored or were rejected).
+- A Table 6.2 description in the portal guide.
+- The notification that sets the 18% rate under section 50(1).

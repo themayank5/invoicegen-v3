@@ -1,0 +1,30 @@
+<div class="meta-fields-grid">
+  <div class="mb-3"><label class="form-label">Invoice #</label><input class="form-control" type="text" [value]="meta().no" aria-label="Invoice #" readonly title="Invoice numbers are made automatically and cannot be changed" placeholder="Enter invoice number"></div>
+  <div class="mb-3"><label class="form-label">Invoice date</label><input class="form-control" type="date" [value]="meta().date" aria-label="Invoice date" title="Select invoice date" (input)="set('date', $any($event.target).value)"></div>
+  <div class="mb-3"><label class="form-label">Due date</label><input class="form-control" type="date" [value]="meta().due" aria-label="Due date" title="Select due date" (input)="set('due', $any($event.target).value)"></div>
+  <div class="mb-3"><label class="form-label">Place of supply</label><select class="form-select" (change)="set('pos', $any($event.target).value)">
+    <option value="" disabled [selected]="!meta().pos">Select a state</option>
+    @for (s of states; track s[0]) { <option [value]="s[0]" [selected]="s[0] === meta().pos">{{ s[0] }}-{{ s[1] }}</option> }
+  </select></div>
+</div>
+<div class="numbering-box" id="numberingBox">
+  <div class="numbering-title">Invoice numbering</div>
+  <div class="form-text">Invoice numbers are made automatically, for example <strong>INV/26-27/001</strong>: they follow the financial year (April to March), start at 001 and start again every April. They cannot be changed, so a number is never repeated or left out by mistake.</div>
+  <div class="form-text mt-2">Next number: <strong id="numPreview">{{ next() }}</strong></div>
+  <button class="btn btn-sm btn-outline-danger mt-2 ms-2" type="button" (click)="resetNumbering()">Reset invoice number (testing)</button>
+</div>
+@if (gst()) {
+  @let big = store.gstr1().bigTurnover;
+  <div class="numbering-box" id="turnoverBox">
+    <div class="numbering-title">Last year's turnover</div>
+    <div class="form-text">Add up ALL your sales (taxable, exempt, nil-rated and exports), without GST, across ALL your GST registrations under the same PAN, in every state. Was the total for the last financial year (April to March) MORE than ₹5 crore? If it was, GST needs a 6-digit HSN code on your items (4 digits are enough up to ₹5 crore), and you file GSTR-1 every month. A new business can give its expected turnover. If you have more than one registration, the total of all of them counts, not just this one.</div>
+    <div class="turnover-choice mt-2">
+      <label class="form-check-inline"><input type="radio" class="form-check-input" name="turnoverBig" value="no" [checked]="!big" (change)="setTurnover({ bigTurnover: false })"> No, ₹5 crore or less</label>&ngsp;
+      <label class="form-check-inline ms-3"><input type="radio" class="form-check-input" name="turnoverBig" value="yes" [checked]="big" (change)="setTurnover({ bigTurnover: true })"> Yes, above ₹5 crore</label>
+    </div>
+    <label class="form-check mt-2"><input type="checkbox" class="form-check-input" [checked]="store.gstr1().everBig" (change)="setTurnover({ everBig: $any($event.target).checked })"> The same total was more than ₹5 crore in an EARLIER year since 2017-18, even if not last year <small class="text-muted">(e-invoicing then applies from the later of 1 August 2023 or the year after, and does not stop)</small></label>
+    @if (big || store.gstr1().everBig) {
+      <div class="einvoice-warning" role="note"><strong>E-invoicing is not covered.</strong> {{ warning }}</div>
+    }
+  </div>
+}

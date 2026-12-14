@@ -1,0 +1,504 @@
+@if (model(); as v) {
+@if (v.watermark) { <div class="inv-watermark" [class]="v.watermark.cls" aria-hidden="true">{{ v.watermark.text }}</div> }
+
+@if (receipt()) {
+  <div class="rc-center rc-seller"><b class="rc-name">{{ v.seller.name }}</b>
+    @if (v.seller.addr) { <div>{{ v.seller.addr }}</div> }
+    @if (v.seller.mobile) { <div>{{ v.labels['Mobile:'] }} {{ v.seller.mobile }}</div> }
+    @if (v.seller.otherGstin) { <div>GSTIN: {{ v.seller.otherGstin }}</div> }
+  </div>
+  @if (v.composition) { <div class="rc-center composition-note">{{ v.composition }}</div> }
+  <div class="rc-center rc-title">{{ v.noteTitle || v.title }}</div>
+  <div class="rc-block">
+    @for (line of v.receipt.meta; track $index) { <div class="rc-row"><span>{{ line[0] }}</span><span>{{ line[1] }}</span></div> }
+  </div>
+  @if (v.receipt.customer; as c) {
+    <div class="rc-block"><b>{{ c.name }}</b>@if (c.phone) {<br>{{ v.labels['Phone:'] }} {{ c.phone }}}@if (c.gstin) {<br>GSTIN: {{ c.gstin }}}</div>
+  }
+  <ng-container [ngTemplateOutlet]="ewayLine" />
+  <div class="rc-rule"></div>
+  @for (item of v.receipt.items; track $index) {
+    <div class="rc-item">
+      <div class="rc-item-name">{{ item.name }}</div>
+      <div class="rc-row"><span>{{ item.qty }}</span><span>{{ item.amount }}</span></div>
+      @if (item.sub) { <div class="rc-item-sub">{{ item.sub }}</div> }
+    </div>
+  } @empty { <div class="rc-empty">No items</div> }
+  <div class="rc-rule"></div>
+  @for (line of v.totals.discount; track $index) { <div class="rc-row"><span>{{ line[0] }}</span><span>{{ line[1] }}</span></div> }
+  @if (v.totals.taxable; as t) { <div class="rc-row"><span>{{ t[0] }}</span><span>{{ t[1] }}</span></div> }
+  @for (line of v.receipt.taxes; track $index) { <div class="rc-row"><span>{{ line[0] }}</span><span>{{ line[1] }}</span></div> }
+  @if (v.totals.roundOff; as r) { <div class="rc-row"><span>{{ r[0] }}</span><span>{{ r[1] }}</span></div> }
+  <div class="rc-rule rc-rule-strong"></div>
+  <div class="rc-row rc-total"><span>{{ v.labels.Total }}</span><span>{{ v.totals.total }}</span></div>
+  @for (row of v.totals.settle; track $index) {
+    <div class="rc-row">
+      @if (row.main) { <span><b>{{ row.label }}</b></span><span><b>{{ row.value }}</b></span> }
+      @else { <span>{{ row.label }}</span><span>{{ row.value }}</span> }
+    </div>
+  }
+  <div class="rc-rule"></div>
+  @if (v.show.qr && qr(); as q) {
+    <div class="rc-center rc-qr"><div>{{ v.labels['Pay using UPI:'] }}</div><img [src]="q.src" [attr.width]="q.size" [attr.height]="q.size" alt="" /></div>
+  }
+  @if (v.show.terms && v.terms.length) {
+    <div class="rc-terms">@for (term of v.terms; track $index) { @if (!$first) {<br>}{{ $index + 1 }}. {{ term }} }</div>
+  }
+  <div class="rc-center rc-thanks">Thank you! Visit again.</div>
+} @else {
+  @switch (v.template) {
+    @case ('modern') {
+      <ng-container [ngTemplateOutlet]="ewayLine" />
+      <div class="lay-top lay-modern-top">
+        <div class="lm-band">
+          <div class="lm-brand cell"><ng-container [ngTemplateOutlet]="logo" /><ng-container [ngTemplateOutlet]="seller" /></div>
+          <div class="lm-title"><h1>{{ v.title }}</h1><span>{{ v.copy }}</span></div>
+        </div>
+        <div class="lm-chips cell m-meta-box"><ng-container [ngTemplateOutlet]="chips" /></div>
+        <div class="lm-parties" [class.single]="v.quote">
+          <div class="lm-party cell cust-cell"><ng-container [ngTemplateOutlet]="customer" /></div>
+          @if (!v.quote) { <div class="lm-party cell Shipping1"><ng-container [ngTemplateOutlet]="ship" /></div> }
+        </div>
+      </div>
+    }
+    @case ('minimal') {
+      <ng-container [ngTemplateOutlet]="ewayLine" />
+      <div class="lay-top lay-minimal-top">
+        <div class="mn-head">
+          <div class="mn-brand cell"><ng-container [ngTemplateOutlet]="logo" /><ng-container [ngTemplateOutlet]="seller" /></div>
+          <div class="mn-title">
+            <h1>{{ v.title }}</h1><span>{{ v.copy }}</span>
+            <div class="mn-meta m-meta-box">
+              @for (row of v.meta; track $index) {
+                <div class="mn-meta-row"><span>{{ row.label }}</span><b [class.inv-date-cell]="row.isDate"><ng-container [ngTemplateOutlet]="metaValue" [ngTemplateOutletContext]="{ $implicit: row }" /></b></div>
+              }
+            </div>
+          </div>
+        </div>
+        <div class="mn-parties" [class.single]="v.quote">
+          <div class="mn-party cell cust-cell"><ng-container [ngTemplateOutlet]="customer" /></div>
+          @if (!v.quote) { <div class="mn-party cell Shipping1"><ng-container [ngTemplateOutlet]="ship" /></div> }
+        </div>
+      </div>
+    }
+    @case ('corporate') {
+      <ng-container [ngTemplateOutlet]="ewayLine" />
+      <div class="lay-top lay-corp-top">
+        <div class="cp-head">
+          <div class="cp-brand cell"><ng-container [ngTemplateOutlet]="logo" /><ng-container [ngTemplateOutlet]="seller" /></div>
+          <div class="cp-doc">
+            <h1>{{ v.title }}</h1><span>{{ v.copy }}</span>
+            <div class="cp-meta m-meta-box">
+              @for (row of v.meta; track $index) {
+                <span>{{ row.label }}</span><b [class.inv-date-cell]="row.isDate"><ng-container [ngTemplateOutlet]="metaValue" [ngTemplateOutletContext]="{ $implicit: row }" /></b>
+              }
+            </div>
+          </div>
+        </div>
+        <div class="cp-parties" [class.single]="v.quote">
+          <div class="cp-party cell cust-cell"><ng-container [ngTemplateOutlet]="customer" /></div>
+          @if (!v.quote) { <div class="cp-party cell Shipping1"><ng-container [ngTemplateOutlet]="ship" /></div> }
+        </div>
+      </div>
+    }
+    @case ('elegant') {
+      <ng-container [ngTemplateOutlet]="ewayLine" />
+      <div class="lay-top lay-elegant-top">
+        <div class="le-head cell">
+          <ng-container [ngTemplateOutlet]="logo" />
+          <div class="le-seller m-seller"><b class="comp-name">{{ v.seller.name }}</b>@if (editor(); as e) {<ng-container [ngTemplateOutlet]="toggle" [ngTemplateOutletContext]="{ $implicit: 'meta', text: 'Invoice details' }" />}<span class="m-more"><div class="le-contact">
+            @if (v.seller.addr) { <span class="address-text">{{ v.seller.addr }}</span> }
+            @if (v.seller.mobile) { @if (v.seller.addr) { <span class="le-dot">•</span> }{{ v.labels['Mobile:'] }} {{ v.seller.mobile }} }
+            @if (v.seller.email) { @if (v.seller.addr || v.seller.mobile) { <span class="le-dot">•</span> }{{ v.labels['Email:'] }} {{ v.seller.email }} }
+          </div>@if (v.seller.otherGstin) {<div class="le-gstin">GSTIN: {{ v.seller.otherGstin }}</div>}</span></div>
+        </div>
+        <div class="le-title"><div class="le-title-text"><h1>{{ v.title }}</h1><span>{{ v.copy }}</span></div></div>
+        <div class="le-chips cell m-meta-box"><ng-container [ngTemplateOutlet]="chips" /></div>
+        <div class="le-parties" [class.single]="v.quote">
+          <div class="le-party cell cust-cell"><ng-container [ngTemplateOutlet]="customer" /></div>
+          @if (!v.quote) { <div class="le-party cell Shipping1"><ng-container [ngTemplateOutlet]="ship" /></div> }
+        </div>
+      </div>
+    }
+    @default {
+      <div class="top"><h1>{{ v.title }}</h1><ng-container [ngTemplateOutlet]="ewayLine" /><span>{{ v.copy }}</span></div>
+      <div class="blk two sellerrow border-bottom-0">
+        <div class="cell border-end-0 align-items-center">
+          <ng-container [ngTemplateOutlet]="seller" />
+          <ng-container [ngTemplateOutlet]="logo" />
+        </div>
+        <div class="cell p0 m-meta-box"><div class="meta sec pt-0">
+          @for (row of v.meta; track $index) {
+            <div>{{ row.label }}</div><div [class.inv-date-cell]="row.isDate"><ng-container [ngTemplateOutlet]="metaValue" [ngTemplateOutletContext]="{ $implicit: row }" /></div>
+          }
+        </div></div>
+      </div>
+      <div class="blk two" [class.single]="v.quote">
+        <div class="cell cust-cell" [class.border-end-0]="!v.quote"><ng-container [ngTemplateOutlet]="customer" /></div>
+        @if (!v.quote) { <div class="cell Shipping1"><ng-container [ngTemplateOutlet]="ship" /></div> }
+      </div>
+    }
+  }
+
+  <div class="sec items-section">
+    @if (v.composition) { <div class="composition-note">{{ v.composition }}</div> }
+    <table class="items">
+      <thead style="background: #e3e3e385;">
+        <tr>
+          <th>#</th><th class="text-start">{{ v.labels.Item }}</th><th class="text-start">{{ v.labels['HSN/SAC'] }}</th><th class="text-start">{{ v.labels.Rate }}</th>
+          <th class="no-print text-start">@if (editor()) {Qty}</th><th class="print-only-th">{{ v.labels.Qty }}</th><th class="text-start">{{ v.labels.Value }}</th>
+          <th class="no-print text-start">{{ v.taxPercentHeading }}</th><th class="text-start">{{ v.taxHeading }}</th><th class="text-end">{{ v.amountHeading }}</th><th class="no-print">@if (editor()) {Delete}</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of v.rows; track row.index) {
+          @let e = editor();
+          @let x = e ? e.rows()[row.index - 1] : null;
+          @let i = row.index - 1;
+          <tr class="m-row" [class.m-open]="e && x ? x.custom || e.mobileOpen().has('row:' + i) : row.open">
+            <td class="c">{{ row.index }}</td>
+            <td class="item-name-cell"><span class="print-only-text"><b>{{ row.name }}</b></span>
+              @if (e && x) {
+                @if (x.custom) {
+                  <div class="item-picker-wrap no-print is-custom">
+                    <input type="text" class="item-search-input" placeholder="Enter item name" [value]="x.name" [attr.data-icustomname]="i" autocomplete="off" [attr.aria-label]="'Item name for item ' + row.index" (change)="e.customName(i, $any($event.target).value)" />
+                    <button type="button" class="item-custom-back" [attr.data-icustomback]="i" title="Choose item from list" aria-label="Choose item from list" (click)="e.backToList(i)"><svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                  </div>
+                } @else {
+                  <div class="item-picker-wrap no-print">
+                    <input type="text" class="item-search-input" placeholder="Search item…" [value]="x.name" [attr.data-itempick]="i" autocomplete="off" (focus)="e.openList(i)" (click)="e.openList(i)" (input)="e.type(i, $any($event.target).value)" />
+                    <div class="item-dropdown" [class.open]="e.list() === i">
+                      @if (e.list() === i) {
+                        <div class="item-dd-opt item-dd-custom" [attr.data-itemcustom]="i" (click)="e.customItem(i)"><span class="item-dd-name">Custom Item <ng-container [ngTemplateOutlet]="plus" /></span></div>
+                        @for (it of e.itemList(); track it.index) {
+                          <div class="item-dd-opt" [attr.data-itemidx]="it.index" [attr.data-itemrow]="i" [style.display]="it.shown ? null : 'none'" (click)="e.pickItem(i, it.index)"><span class="item-dd-name">{{ it.name }}</span>&ngsp;<span class="item-dd-info">{{ it.info }}</span></div>
+                        }
+                      }
+                    </div>
+                  </div>
+                }
+                @if (!x.custom) { <ng-container [ngTemplateOutlet]="toggle" [ngTemplateOutletContext]="{ $implicit: 'row:' + i, text: 'Details' }" /> }
+              }
+            </td>
+            <td class="c text-start">
+              @if (e && x) { <input class="inline-item-field inline-hsn no-print" type="text" [placeholder]="x.custom ? 'HSN/SAC' : 'Auto'" [value]="x.hsn" [attr.data-ihsn]="i" [readOnly]="!x.custom" [attr.tabindex]="x.custom ? null : -1" [title]="x.custom ? 'Type the HSN/SAC code' : 'Fetched from Item Details'" [attr.aria-label]="'HSN/SAC for item ' + row.index" (change)="e.setHsn(i, $any($event.target).value)" /> }
+              <span class="print-only-text">{{ row.hsn }}</span>
+            </td>
+            <td class="n text-start" [class.currency-one-line]="row.rateOneLine">
+              @if (e && x) { <span class="inline-money-field no-print"><span aria-hidden="true">₹</span><input class="inline-item-field inline-rate" type="number" min="0" step="any" [placeholder]="x.custom ? 'Rate' : 'Auto'" [value]="x.rate" [attr.data-irate]="i" [readOnly]="!x.custom" [attr.tabindex]="x.custom ? null : -1" [title]="x.custom ? 'Type the rate' : 'Fetched from Item Details'" [attr.aria-label]="'Rate for item ' + row.index" (change)="e.setRate(i, $any($event.target).value)" /></span> }
+              <span class="print-only-text">{{ row.rate }}</span>
+            </td>
+            <td class="c no-print text-start">
+              @if (e && x) {
+                <div class="quantity-unit-picker" [class.open]="e.quantityMenu() === i">
+                  <button type="button" class="quantity-unit-toggle" [attr.data-quantity-toggle]="i" [attr.aria-expanded]="e.quantityMenu() === i" [attr.aria-controls]="'quantityMenu' + i" [attr.aria-label]="'Quantity and unit for item ' + row.index" (click)="e.toggleQuantity(i)"><span class="quantity-unit-label">{{ x.qtyLabel }}</span><span class="quantity-unit-caret" aria-hidden="true"></span></button>
+                  <div [id]="'quantityMenu' + i" class="quantity-unit-menu" [class.show]="e.quantityMenu() === i">
+                    @if (e.quantityMenu() === i) {
+                      <div class="quantity-unit-columns">
+                        <div class="quantity-unit-column">
+                          <div class="quantity-unit-heading">Quantity</div>
+                          <div class="quantity-unit-options">
+                            <div class="quantity-custom-entry" [attr.data-custom-entry]="i" [hidden]="e.customQuantity() !== i">
+                              <input class="form-control form-control-sm" type="number" min="0.01" step="any" [value]="x.customQty" [attr.data-custom-quantity-input]="i" [attr.aria-label]="'Custom quantity for item ' + row.index" placeholder="Enter quantity" (input)="e.typeQuantity(i, $any($event.target))" (keydown.enter)="e.enterQuantity(i, $any($event.target), $event)" />
+                              <div class="quantity-custom-error" role="alert">{{ e.quantityError() }}</div>
+                            </div>
+                            <button type="button" class="quantity-unit-option quantity-custom-trigger" [class.active]="x.qty > 100" [hidden]="e.customQuantity() === i" (click)="e.openCustomQuantity(i); $event.stopPropagation()">Custom…</button>
+                            @for (q of e.quantities; track q) { <button type="button" class="quantity-unit-option" [class.active]="x.qty === q" [attr.data-quantity]="q" (click)="e.pickQuantity(i, q); $event.stopPropagation()">{{ q }}</button> }
+                          </div>
+                        </div>
+                        <div class="quantity-unit-column">
+                          <div class="quantity-unit-heading">Unit</div>
+                          <div class="quantity-unit-options quantity-unit-list">
+                            @for (u of e.units; track u) { <button type="button" class="quantity-unit-option" [class.active]="u === x.unit" [attr.data-unit]="u" (click)="e.pickUnit(i, u); $event.stopPropagation()">{{ u }}</button> }
+                          </div>
+                        </div>
+                      </div>
+                    }
+                  </div>
+                </div>
+              }
+            </td>
+            <td class="c print-only-td text-start">{{ row.qty }}</td>
+            <td class="n text-start" [class.currency-one-line]="row.valueOneLine">
+              @if (e && x) { <span class="inline-money-field no-print"><span aria-hidden="true">₹</span><input class="inline-item-field inline-value" type="number" min="0" step="any" placeholder="Auto" [value]="x.value" [attr.data-ivalue]="i" [readOnly]="!x.custom" [attr.tabindex]="x.custom ? null : -1" [title]="x.custom ? 'Type the taxable value, or fill the rate and quantity' : 'Calculated from rate and quantity'" [attr.aria-label]="'Taxable value for item ' + row.index" (change)="e.setValue(i, $any($event.target))" /></span> }
+              <span class="print-only-text">{{ row.value }}</span>
+            </td>
+            <td class="c no-print text-start">
+              @if (e && x) {
+                @if (e.mode() === 'own') {
+                  <input class="inline-item-field inline-fee" type="number" min="0" max="100" step="any" [attr.data-igst]="i" [value]="x.fee" placeholder="%" [readOnly]="!x.custom" [attr.tabindex]="x.custom ? null : -1" [title]="x.custom ? '' : 'Fetched from Item Details'" [attr.aria-label]="e.feeName() + ' % for item ' + row.index" (change)="e.setGst(i, $any($event.target).value)" />
+                } @else {
+                  <select class="inline-gst" [attr.data-igst]="i" [disabled]="!x.custom" [title]="x.custom ? '' : 'Fetched from Item Details'" (change)="e.setGst(i, $any($event.target).value)">
+                    <option value="" disabled [selected]="x.gst === ''">GST</option>
+                    @for (g of x.gstOptions; track g) { <option [value]="g" [selected]="x.gst === g">{{ e.gstLabel(g) }}</option> }
+                  </select>
+                }
+              }
+            </td>
+            <td class="n text-start" [class.currency-one-line]="row.taxOneLine">@if (row.filled) {<ng-container>{{ row.tax }}</ng-container><br><b class="tax-label">{{ row.taxTag }}</b>}</td>
+            <td class="n" [class.currency-one-line]="row.totalOneLine">{{ row.total }}</td>
+            <td class="c no-print">@if (e) { <button type="button" class="inline-del" [attr.data-idel]="i" title="Delete" (click)="e.deleteRow(i)">✕</button> }</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+    @if (editor(); as e) { <ng-container [ngTemplateOutlet]="itemsFooter" /> }
+  </div>
+
+  @if (editor(); as e) {
+    <div class="blk tot no-print">
+      <ng-container [ngTemplateOutlet]="toggle" [ngTemplateOutletContext]="{ $implicit: 'tax', text: 'Tax breakdown' }" />
+      <div class="m-tax-rows">
+        @for (line of v.totals.discount; track $index) { <div>{{ line[0] }}</div><div>{{ line[1] }}</div> }
+        @if (v.totals.taxable; as t) { <div>{{ t[0] }}</div><div>{{ t[1] }}</div> }
+        @for (line of v.totals.taxes; track $index) { <div>{{ line[0] }}</div><div>{{ line[1] }}</div> }
+        @if (v.totals.roundOff; as r) { <div>{{ r[0] }}</div><div>{{ r[1] }}</div> }
+      </div>
+      <div class="m-tot-label">{{ v.labels.Total }}</div><div class="big">{{ v.totals.total }}</div>
+      @if (v.totals.settle.length) {
+        <div class="m-tax-rows tot-paid-rows">
+          @for (row of v.totals.settle; track $index) {
+            @if (row.main) { <div><b>{{ row.label }}</b></div><div><b>{{ row.value }}</b></div> } @else { <div>{{ row.label }}</div><div>{{ row.value }}</div> }
+          }
+        </div>
+        <div class="m-paid-line">@for (row of v.totals.settle; track $index) {@if (!$first) {&ngsp;·&ngsp;}@if (row.main) {<b>{{ row.label }} {{ row.value }}</b>} @else {<ng-container>{{ row.label }} {{ row.value }}</ng-container>}}</div>
+      }
+      @if (v.words) { <div class="m-words no-print">{{ v.labels['Total amount (in words):'] }} <b>{{ v.words }}</b></div> }
+    </div>
+  }
+
+  <div class="invoice-summary">
+    <table class="invoice-totals print-only-totals">
+      <tbody>
+        @for (line of v.totals.discount; track $index) { <tr><td [attr.colspan]="v.span[0]">{{ line[0] }}</td><td [attr.colspan]="v.span[1]">{{ line[1] }}</td></tr> }
+        @if (v.totals.taxable; as t) { <tr><td [attr.colspan]="v.span[0]">{{ t[0] }}</td><td [attr.colspan]="v.span[1]">{{ t[1] }}</td></tr> }
+        @for (line of v.totals.taxes; track $index) { <tr><td [attr.colspan]="v.span[0]">{{ line[0] }}</td><td [attr.colspan]="v.span[1]">{{ line[1] }}</td></tr> }
+        @if (v.totals.roundOff; as r) { <tr><td [attr.colspan]="v.span[0]">{{ r[0] }}</td><td [attr.colspan]="v.span[1]">{{ r[1] }}</td></tr> }
+        <tr><td [attr.colspan]="v.span[0]">{{ v.labels.Total }}</td><td [attr.colspan]="v.span[1]"><b>{{ v.totals.total }}</b></td></tr>
+        @for (row of v.totals.settle; track $index) {
+          <tr [class]="row.main ? 'due-row' : 'paid-row'">
+            @if (row.main) { <td [attr.colspan]="v.span[0]"><b>{{ row.label }}</b></td><td [attr.colspan]="v.span[1]"><b>{{ row.value }}</b></td> }
+            @else { <td [attr.colspan]="v.span[0]">{{ row.label }}</td><td [attr.colspan]="v.span[1]">{{ row.value }}</td> }
+          </tr>
+        }
+      </tbody>
+    </table>
+    @if (v.words) { <div class="blk words text-end inword"><span class="fw-light me-2">{{ v.labels['Total amount (in words):'] }} </span>{{ v.words }}</div> }
+
+    @if (editor(); as e) {<ng-container [ngTemplateOutlet]="toggle" [ngTemplateOutletContext]="{ $implicit: 'bottom', text: 'Bank, signature & terms' }" />}
+    <div class="m-bottom">
+      @switch (v.template) {
+        @case ('modern') {
+          @if (cards()) {
+            <div class="lm-bottom" [style.--cols]="cards()">
+              @if (v.show.bank) { <div class="lm-card cell"><ng-container [ngTemplateOutlet]="bank" /></div> }
+              @if (v.show.qr) { <div class="lm-card cell"><ng-container [ngTemplateOutlet]="upi" /></div> }
+              @if (v.show.signature) { <div class="lm-card cell signbox"><ng-container [ngTemplateOutlet]="sign" /></div> }
+            </div>
+          }
+          @if (v.show.terms) { <div class="lm-terms cell"><ng-container [ngTemplateOutlet]="terms" /></div> }
+        }
+        @case ('minimal') {
+          @if (cards()) {
+            <div class="mn-cols" [style.--cols]="cards()">
+              @if (v.show.bank) { <div class="mn-block cell"><ng-container [ngTemplateOutlet]="bank" /></div> }
+              @if (v.show.qr) { <div class="mn-block mn-qr cell"><ng-container [ngTemplateOutlet]="upi" /></div> }
+              @if (v.show.signature) { <div class="mn-block mn-sign cell signbox"><ng-container [ngTemplateOutlet]="sign" /></div> }
+            </div>
+          }
+          @if (v.show.terms) { <div class="mn-terms cell"><ng-container [ngTemplateOutlet]="terms" /></div> }
+        }
+        @case ('corporate') {
+          @if (cards()) {
+            <div class="cp-cards" [style.--cols]="cards()">
+              @if (v.show.bank) { <div class="cp-card cell"><ng-container [ngTemplateOutlet]="bank" /></div> }
+              @if (v.show.qr) { <div class="cp-card cp-qr cell"><ng-container [ngTemplateOutlet]="upi" /></div> }
+              @if (v.show.signature) { <div class="cp-card cp-sign cell signbox"><ng-container [ngTemplateOutlet]="sign" /></div> }
+            </div>
+          }
+          @if (v.show.terms) { <div class="cp-terms cell"><ng-container [ngTemplateOutlet]="terms" /></div> }
+        }
+        @case ('elegant') {
+          @if (cards()) {
+            <div class="le-cards" [style.--cols]="cards()">
+              @if (v.show.bank) { <div class="le-card cell"><ng-container [ngTemplateOutlet]="bank" /></div> }
+              @if (v.show.qr) { <div class="le-card le-qr cell"><ng-container [ngTemplateOutlet]="upi" /></div> }
+              @if (v.show.signature) { <div class="le-card cell signbox"><ng-container [ngTemplateOutlet]="sign" /></div> }
+            </div>
+          }
+          @if (v.show.terms) { <div class="le-terms cell"><ng-container [ngTemplateOutlet]="terms" /></div> }
+        }
+        @default {
+          @if (v.show.bank || v.show.qr || v.show.signature) {
+            <div class="blk two" [class.single]="!((v.show.bank || v.show.qr) && v.show.signature)">
+              @if (v.show.bank || v.show.qr) {
+                <div class="cell"><div class="upi">
+                  @if (v.show.bank) { <ng-container [ngTemplateOutlet]="bank" /> }
+                  @if (v.show.qr) { <ng-container [ngTemplateOutlet]="upi" /> }
+                </div></div>
+              }
+              @if (v.show.signature) { <div class="cell signbox"><ng-container [ngTemplateOutlet]="sign" /></div> }
+            </div>
+          }
+          @if (v.show.terms) { <div class="blk"><div class="cell terms-cell"><ng-container [ngTemplateOutlet]="terms" /></div></div> }
+        }
+      }
+    </div>
+  </div>
+  <div class="foot">{{ v.labels.Page }} 1 / 1 &nbsp; {{ v.foot }}</div>
+}
+
+<!-- pieces every template shares -->
+<ng-template #seller>
+  <div class="m-seller"><b class="comp-name">{{ v.seller.name }}</b>@if (editor(); as e) {<ng-container [ngTemplateOutlet]="toggle" [ngTemplateOutletContext]="{ $implicit: 'meta', text: 'Invoice details' }" />}<span class="m-more">@if (v.seller.classicGstin) {<br><b>GSTIN:</b>&ngsp;{{ v.seller.classicGstin }}}<br><b>{{ v.labels['Address:'] }}</b>&ngsp;<span class="address-text">{{ v.seller.addr }}</span><br><b>{{ v.labels['Mobile:'] }}</b>&ngsp;{{ v.seller.mobile }}<br><b>{{ v.labels['Email:'] }}</b>&ngsp;{{ v.seller.email }}</span></div>
+</ng-template>
+<ng-template #logo>
+  @if (v.showLogo) { <div class="logo">@if (v.logo) {<img [src]="v.logo" alt="Logo" />}</div> }
+</ng-template>
+<ng-template #metaValue let-row>
+  @if (row.isDate) {
+    @if (editor(); as e) { <input type="date" class="inv-date-input no-print" [value]="e.dates()[row.key]" [attr.min]="row.key === 'date' ? null : e.dateMin()" [attr.data-meta]="row.key" [attr.aria-label]="row.label" [title]="'Select ' + row.label.toLowerCase()" (change)="e.setDate(row.key, $any($event.target).value)" /> }
+    <span class="inv-date-text">{{ row.value }}</span>
+  }
+  @else {<ng-container>{{ row.value }}</ng-container>@if (row.extra) {&ngsp;<span class="cn-against-date">{{ row.extra }}</span>}}
+</ng-template>
+<ng-template #chips>
+  @for (row of v.meta; track $index) {
+    <div class="meta-chip"><span class="meta-chip-label">{{ row.label }}</span><span class="meta-chip-value" [class.inv-date-cell]="row.isDate"><ng-container [ngTemplateOutlet]="metaValue" [ngTemplateOutletContext]="{ $implicit: row }" /></span></div>
+  }
+</ng-template>
+<ng-template #customer>
+  <div class="cust-header"><b class="cust-section-title cust-heading">{{ v.labels['Customer Details:'] }}</b>
+    @if (editor(); as e) {
+      <div class="cust-picker-wrap no-print">
+        <input type="text" class="cust-search-input" placeholder="Search or select customer…" data-custpick="1" autocomplete="off" [value]="e.list() === 'customer' && e.search() !== null ? e.search() : e.customer().name" (focus)="e.openList('customer')" (click)="e.openList('customer')" (input)="e.type('customer', $any($event.target).value)" />
+        <div class="cust-dropdown" id="custDropdown" [class.open]="e.list() === 'customer'">
+          <div class="cust-dropdown-list">
+            @for (c of e.customerList(); track c.index) {
+              <div class="cust-option" [attr.data-custidx]="c.index" [style.display]="c.shown ? null : 'none'" (click)="e.pickCustomer(c.index)"><span class="cust-opt-name">{{ c.name }}</span>&ngsp;<span class="cust-opt-loc">{{ c.place }}</span></div>
+            }
+          </div>
+        </div>
+      </div>
+      @if (e.customer().hasDetails) {
+        <button type="button" class="eb no-print btn btn-sm btn-dark e " data-edit="customer" (click)="e.editCustomer()">Edit</button>
+        <button type="button" class="cust-clear-btn no-print" data-custclear="1" aria-label="Clear selected customer" title="Clear selected customer" (click)="e.clearCustomer()">Clear</button>
+      }
+      <button type="button" class="cust-add-btn no-print ms-5" data-custedit="1" aria-label="Add custom customer" title="Add custom customer" (click)="e.addCustomer()">Add Customer <ng-container [ngTemplateOutlet]="plus" /></button>
+    }
+  </div>&ngsp;<span class="cust-name-print">{{ v.customer.name }}</span>&ngsp;<b class="cust-section-title cust-address-label">{{ v.labels['Address:'] }}</b>&ngsp;<span class="cust-address cust-address-value fw-light"><span class="address-text">{{ v.customer.address }}</span>@if (v.customer.phone) {<br><b>{{ v.labels['Phone:'] }}</b>&ngsp;{{ v.customer.phone }}}@if (v.customer.email) {<br><b>{{ v.labels['Email:'] }}</b>&ngsp;{{ v.customer.email }}}@if (v.customer.gstin) {<br><b>GSTIN:</b>&ngsp;{{ v.customer.gstin }}}@if (v.customer.unregistered) {<br><b>{{ v.labels['Delivery address:'] }}</b>&ngsp;<span class="address-text">{{ v.customer.delivery }}</span>@if (v.customer.state) {<br><b>{{ v.labels['State:'] }}</b>&ngsp;{{ v.customer.state }}}}</span>
+  @if (editor(); as e) {
+    <div class="price-list-corner no-print">
+      @if (!v.quote) { <ng-container [ngTemplateOutlet]="toggle" [ngTemplateOutletContext]="{ $implicit: 'ship', text: 'Shipping address' }" /> }
+      @if (e.customer().oldRateShown) {
+        <label class="gstin-show-toggle no-print" title="Tick only if the supply or the advance was before 22 September 2025 (section 14): then 12% or 28% can be chosen"><input type="checkbox" class="form-check-input" data-oldrate="1" [checked]="e.customer().oldRate" (change)="e.oldRate($any($event.target).checked)" /> Old rate (before 22 Sep 2025)</label>
+      }
+      <select class="form-select form-select-sm price-list-select no-print" data-pricelist="1" aria-label="Price list for this invoice" title="Price list: decides which rate is used when you pick items" (change)="e.priceList($any($event.target).value)">
+        @for (p of e.priceLists; track p[0]) { <option [value]="p[0]" [selected]="p[0] === e.customer().priceList">{{ p[1] }}</option> }
+      </select>
+    </div>
+  }
+</ng-template>
+<ng-template #ship>
+  <div class="ship-head"><b>{{ v.labels['Shipping address:'] }}</b>
+    @if (editor(); as e) {
+      @if (e.customer().canShip) {
+        <select class="form-select form-select-sm ship-to-select no-print" data-shipto="1" aria-label="Ship to" title="Where this invoice is shipped to" (change)="e.shipTo($any($event.target))">
+          <option value="" [selected]="e.customer().shipValue === ''">Same as billing</option>
+          @for (a of e.customer().shipOptions; track a.value) { <option [value]="a.value" [selected]="e.customer().shipValue === a.value">{{ a.label }}</option> }
+          <option value="other" [selected]="e.customer().shipValue === 'other'">{{ e.customer().shipValue === 'other' ? 'Other address (edit…)' : 'Other address…' }}</option>
+        </select>
+      }
+    }
+  </div><span class="fw-light">@if (v.ship.address.trim()) {<b>{{ v.labels['Address:'] }}</b>&ngsp;}<span class="address-text">{{ v.ship.address }}</span>@if (v.ship.phone) {<br><b>{{ v.ship.phoneLabel }}</b>&ngsp;{{ v.ship.phone }}}@if (v.ship.email) {<br><b>{{ v.labels['Email:'] }}</b>&ngsp;{{ v.ship.email }}}@if (v.ship.gstin) {<br><b>GSTIN:</b>&ngsp;{{ v.ship.gstin }}}</span>
+</ng-template>
+<ng-template #bank>
+  <div><b>{{ v.labels['Bank Details:'] }} </b><br>&ngsp;<span class="fw-light">{{ v.labels['Bank:'] }} {{ v.bank.bank }}<br>{{ v.labels['Account #:'] }} {{ v.bank.acc }}<br>IFSC: {{ v.bank.ifsc }}<br>{{ v.labels['Branch:'] }} {{ v.bank.branch }}</span></div>
+</ng-template>
+<ng-template #upi>
+  <div><b>{{ v.labels['Pay using UPI:'] }}</b><div class="qr qr-code">@if (qr(); as q) {<img [src]="q.src" [attr.width]="q.size" [attr.height]="q.size" alt="" />}</div></div>
+</ng-template>
+<ng-template #sign>
+  <b>{{ v.labels['Authorized Signatory'] }}</b>@if (v.signature) {<img [src]="v.signature" alt="Signature" />} @else {<span style="height:60px"></span>}@if (v.signName) {<span>{{ v.labels.For }} {{ v.signName }}</span>}
+</ng-template>
+<ng-template #terms>
+  <b>{{ v.labels['Terms and Conditions:'] }}</b><br>&ngsp;<span class="fw-light">@for (term of v.terms; track $index) {@if (!$first) {<br>}{{ $index + 1 }}. {{ term }}}</span>
+</ng-template>
+<ng-template #ewayLine>
+  @if (v.eway.length) {
+    <div class="eway-print-line">@for (part of v.eway; track $index) {@if (!$first) {,&ngsp;}<b>{{ part[0] }}</b>&ngsp;: {{ part[1] }}}</div>
+  }
+</ng-template>
+
+  <ng-template #plus><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd" /></svg></ng-template>
+  <ng-template #toggle let-section let-text="text">
+    @if (editor(); as e) { <button type="button" class="m-toggle no-print" [attr.data-mtoggle]="section" [attr.aria-expanded]="e.mobileOpen().has(section)" (click)="e.toggleMobile(section)">{{ text }} <span class="m-chev" aria-hidden="true">▾</span></button> }
+  </ng-template>
+  <ng-template #itemsFooter>
+    @if (editor(); as e) {
+      @let f = e.footer();
+      @if (e.eway(); as notice) {
+        @if (notice.done) {
+          <div class="no-print eway-notice is-done" role="note">E-way bill no. <strong>{{ notice.text }}</strong>{{ notice.date ? ' dated ' + notice.date : '' }}. <button type="button" class="btn btn-sm btn-link" data-eway-open (click)="e.openEway()">Details</button></div>
+        } @else {
+          <div class="no-print eway-notice" role="note"><span>This invoice may need an e-way bill: it is more than {{ notice.text }} (tax included; exempt goods on a mixed bill are not counted) and carries goods. Make it on the government e-way bill portal before the goods leave. Some states allow a higher limit inside the state and some goods are exempt, so check your state's rules. Goods sent to another state for job work need one whatever the value.</span> <button type="button" class="btn btn-sm btn-warning" data-eway-open (click)="e.openEway()">E-way bill details</button></div>
+        }
+      }
+      @for (warning of e.warnings(); track warning) { <div class="no-print discount-warning" role="alert">{{ warning }}</div> }
+      <div class="no-print items-footer">
+        <button type="button" class="inline-add-row" data-addrow="1" (click)="e.addRow()">Add Row <ng-container [ngTemplateOutlet]="plus" /></button>
+        <button type="button" class="m-toggle no-print" data-mtoggle="wm" [attr.aria-expanded]="e.mobileOpen().has('wm')" (click)="e.toggleMobile('wm')"><span>Watermark</span> <b class="wm-state" [class]="'is-' + (f.mark || 'none')">{{ f.markLabel }}</b> <span class="m-chev" aria-hidden="true">▾</span></button>
+        <div class="wm-picker" role="group" aria-label="Invoice watermark" title="Stamp across the invoice. Click the selected one again to remove it.">
+          <span class="inline-discount-title">Watermark</span>
+          <span class="disc-seg wm-seg">@for (w of e.watermarks; track w[0]) { <button type="button" class="disc-seg-btn" [class.is-active]="f.mark === w[0]" [attr.data-wm]="w[0]" [attr.aria-pressed]="f.mark === w[0]" (click)="e.watermark(w[0])">{{ w[1] }}</button> }</span>
+          @if (f.payPick) {
+            <label class="pay-mode-pick" title="How the customer paid. Saved with the payment when the invoice is saved."><span>by</span><select class="form-select form-select-sm pay-mode-select" data-pay-mode aria-label="Paid by" (change)="e.payMode($any($event.target).value)">@for (m of e.payModes; track m[0]) { <option [value]="m[0]" [selected]="m[0] === f.payMode">{{ m[1] }}</option> }</select></label>
+          }
+          @if (!e.quote()) { <div class="wm-note">{{ f.note }}</div> }
+        </div>
+        <div class="inline-footer-right">
+          <div class="inline-discount" role="group" aria-label="Invoice discount">
+            <span class="inline-discount-title">Discount</span>
+            <span class="disc-input-wrap">
+              <input type="text" inputmode="decimal" autocomplete="off" placeholder="0" [value]="f.discount" data-disc="value" aria-label="Invoice discount" (input)="e.typeDiscount($any($event.target))" (focus)="e.openDiscountMenu($any($event.target))" (click)="e.openDiscountMenu($any($event.target))" (blur)="e.discountMenu.set(null)" />
+              @if (f.discount !== '') { <button type="button" class="disc-clear" data-disc-clear title="Clear discount" aria-label="Clear discount" (click)="e.clearDiscount()">✕</button> }
+            </span>
+            <span class="disc-seg" role="group" aria-label="Discount type">
+              <button type="button" class="disc-seg-btn" [class.is-active]="!f.amount" data-disc-type="percent" [attr.aria-pressed]="!f.amount" aria-label="Discount in percent" (click)="e.discountType('percent')">%</button>
+              <button type="button" class="disc-seg-btn" [class.is-active]="f.amount" data-disc-type="amount" [attr.aria-pressed]="f.amount" aria-label="Discount in rupees" (click)="e.discountType('amount')">₹</button>
+            </span>
+            @if (f.result) { <span class="disc-result" [class.is-capped]="f.capped">{{ f.result }}</span> }
+          </div>
+          <div class="inline-roundoff"><input type="checkbox" id="inlineRo" class="setting-checkbox me-1" [checked]="f.round" (change)="e.roundOff($any($event.target).checked)" /><label for="inlineRo" title="New invoices start with whatever you last chose here">Round off total</label></div>
+        </div>
+        @if (e.credit(); as ci) {
+          <div class="use-credit-panel no-print" role="group" aria-label="Customer credit">
+            <label class="use-credit-check"><input type="checkbox" class="form-check-input" data-use-credit [checked]="ci.use" (change)="e.useCredit($any($event.target).checked)" />
+              <span><b>{{ ci.name }}</b> has <b>{{ e.money(ci.available) }}</b> credit from a credit note. <b>Use it on this invoice</b>@if (ci.use && ci.applied) {&ngsp;<span class="text-nowrap">(−{{ e.money(ci.applied) }})</span>}</span></label>
+            <span class="use-credit-note">{{ ci.use ? (ci.left > 0 ? e.money(ci.left) + ' stays as credit for later.' : 'Amount to pay is the total less this credit.') : 'Not used: the credit stays for later.' }}</span>
+          </div>
+        }
+        @if (f.part; as p) {
+          <div class="part-pay-panel no-print" role="group" aria-label="Part payment">
+            <label class="pp-field"><span class="pp-label">Received now</span>
+              <span class="pp-amount"><span aria-hidden="true">₹</span><input type="text" inputmode="decimal" autocomplete="off" data-part-amount [value]="p.typed" placeholder="0.00" aria-label="Amount received now" (input)="e.partAmount($any($event.target))" /></span></label>
+            <label class="pp-field"><span class="pp-label">Paid by</span>
+              <select class="form-select pp-mode" data-pay-mode aria-label="Paid by" (change)="e.payMode($any($event.target).value)">@for (m of e.payModes; track m[0]) { <option [value]="m[0]" [selected]="m[0] === f.payMode">{{ m[1] }}</option> }</select></label>
+            <div class="pp-summary">
+              <div><span>Bill total</span><b data-pp-total>{{ p.total }}</b></div>
+              @if (p.credit) { <div class="is-credit"><span>Customer credit</span><b>{{ p.credit }}</b></div> }
+              <div><span>Received</span><b class="is-received" data-pp-received>{{ p.received }}</b></div>
+              <div [class]="p.full ? 'is-full' : 'is-due'"><span data-pp-due-label>Balance due</span><b data-part-due>{{ p.due }}</b></div>
+            </div>
+            <div class="pp-hint" data-pp-hint>{{ p.hint }}</div>
+          </div>
+        }
+      </div>
+      @if (e.discountMenu(); as at) {
+        <div class="disc-menu no-print" role="listbox" [style.left.px]="at.left" [style.top.px]="at.top" [style.min-width.px]="at.width" (mousedown)="$event.preventDefault()">
+          @for (o of e.suggestions(); track o.value) { <button type="button" role="option" tabindex="-1" class="disc-menu-item" [class.is-active]="o.active" [attr.data-disc-option]="o.value" (click)="e.pickDiscount(o.value)">{{ o.label }}</button> }
+        </div>
+      }
+    }
+  </ng-template>
+}

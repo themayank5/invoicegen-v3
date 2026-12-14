@@ -1,0 +1,9 @@
+<section class="container narrow page py-5">
+  <h1 class="fw-bold mb-3">About Us</h1>
+  <p class="lead text-secondary">InvoiceGen is GST billing software for shops, traders and small service businesses.</p>
+  <h2>Why we built it</h2>
+  <p>A small business should be able to make a correct GST invoice quickly, see who still owes money, and keep its own records. So InvoiceGen saves your data as ordinary CSV files in a folder on your computer. You can open them in Excel and take them anywhere.</p>
+  <h2>Who we are</h2>
+  <p><app-fill [v]="info.company" /><br><app-fill [v]="info.address" /><br>GSTIN: <app-fill [v]="info.gstin" /></p>
+  <p>Have a question or a suggestion? <a routerLink="/contact">Contact us</a>.</p>
+</section>

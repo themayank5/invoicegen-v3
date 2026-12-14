@@ -1,0 +1,2 @@
+﻿invoice_no,customer_name,total,invoice_date,status,snapshot
+"1","A","10.00","2026-01-01","saved","{""meta"":{},""items"":[],""terms"":{""list"":[""a"",""b""]}}"

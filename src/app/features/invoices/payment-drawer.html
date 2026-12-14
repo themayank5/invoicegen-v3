@@ -1,0 +1,65 @@
+@let m = info();
+@let s = m.state;
+<div class="customer-drawer-backdrop no-print is-open" (click)="closed.emit()"></div>
+<aside class="customer-drawer profile-drawer payment-drawer is-open no-print" id="paymentDrawer" role="dialog" aria-modal="true" aria-labelledby="paymentDrawerTitle">
+  <form id="paymentForm" class="customer-drawer-form" novalidate (submit)="save($event)">
+    <header class="customer-drawer-header">
+      <div>
+        <h2 id="paymentDrawerTitle">{{ s.due > 0 ? 'Record payment' : 'Payments' }}</h2>
+        <p id="paymentDrawerIntro">Invoice {{ record().invoiceNo }} · {{ record().customerName || 'No customer' }}</p>
+      </div>
+      <button type="button" class="btn-close" aria-label="Close" (click)="closed.emit()"></button>
+    </header>
+    <div class="customer-drawer-body">
+      <div id="paymentSummary">
+        <div class="pay-summary">
+          <div><span>Invoice total</span><b>{{ money(record().total) }}</b></div>
+          @if (m.credited) { <div><span>Credit notes</span><b>−{{ money(m.credited) }}</b></div> }
+          <div><span>Received so far</span><b class="text-success">{{ money(s.paid) }}</b></div>
+          <div><span>Balance due</span><b [class]="s.due > 0 ? 'text-danger' : 'text-success'">{{ s.due > 0 ? money(s.due) : s.state === 'credited' ? 'Credited' : 'Fully paid' }}</b></div>
+        </div>
+      </div>
+      <div class="profile-drawer-grid" id="paymentFields">
+        @if (s.due > 0) {
+          <label class="customer-drawer-field">Amount received (₹)<input #amountBox class="form-control" data-field="amount" inputmode="decimal" autocomplete="off" required [value]="form().amount" (input)="onAmount($event)" [class.is-invalid]="wrong() === 'amount'"></label>
+          <label class="customer-drawer-field">Date<input class="form-control" data-field="date" type="date" required [value]="form().date" (input)="set({ date: $any($event.target).value })" [class.is-invalid]="wrong() === 'date'"></label>
+          <label class="customer-drawer-field">Mode<select class="form-select" (change)="set({ mode: $any($event.target).value })">
+            @for (mode of modes; track mode[0]) { <option [value]="mode[0]" [selected]="mode[0] === form().mode">{{ mode[1] }}</option> }
+            @if (credit() > 0) { <option value="credit" [selected]="form().mode === 'credit'">Customer credit ({{ money(credit()) }} available)</option> }
+          </select></label>
+          @if (credit() > 0) {
+            <p class="pay-credit-hint profile-drawer-wide">{{ record().customerName || 'This customer' }} has <b>{{ money(credit()) }}</b> credit from a credit note. Choose <b>Customer credit</b> as the mode to use it for this invoice.</p>
+          }
+          <label class="customer-drawer-field">Reference no.<input class="form-control" maxlength="60" autocomplete="off" placeholder="UPI ref. or cheque no. (optional)" [value]="form().reference" (input)="set({ reference: $any($event.target).value })"></label>
+          <label class="customer-drawer-field profile-drawer-wide">Note<input class="form-control" maxlength="200" autocomplete="off" placeholder="Optional" [value]="form().note" (input)="set({ note: $any($event.target).value })"></label>
+        } @else if (s.legacy) {
+          <p class="pay-legacy">This invoice was saved as <b>Paid</b> before payments were recorded in the app, so there are no payment details.</p>
+        } @else {
+          <p class="pay-legacy">This invoice is <b>fully paid</b>. Delete a payment below if it was recorded by mistake.</p>
+        }
+      </div>
+      @if (error()) { <div class="customer-drawer-error" id="paymentError" role="alert">{{ error() }}</div> }
+      <div id="paymentHistory">
+        @if (s.rows.length) {
+          <div class="pay-history">
+            <div class="pay-history-title">Payments received</div>
+            @for (p of s.rows; track p.id) {
+              <div class="pay-row">
+                <div class="pay-row-main"><b>{{ money(p.amount) }}</b><span>{{ date(p.date) }} · {{ modeLabel(p.mode) }}{{ p.reference ? ' · Ref. ' + p.reference : '' }}</span>@if (p.note) { <span class="pay-row-note">{{ p.note }}</span> }</div>
+                @if (asking() === p.id) {
+                  <div class="pay-row-confirm"><span>Delete?</span><button type="button" class="btn btn-sm btn-danger" (click)="remove(p.id)">Yes</button><button type="button" class="btn btn-sm btn-outline-secondary" (click)="asking.set('')">No</button></div>
+                } @else {
+                  <button type="button" class="pay-row-delete" title="Delete this payment" aria-label="Delete this payment" (click)="asking.set(p.id)">✕</button>
+                }
+              </div>
+            }
+          </div>
+        }
+      </div>
+    </div>
+    <footer class="customer-drawer-footer">
+      <button type="button" class="btn btn-outline-secondary" (click)="closed.emit()">Cancel</button>
+      @if (s.due > 0) { <button type="submit" class="btn btn-primary" id="paymentSubmit" [disabled]="busy()">Save payment</button> }
+    </footer>
+  </form>
+</aside>

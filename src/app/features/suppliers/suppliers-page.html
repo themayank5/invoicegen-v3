@@ -1,0 +1,81 @@
+<main id="dashboardPage">
+  <div class="dashboard-page-body">
+  <section class="dashboard-card">
+  @if (!database.data()) {
+    <div class="alert alert-info" role="status">Connect your data folder with the <strong>Database</strong> button to see your suppliers.</div>
+  } @else {
+    <div class="kpi-grid">
+      @for (card of cards(); track card.label) {
+        <div class="kpi-card" [class]="card.color">
+          <span class="kpi-label">{{ card.label }}</span><span class="kpi-value">{{ card.value }}</span><span class="kpi-sub">{{ card.sub }}</span>
+        </div>
+      }
+    </div>
+
+    <div class="customer-directory-heading">
+      <strong>Supplier list</strong>
+      <div class="customer-directory-tools">
+        <div class="directory-search-control">
+          <input class="form-control form-control-sm" type="search" placeholder="Search suppliers..." aria-label="Search suppliers"
+            [value]="search()" (input)="search.set($any($event.target).value)">
+          <svg class="directory-search-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"></circle><path d="m10.5 10.5 3 3"></path></svg>
+        </div>
+        <button type="button" class="btn btn-primary directory-add-btn" (click)="open.set({ supplier: null })">+ Add supplier</button>
+      </div>
+    </div>
+
+    <div class="customer-directory-table-wrap">
+      <table appMobileCards class="table table-sm table-striped table-hover table-bordered align-middle customer-directory-table supplier-table">
+        <thead class="table-light">
+          <tr>
+            <th scope="col">#</th>
+            @for (col of columns; track col[0]) {
+              <th scope="col" [class]="col[2]" [attr.aria-sort]="sort().key === col[0] ? (sort().dir === 'asc' ? 'ascending' : 'descending') : 'none'">
+                <button type="button" class="sort-header" [class.is-sorted]="sort().key === col[0]" (click)="sortBy(col[0])">
+                  {{ col[1] }}<span class="sort-icon" aria-hidden="true">{{ sort().key === col[0] ? (sort().dir === 'asc' ? '▲' : '▼') : '⇅' }}</span>
+                </button>
+              </th>
+            }
+            <th scope="col">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of pageRows(); track row.supplier; let i = $index) {
+            @let s = row.supplier;
+            <tr>
+              <th scope="row" class="directory-row-number">{{ (page() - 1) * pageSize() + i + 1 }}</th>
+              <td><div class="cell-stack"><b>{{ s.name }}</b>@if (s.state) { <div class="item-sub">{{ stateName(s.state) }}</div> }</div></td>
+              <td>@if (s.gstin) { {{ s.gstin }}&ngsp;<app-gstin-status variant="badge" [value]="s.gstin" /> } @else { <span class="badge text-bg-light border">Missing</span> }</td>
+              <td class="text-nowrap">{{ s.phone || '—' }}</td>
+              <td>{{ s.address || '—' }}</td>
+              <td class="text-center">
+                @if (row.bills) {
+                  <button type="button" class="bills-link" [title]="'See the bills from ' + s.name + ' on the Purchase Bills page'" (click)="seeBills(s.id)">{{ row.bills }} ›</button>
+                } @else { 0 }
+              </td>
+              <td class="text-end text-nowrap">{{ row.bills ? money(row.total) : '—' }}</td>
+              <td class="text-end text-nowrap">
+                @if (!row.bills) { — } @else if (row.owed > 0) { <b class="pay-due">{{ money(row.owed) }}</b> } @else { <span class="text-success fw-semibold">Nil</span> }
+              </td>
+              <td class="text-nowrap">{{ row.last ? date(row.last) : '—' }}</td>
+              <td class="directory-row-actions">
+                <button type="button" class="btn btn-sm btn-outline-primary" (click)="open.set({ supplier: s })">Edit</button>
+                <button type="button" class="btn btn-sm btn-outline-danger" (click)="remove(s)">Delete</button>
+              </td>
+            </tr>
+          } @empty {
+            <tr><td colspan="10" class="customer-directory-empty">{{ search().trim() ? 'No suppliers match your search.' : 'No suppliers yet. Add the businesses you buy from with + Add supplier.' }}</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <app-pager [total]="filtered().length" [(page)]="page" [(pageSize)]="pageSize" />
+
+    @if (open(); as drawer) {
+      <app-supplier-drawer [supplier]="drawer.supplier" (closed)="open.set(null)" (saved)="onSaved($event)"
+        (imported)="open.set(null)" />
+    }
+  }
+  </section>
+  </div>
+</main>

@@ -1,0 +1,111 @@
+<main id="dashboardPage">
+  <div class="dashboard-page-body" id="edBody">
+  <section class="dashboard-card">
+  @if (!database.data()) {
+    <div class="alert alert-info" role="status">Connect your data folder with the <strong>Database</strong> button to see your expenses.</div>
+  } @else {
+    <div class="kpi-grid">
+      @for (card of cards(); track card.label) {
+        <div class="kpi-card" [class]="card.color">
+          <span class="kpi-label">{{ card.label }}</span><span class="kpi-value">{{ card.value }}</span><span class="kpi-sub">{{ card.sub }}</span>
+        </div>
+      }
+    </div>
+
+    <div class="customer-directory-heading purchase-heading">
+      <div class="purchase-heading-text">
+        <strong>Expenses</strong>
+        <div class="form-text">Running costs of the business, not stock you buy to sell (that goes in Purchase Bills). They are taken off your profit in Reports.</div>
+      </div>
+      <div class="customer-directory-tools purchase-tools">
+        <div class="directory-search-control">
+          <input class="form-control form-control-sm" type="search" placeholder="Paid to, category, bill no. or note" aria-label="Search expenses"
+            [value]="search()" (input)="search.set($any($event.target).value)">
+          <svg class="directory-search-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"></circle><path d="m10.5 10.5 3 3"></path></svg>
+        </div>
+        <select class="form-select form-select-sm customer-filter-select" data-expense-range aria-label="Period" (change)="range.set($any($event.target).value)">
+          @for (r of ranges; track r[0]) { <option [value]="r[0]" [selected]="r[0] === range()">{{ r[1] }}</option> }
+        </select>
+        <div class="purchase-add-group"><button type="button" class="btn btn-primary directory-add-btn" (click)="open.set({ expense: null })">+ Add expense</button></div>
+      </div>
+    </div>
+
+    @let c = categories();
+    @if (c.count || category()) {
+      <section class="expense-cats" aria-label="Spending by category">
+        <div class="expense-cats-head"><strong>Spending by category</strong><span>Click a category to see only its expenses.</span></div>
+        <div class="expense-cats-row" [style.--cols]="c.columns">
+          @for (tile of c.tiles; track tile.value) {
+            <button type="button" class="expense-tile" [class.is-active]="category() === tile.value" [attr.aria-pressed]="category() === tile.value"
+              [title]="tile.name + ': ' + money(tile.amount)" (click)="chooseCategory(tile.value)">
+              <span class="expense-tile-name">{{ tile.name }}</span>
+              <span class="expense-tile-amount">{{ money(tile.amount) }}</span>
+              <span class="expense-tile-foot"><span class="expense-tile-track"><span [style.width]="tile.width.toFixed(1) + '%'"></span></span><span class="expense-tile-share">{{ tile.share }}</span></span>
+            </button>
+          }
+          @if (c.more; as more) {
+            <button type="button" class="expense-tile expense-tile-more" [attr.aria-expanded]="more.open" (click)="showMore(!more.open)">
+              @if (more.open) {
+                <span class="expense-tile-amount">Show less</span>
+              } @else {
+                <span class="expense-tile-name">+ {{ more.hidden }} more</span><span class="expense-tile-amount">{{ money(more.amount) }}</span><span class="expense-tile-foot">Show all ▾</span>
+              }
+            </button>
+          }
+        </div>
+      </section>
+    }
+
+    <div class="customer-directory-table-wrap">
+      <table appMobileCards class="table table-sm table-striped table-hover table-bordered align-middle customer-directory-table expense-table">
+        <thead class="table-light">
+          <tr>
+            <th scope="col">#</th>
+            @for (col of columns; track col[0]) {
+              <th scope="col" [class]="col[2]" [attr.aria-sort]="sort().key === col[0] ? (sort().dir === 'asc' ? 'ascending' : 'descending') : 'none'">
+                <button type="button" class="sort-header" [class.is-sorted]="sort().key === col[0]" (click)="sortBy(col[0])">
+                  {{ col[1] }}<span class="sort-icon" aria-hidden="true">{{ sort().key === col[0] ? (sort().dir === 'asc' ? '▲' : '▼') : '⇅' }}</span>
+                </button>
+              </th>
+            }
+            <th scope="col">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (x of pageRows(); track x; let i = $index) {
+            <tr>
+              <th scope="row" class="directory-row-number">{{ (page() - 1) * pageSize() + i + 1 }}</th>
+              <td class="text-nowrap">{{ date(x.date) }}</td>
+              <td><span class="expense-cat">{{ x.category }}</span></td>
+              <td><div class="cell-stack"><span>{{ x.paidTo || '—' }}</span>@if (x.billNo || x.note) { <div class="item-sub">{{ x.billNo ? 'Bill ' + x.billNo : '' }}{{ x.billNo && x.note ? ' · ' : '' }}{{ x.note }}</div> }</div></td>
+              <td class="text-end"><div class="cell-stack">
+                @if (gst(x)) {
+                  <span class="text-nowrap">{{ money(gst(x)) }}</span><div class="item-sub">{{ x.gstRate }}%{{ claimable(x) ? ' · claimable' : x.blocked ? ' · credit blocked' : ' · no GSTIN' }}</div>
+                } @else { <span class="text-muted">—</span> }
+              </div></td>
+              <td class="text-end text-nowrap"><b>{{ money(x.total) }}</b></td>
+              <td><div class="cell-stack"><span>{{ payMode(x.payMode) }}</span>@if (x.reference) { <div class="item-sub">Ref. {{ x.reference }}</div> }</div></td>
+              <td class="directory-row-actions">
+                <button type="button" class="btn btn-sm btn-outline-primary" (click)="open.set({ expense: x })">Edit</button>
+                <button type="button" class="btn btn-sm btn-outline-danger" (click)="remove(x)">Delete</button>
+              </td>
+            </tr>
+          } @empty {
+            <tr><td colspan="8" class="customer-directory-empty">{{ search().trim() || category() ? 'No expenses match.' : all().length ? 'No expenses in this period.' : 'No expenses yet. Add rent, electricity, salaries and other running costs with + Add expense.' }}</td></tr>
+          }
+        </tbody>
+        @if (filtered().length) {
+          <tfoot><tr><th></th><th colspan="4">{{ category() || 'Total' }} · {{ filtered().length }} expense{{ filtered().length === 1 ? '' : 's' }}</th><th class="text-end text-nowrap">{{ money(filteredTotal()) }}</th><th colspan="2"></th></tr></tfoot>
+        }
+      </table>
+    </div>
+    <app-pager [total]="filtered().length" [(page)]="page" [(pageSize)]="pageSize" />
+  }
+  </section>
+  </div>
+</main>
+
+<!-- outside the page card, so it does not take its text size -->
+@if (open(); as drawer) {
+  <app-expense-drawer [expense]="drawer.expense" [startCategory]="category()" (closed)="open.set(null)" (saved)="onSaved($event)" />
+}

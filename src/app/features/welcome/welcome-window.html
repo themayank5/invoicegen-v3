@@ -1,0 +1,165 @@
+@if (onboarding.step(); as step) {
+  <div class="modal-backdrop fade show"></div>
+  <div class="modal fade show d-block no-print" id="onboardModal" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="onboardTitle">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable onboard-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <h5 class="modal-title" id="onboardTitle">{{ title() }}</h5>
+            <div class="onboard-sub" id="onboardSub">{{ subtitle() }}</div>
+          </div>
+          <button type="button" class="btn-close" aria-label="Close" (click)="close()"></button>
+        </div>
+
+        <div class="modal-body" id="onboardBody">
+          @if (step === 'folder' || step === 'business' || step === 'payment' || step === 'done') {
+            <ol class="onboard-steps" aria-label="Setup progress">
+              @for (s of steps(); track s.label) {
+                <li [class.is-done]="s.done" [class.is-current]="s.current"><span>{{ s.done ? '✓' : s.number }}</span>{{ s.label }}</li>
+              }
+            </ol>
+          }
+
+          @switch (step) {
+            @case ('start') {
+              @if (!canPick) { <div class="onboard-error">This browser cannot save to a folder on your computer, so the app cannot keep your data here. Open the app in Chrome or Edge on a computer.</div> }
+              <div class="onboard-choices">
+                <button type="button" class="onboard-choice is-primary" data-ob-choose="business" [disabled]="!canPick && !connected()" (click)="chooseBusiness()">
+                  <span class="onboard-choice-icon" aria-hidden="true">🏢</span>
+                  <strong>Set up my business</strong>
+                  <span>{{ connected() ? 'Add your business name and address. It takes about two minutes. Then you can create invoices.' : 'Create a folder for your data, then add your business name and address. It takes about two minutes.' }}</span>
+                  <em>Recommended</em>
+                </button>
+                <button type="button" class="onboard-choice" data-ob-choose="sample" [disabled]="!canPick" (click)="go('sample')">
+                  <span class="onboard-choice-icon" aria-hidden="true">🧪</span>
+                  <strong>Try it with sample data</strong>
+                  <span>Download a ready-made sample folder and connect it, to see invoices, quotations, reports, customers and items. Your own data is kept separate.</span>
+                </button>
+              </div>
+            }
+            @case ('sample') {
+              <ol class="onboard-sample-steps">
+                <li><div><strong>Download the sample folder.</strong></div><a class="btn btn-sm btn-outline-primary" href="sample-data/InvoiceGen-sample-data.zip" download>⬇ Download sample data (.zip)</a></li>
+                <li><div><strong>Unzip it.</strong>&ngsp;<span>Open your Downloads folder, right-click the zip file, choose Extract All and press Extract.</span></div></li>
+                <li><div><strong>Connect it.</strong>&ngsp;<span>Press Connect sample folder below, open the unzipped folder and press Select Folder. Allow the app to edit files when the browser asks.</span></div></li>
+                <li><div><strong>Look around.</strong>&ngsp;<span>Make an invoice, and open View All Invoices, Reports, Customer Details and Item Details. Everything is made up, and what you change stays in the sample folder.</span></div></li>
+                <li><div><strong>When you are done,</strong>&ngsp;<span>press Disconnect sample data on the yellow bar. This window opens again, and you can set up your own business in a new folder.</span></div></li>
+              </ol>
+              <p class="onboard-folder-note">The sample invoices are dated June to November 2026. In Reports, choose All time to see all of them.</p>
+              @if (!canPick) { <div class="onboard-error">This browser cannot open a folder on your computer. Open the app in Chrome or Edge on a computer.</div> }
+            }
+            @case ('folder') {
+              <div class="onboard-folder">
+                <div class="onboard-folder-icon" aria-hidden="true">📁</div>
+                <div>
+                  <p><strong>Make a new, empty folder for your data.</strong>&ngsp;<span>Suggested name:</span>&ngsp;<b class="onboard-folder-name">📁 {{ folderName }}</b></p>
+                  <ol class="onboard-folder-steps">
+                    <li>Press Choose location.</li>
+                    <li>In the window that opens, go to Documents or Desktop.</li>
+                    <li>Press New folder, type the name and press Enter.</li>
+                    <li>Open the new folder and press Select Folder.</li>
+                    <li>Allow the app to save files there when the browser asks.</li>
+                  </ol>
+                  <p class="onboard-folder-note">The browser does not let apps use Desktop, Documents or Downloads themselves, only a folder inside them.</p>
+                  <p class="onboard-folder-note">Back up this folder now and then (Backup &amp; Restore). It is the only copy of your invoices.</p>
+                </div>
+              </div>
+              @if (!canPick) { <div class="onboard-error">This browser cannot save to a folder on your computer. Open the app in Chrome or Edge on a computer.</div> }
+            }
+            @case ('business') {
+              @let s = draft().seller;
+              @if (onboarding.folderNote()) { <div class="onboard-folder-ready">✓ {{ onboarding.folderNote() }}</div> }
+              <div class="onboard-field"><label class="form-label">Business name <span class="text-danger" aria-hidden="true">*</span></label>
+                <input class="form-control" type="text" [value]="s.name" placeholder="For example: Sharma General Store" data-ob="seller.name" autocomplete="organization" (input)="seller('name', $event)"></div>
+              <div class="onboard-field"><label class="form-label">Address <span class="text-danger" aria-hidden="true">*</span></label>
+                <textarea class="form-control" rows="2" placeholder="Shop number, street, city, PIN code" data-ob="seller.addr" [value]="s.addr || ''" (input)="seller('addr', $event)"></textarea></div>
+              <div class="onboard-row">
+                <div class="onboard-field"><label class="form-label">State <span class="text-danger" aria-hidden="true">*</span></label>
+                  <select class="form-select" data-ob="seller.state" (change)="seller('state', $event)">
+                    <option value="" disabled [selected]="!s.state">Select a state</option>
+                    @for (st of states; track st[0]) { <option [value]="st[0]" [selected]="st[0] === s.state">{{ st[0] }}-{{ st[1] }}</option> }
+                  </select></div>
+                <div class="onboard-field"><label class="form-label">GSTIN <span class="text-muted">(optional)</span></label>
+                  <input class="form-control" type="text" [value]="s.gstin || ''" placeholder="15 characters" maxlength="15" data-ob="seller.gstin" (input)="seller('gstin', $event)">
+                  <span class="gstin-hint d-block"><app-gstin-status [value]="s.gstin || ''" /></span></div>
+              </div>
+              <div class="onboard-row">
+                <div class="onboard-field"><label class="form-label">Phone <span class="text-muted">(optional)</span></label>
+                  <input class="form-control" type="text" [value]="s.mobile" placeholder="Mobile number" data-ob="seller.mobile" inputmode="tel" (input)="seller('mobile', $event)"></div>
+                <div class="onboard-field"><label class="form-label">Email <span class="text-muted">(optional)</span></label>
+                  <input class="form-control" type="text" [value]="s.email" placeholder="name@example.com" data-ob="seller.email" inputmode="email" (input)="seller('email', $event)"></div>
+              </div>
+              <div class="onboard-field"><label class="form-label">Logo <span class="text-muted">(optional)</span></label>
+                <input class="form-control" type="file" accept="image/*" data-ob-logo (change)="logo($event)">
+                @if (s.logo) {
+                  <div class="onboard-logo"><img [src]="s.logo" alt="Your logo"><button type="button" class="btn btn-sm btn-outline-secondary" data-ob-logo-remove (click)="removeLogo()">Remove logo</button></div>
+                }</div>
+            }
+            @case ('payment') {
+              @let b = draft().bank;
+              <div class="onboard-row">
+                <div class="onboard-field"><label class="form-label">Bank name <span class="text-muted">(optional)</span></label>
+                  <input class="form-control" type="text" [value]="b.bank" placeholder="For example: State Bank" data-ob="bank.bank" (input)="bank('bank', $event)"></div>
+                <div class="onboard-field"><label class="form-label">Account number <span class="text-muted">(optional)</span></label>
+                  <input class="form-control" type="text" [value]="b.acc" placeholder="Account number" data-ob="bank.acc" inputmode="numeric" (input)="bank('acc', $event)"></div>
+              </div>
+              <div class="onboard-row">
+                <div class="onboard-field"><label class="form-label">IFSC code <span class="text-muted">(optional)</span></label>
+                  <input class="form-control" type="text" [value]="b.ifsc" placeholder="For example: SBIN0001234" data-ob="bank.ifsc" maxlength="11" (input)="bank('ifsc', $event)"></div>
+                <div class="onboard-field"><label class="form-label">Branch <span class="text-muted">(optional)</span></label>
+                  <input class="form-control" type="text" [value]="b.branch" placeholder="Branch name" data-ob="bank.branch" (input)="bank('branch', $event)"></div>
+              </div>
+              <div class="onboard-field"><label class="form-label">UPI ID <span class="text-muted">(optional)</span></label>
+                <input class="form-control" type="text" [value]="b.upi" placeholder="name@bank (shows as a QR code on the invoice)" data-ob="bank.upi" (input)="bank('upi', $event)"></div>
+              <div class="onboard-field"><label class="form-label">Terms &amp; conditions <span class="text-muted">(optional, one per line)</span></label>
+                <textarea class="form-control" rows="3" placeholder="For example: Goods once sold will not be taken back." data-ob-terms [value]="termsText()" (input)="terms($event)"></textarea></div>
+            }
+            @case ('done') {
+              <div class="onboard-done"><h3>You are all set</h3>
+                <ul class="setup-checklist">
+                  @for (row of checks(); track $index) {
+                    <li><span class="setup-check" [class.is-done]="row.done" aria-hidden="true">{{ row.done ? '✓' : '–' }}</span><span>{{ row.text }}@if (row.note) {&ngsp;<span class="text-muted">{{ row.note }}</span>}</span></li>
+                  }
+                </ul>
+                <p>Press “Create my first invoice”. On the invoice page, click the customer box to add your first customer and the item box to add your first item. You can change any of this later in Business &amp; Invoice Setup.</p></div>
+            }
+          }
+          <div class="onboard-error" id="onboardError" role="alert">{{ error() }}</div>
+        </div>
+
+        <div class="modal-footer" id="onboardFooter">
+          @switch (step) {
+            @case ('start') {
+              @if (connected()) {
+                <button type="button" class="btn btn-link text-muted" (click)="close()">Skip for now</button>
+              } @else {
+                <button type="button" class="btn btn-link" data-ob-existing [disabled]="!canPick" (click)="existing()">I already have a data folder</button>
+              }
+            }
+            @case ('sample') {
+              <button type="button" class="btn btn-outline-secondary" (click)="go('start')">Back</button>
+              <button type="button" class="btn btn-primary" data-ob-connect-sample [disabled]="!canPick || busy()" (click)="connectSample()">{{ busy() ? 'Connecting…' : '📁 Connect sample folder' }}</button>
+            }
+            @case ('folder') {
+              <button type="button" class="btn btn-outline-secondary" (click)="go('start')">Back</button>
+              <button type="button" class="btn btn-primary" data-ob-pick-location [disabled]="!canPick || busy()" (click)="chooseLocation()">{{ busy() ? 'Setting up…' : '📁 Choose location' }}</button>
+            }
+            @case ('business') {
+              <button type="button" class="btn btn-outline-secondary" (click)="go('start')">Back</button>
+              <button type="button" class="btn btn-primary" data-ob-next (click)="next()">Next</button>
+            }
+            @case ('payment') {
+              <button type="button" class="btn btn-outline-secondary" (click)="go('business')">Back</button>
+              <button type="button" class="btn btn-link" data-ob-skip (click)="go('done')">Skip for now</button>
+              <button type="button" class="btn btn-primary" data-ob-next (click)="next()">Next</button>
+            }
+            @case ('done') {
+              <button type="button" class="btn btn-outline-secondary" (click)="go('payment')">Back</button>
+              <button type="button" class="btn btn-primary" data-ob-finish [disabled]="busy()" (click)="finish()">Create my first invoice</button>
+            }
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+}

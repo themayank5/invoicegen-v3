@@ -1,0 +1,3 @@
+:host {
+  display: contents; /* body is a flex row: sidebar + main */
+}

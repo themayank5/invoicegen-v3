@@ -1,0 +1,2 @@
+﻿id,challan_no,supply_date,supplier_id,supplier,taxable,cgst,sgst,igst,total,lines,note,created,bill_id,payments
+"C1","5","2026-01-01","","","3.00","0.00","0.00","0.00","0.00","[]","","","","[]"

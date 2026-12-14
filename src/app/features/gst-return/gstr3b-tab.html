@@ -1,0 +1,52 @@
+@let data = source.data();
+<div class="alert alert-info gstr3b-intro" role="note"><b>A check sheet, not your return.</b> On the GST portal, GSTR-3B is filled in from the GSTR-1 you filed and from GSTR-2B. This page works out what your own invoices say, so you can compare it with what the portal shows before you file. It is an estimate: confirm it with your chartered accountant. Nothing is filed or sent from here.</div>
+<app-return-controls />
+@if (data.empty) {
+  <div class="gstr1-status is-empty">No saved invoices or credit notes in {{ data.period.label }}. Choose another {{ quarterly() ? 'quarter' : 'month' }}.</div>
+  <app-nil-note form="GSTR-3B" />
+} @else {
+  @let g = figures();
+  @if (errors()) {
+    <div class="gstr1-status is-error"><b>GSTR-1 for {{ data.period.label }} still has {{ errors() }} problem{{ errors() === 1 ? '' : 's' }} to fix.</b> The portal builds GSTR-3B from your filed GSTR-1, so fix them first. <button type="button" class="btn btn-sm btn-outline-primary ms-2" data-gstr-tab="gstr1" (click)="tab.set('gstr1')">Open GSTR-1</button></div>
+  }
+  @if (g.check.ok) {
+    <div class="gstr1-status is-ok"><b>These figures agree with GSTR-1</b> for {{ data.period.label }} (to within ₹{{ tolerance }} of rounding).</div>
+  } @else {
+    <div class="gstr1-status is-error"><b>These figures do not agree with GSTR-1.</b> Do not rely on this page and tell your accountant. Differences: taxable {{ money(g.check.diff.taxable) }}, IGST {{ money(g.check.diff.igst) }}, CGST {{ money(g.check.diff.cgst) }}, SGST {{ money(g.check.diff.sgst) }}.</div>
+  }
+  @if (g.unmarked) {
+    <div class="gstr1-status is-error"><b>{{ money(g.unmarked) }} of sales at 0% is not marked</b> as nil-rated, exempt or non-GST, so it is left out of 3.1(c) and 3.1(e). Mark the items in GSTR-1. <button type="button" class="btn btn-sm btn-outline-primary ms-2" data-gstr-tab="gstr1" (click)="tab.set('gstr1')">Open GSTR-1</button></div>
+  }
+  @if (filed()) {<div class="gstr1-status is-warning">You marked {{ data.period.label }} as filed in GSTR-1. Invoices dated in it are locked.</div>}
+  @if (quarterly()) {<div class="gstr1-status is-warning">As a quarterly (QRMP) filer you pay the tax for the first two months of each quarter with challan PMT-06. This page does not work out those payments.</div>}
+
+  <h3 class="gstr1-heading">Table 3.1 · Outward supplies · {{ data.period.label }}</h3>
+  <div class="gstr1-table-wrap"><table appMobileCards class="table table-sm table-bordered align-middle report-table gstr1-table gstr3b-table">
+    <thead><tr><th>Nature of supply</th><th class="text-end">Taxable value</th><th class="text-end">IGST</th><th class="text-end">CGST</th><th class="text-end">SGST / UTGST</th><th>On the portal: taxable value</th><th>On the portal: total tax</th><th>Check</th></tr></thead>
+    <tbody>
+      @for (r of rows(); track r.id) {
+        <tr [attr.data-row]="r.id">
+          <td><b>{{ r.code }}</b> {{ r.name }}</td>
+          <td class="text-end text-nowrap">{{ r.taxable }}</td>
+          <td class="text-end text-nowrap">{{ r.igst }}</td><td class="text-end text-nowrap">{{ r.cgst }}</td><td class="text-end text-nowrap">{{ r.sgst }}</td>
+          <td><input class="form-control form-control-sm gstr3b-input" inputmode="decimal" autocomplete="off" aria-label="Taxable value on the portal" [attr.data-gstr3b-portal]="data.period.id + '|' + r.id + '|taxable'" [value]="typed(r.id, 'taxable')" (input)="type(r.id, 'taxable', $any($event.target).value)"></td>
+          <td><input class="form-control form-control-sm gstr3b-input" inputmode="decimal" autocomplete="off" aria-label="Total tax on the portal" [attr.data-gstr3b-portal]="data.period.id + '|' + r.id + '|tax'" [value]="typed(r.id, 'tax')" (input)="type(r.id, 'tax', $any($event.target).value)" [disabled]="!r.withTax"></td>
+          <td class="gstr3b-diff-cell">@for (c of r.checks; track $index) {<span class="gstr3b-diff" [class.is-ok]="c.ok" [class.is-diff]="!c.ok">{{ c.text }}</span>}</td>
+        </tr>
+      }
+    </tbody>
+  </table></div>
+  <p class="form-text">3.1(c) is {{ money(g.nil) }} nil-rated and {{ money(g.exempt) }} exempt. Sales are less credit notes and plus debit notes. Type the numbers the portal shows to see the difference. They are not saved.</p>
+
+  <h3 class="gstr1-heading">Table 3.2 · Inter-state sales to buyers without a GSTIN</h3>
+  @if (g.states.length) {<app-gstr-table [head]="[['Place of supply'], ['Taxable value', true], ['IGST', true]]" [rows]="states()" />}
+  @else {<p class="form-text">No inter-state sales to buyers without a GSTIN in this period.</p>}
+  <p class="form-text">Supplies to composition taxpayers and to UIN holders are also reported in 3.2, but InvoiceGen cannot tell them from other registered buyers, so they are not shown. The portal fills this table from GSTR-1 and, from a period in 2025, does not let you edit it (corrections go through GSTR-1A). Ask your accountant from which period. Compare it with the portal.</p>
+
+  <h3 class="gstr1-heading">Not covered yet</h3>
+  <app-gstr-table [head]="[['Table'], ['What it is'], ['Why it is not here']]" [rows]="notCovered" />
+
+  <div class="gstr1-download"><div class="gstr1-download-text"><strong>Download for {{ data.period.label }}</strong><span>One Excel file for your accountant, with these figures and the notes that go with them.</span></div>
+    <div class="gstr1-download-buttons"><button type="button" class="btn btn-outline-primary" data-gstr3b-download (click)="download()">Excel for accountant</button></div></div>
+  <div class="gstr1-foot">The rules used here were last checked on {{ rulesChecked }} from published sources. A chartered accountant has not yet reviewed this page. The app does not file the return: check the figures, then you or your accountant file it on the GST portal.</div>
+}

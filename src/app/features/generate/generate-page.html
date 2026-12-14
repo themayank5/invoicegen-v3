@@ -1,0 +1,106 @@
+<div class="m-total-bar no-print" id="mTotalBar"><span><span class="m-total-label">Total</span>&ngsp;<span class="m-total-count" id="mTotalCount">{{ itemCount() }}</span></span><b id="mTotalValue">{{ total() }}</b></div>
+@if (storageFull()) {
+  <div class="storage-warning no-print" id="storageWarning" role="alert">
+    <strong>Your work could not be kept in this browser.</strong> Browser storage is full (a very large logo or signature is the usual cause), so what you see on screen will be lost if you refresh. Save the invoice to the database now, or use a smaller logo or signature.
+  </div>
+}
+<app-welcome-notices />
+
+<div class="invoice-body-actions no-print" id="invoiceBodyActions" [class.settings-open]="settingsOpen()">
+  <button type="button" class="invoice-settings-toggle" id="invoiceSettingsToggle" [attr.aria-expanded]="settingsOpen()" aria-controls="invoiceBodySettings" (click)="settingsOpen.set(!settingsOpen())">
+    <span class="invoice-settings-title">&#9881; Invoice settings</span>
+    <span class="invoice-settings-summary" id="invoiceSettingsSummary">{{ summary() }}</span>
+    <span class="invoice-settings-chevron" aria-hidden="true">&#9662;</span>
+  </button>
+  <div class="invoice-body-settings" id="invoiceBodySettings">
+    <div class="setting-row topbar-setting topbar-price-setting">
+      <label class="setting-label" for="pm">Price Mode</label>
+      <select id="pm" class="setting-select" title="Price mode" (change)="setPriceMode($any($event.target).value)">
+        <option value="excl" [selected]="priceMode() === 'excl'">GST added on top of rate</option>
+        <option value="incl" [selected]="priceMode() === 'incl'">GST includes in rate</option>
+      </select>
+    </div>
+    <div class="setting-row topbar-setting topbar-copies-setting" [hidden]="quote()">
+      <label class="setting-label" for="cp">Copies to Print</label>
+      <select id="cp" class="setting-select" title="Copies to print" (change)="setCopies($any($event.target).value)">
+        <option value="1" [selected]="copies() === 1">1 copy</option>
+        <option value="2" [selected]="copies() === 2">2 copies</option>
+        <option value="3" [selected]="copies() === 3" [disabled]="labels() < 3">3 copies</option>
+      </select>
+    </div>
+    <div class="setting-row topbar-setting topbar-copies-setting topbar-paper-setting">
+      <label class="setting-label" for="paperSel">Paper</label>
+      <select id="paperSel" class="setting-select" title="Paper size used when printing or saving this invoice as PDF" (change)="setPaper($any($event.target).value)">
+        @for (p of papers; track p[0]) { <option [value]="p[0]" [selected]="paper() === p[0]">{{ p[1] }}</option> }
+      </select>
+    </div>
+    <div class="setting-row topbar-setting quote-toggle-setting">
+      <div class="form-check form-switch quote-switch">
+        <input class="form-check-input" type="checkbox" role="switch" id="quoteToggle" [checked]="quote()" (change)="setQuote($any($event.target).checked)">
+        <label class="form-check-label setting-label" for="quoteToggle">Quotation</label>
+      </div>
+    </div>
+  </div>
+  <div class="invoice-body-buttons">
+    <button type="button" id="btnNew" class="topbar-btn topbar-btn-secondary" (click)="newInvoice()">
+      <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+        <path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd" />
+      </svg>
+      New Invoice
+    </button>
+    <div class="dropdown" #menuBox>
+      <button type="button" class="topbar-btn topbar-btn-primary dropdown-toggle" id="btnInvoiceActions" [class.show]="menu()" [attr.aria-expanded]="menu()" (click)="menu.set(!menu())">
+        Invoice Actions
+      </button>
+      <ul class="dropdown-menu dropdown-menu-end" [class.show]="menu()" data-bs-popper="static" aria-labelledby="btnInvoiceActions">
+        <li><button type="button" class="dropdown-item" id="btnPrintPreview" (click)="preview()">Preview</button></li>
+        <li><hr class="dropdown-divider"></li>
+        <li><button type="button" class="dropdown-item" data-invoice-action="save-print" (click)="save('saved')">Save &amp; Print</button></li>
+        <li><button type="button" class="dropdown-item" data-invoice-action="save-draft" (click)="save('draft')">Save as Draft</button></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<main id="sheets">
+  @if (model(); as sheet) { <section [appSheet]="sheet" [editor]="editor"></section> }
+</main>
+
+
+@if (editor.customerDrawer(); as drawer) {
+  <app-invoice-customer-drawer [mode]="drawer.mode" [otherAddress]="!!drawer.otherAddress" [customer]="doc()['customer']" [customers]="editor.customers()"
+    (closed)="editor.customerDrawer.set(null)" (saved)="editor.saveCustomer($event)" />
+}
+@if (ewayRecord(); as record) {
+  <app-eway-dialog [record]="record" [current]="true" (closed)="ewayRecord.set(null)" (saved)="ewayRecord.set(null)" />
+}
+@if (override(); as q) {
+  <div class="modal-backdrop fade show"></div>
+  <div class="modal fade show d-block no-print" id="invoiceOverrideModal" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="invoiceOverrideTitle" aria-describedby="invoiceOverrideMessage" (keydown.escape)="answer(false)">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="invoiceOverrideTitle">{{ q.title }}</h5>
+          <button type="button" class="btn-close" aria-label="Close" (click)="answer(false)"></button>
+        </div>
+        <div class="modal-body" id="invoiceOverrideMessage">
+          @if (q.issued) {
+            <p>Invoice <b>{{ q.no }}</b> is already saved. Once an invoice is given to the customer, GST rules expect a correction to be made with a <b>credit note</b>, not by changing the invoice.</p>
+            <ul class="override-list"><li>Goods returned, a wrong rate, or a discount after the sale: make a <b>credit note</b>.</li><li>Saved by mistake: <b>cancel</b> the invoice (View, then Cancel invoice).</li></ul>
+            <p class="mb-0 text-muted small">If you save over it anyway, the earlier version is kept. You can see it from View All Invoices → View.</p>
+          } @else {
+            Invoice {{ q.no }} is already saved. Do you want to override the previously saved invoice with the current details?
+          }
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" (click)="answer(false)">No</button>
+          @if (q.issued) { <button type="button" class="btn btn-outline-primary" id="btnOverrideToCreditNote" (click)="creditNoteInstead()">Make a credit note instead</button> }
+          <button type="button" class="btn btn-primary" id="btnConfirmInvoiceOverride" (click)="answer(true)">{{ q.confirmLabel }}</button>
+        </div>
+      </div>
+    </div>
+  </div>
+}
+@if (creditNoteFor(); as record) {
+  <app-note-drawer kind="credit" [invoice]="record" (closed)="creditNoteFor.set(null)" (saved)="creditNoteSaved()" />
+}

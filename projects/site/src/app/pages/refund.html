@@ -1,0 +1,26 @@
+<section class="container narrow page py-5">
+  <h1 class="fw-bold mb-3">Refund &amp; Cancellation Policy</h1>
+  <p class="small text-secondary">Last updated: {{ info.updated }}</p>
+
+  <h2>Try before you pay</h2>
+  <p>The free trial of <app-fill [v]="info.trialDays" /> days needs no payment.</p>
+
+  <h2>Cancelling</h2>
+  <p>You can cancel at any time from your account page or by writing to <app-fill [v]="info.email" />. Cancelling stops the next renewal. Your plan stays active until the end of the period you have paid for.</p>
+
+  <h2>Refunds</h2>
+  <ul>
+    <li>You can ask for a full refund within <app-fill [v]="info.refundDays" /> days of your first payment.</li>
+    <li>If you were charged twice, or charged after cancelling, we refund the extra amount.</li>
+    <li>Otherwise, payments for a period that has started are not refunded.</li>
+  </ul>
+
+  <h2>How refunds are paid</h2>
+  <p>To the same method you paid with, within <app-fill [v]="info.refundWorkingDays" /> working days of approval. Your bank may take a little longer to show it.</p>
+
+  <h2>How to ask</h2>
+  <p>Email <app-fill [v]="info.email" /> from your account email with the payment reference. If you are not satisfied with the answer, contact our <a routerLink="/contact" fragment="grievance">Grievance Officer</a>.</p>
+
+  <h2>Delivery</h2>
+  <p>This is online software. Nothing is shipped; access starts as soon as the trial or payment is confirmed.</p>
+</section>

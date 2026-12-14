@@ -1,0 +1,120 @@
+<div class="customer-drawer-backdrop no-print debit-note-backdrop is-open" (click)="closed.emit()"></div>
+<aside class="customer-drawer debit-note-drawer is-open no-print" role="dialog" aria-modal="true" aria-labelledby="dnTitle">
+  <form class="customer-drawer-form" novalidate (submit)="save($event)">
+    <header class="customer-drawer-header">
+      <div>
+        <h2 id="dnTitle">Return goods (debit note)</h2>
+        <p>@if (bill(); as b) { Bill {{ b.billNo }} · {{ b.supplierName }} · {{ date(b.billDate) }} }</p>
+      </div>
+      <button type="button" class="btn-close" aria-label="Close" (click)="closed.emit()"></button>
+    </header>
+    <div class="customer-drawer-body" id="dnBody">
+      @if (bill(); as b) {
+        @if (saved().length) {
+          <div class="pay-history dn-saved">
+            <div class="pay-history-title">Debit notes on this bill</div>
+            @for (row of saved(); track row.r.id) {
+              <div class="pay-row">
+                <div class="pay-row-main"><b>{{ row.r.no }} · − {{ money(row.r.total) }}</b><span>{{ date(row.r.date) }} · {{ row.lines }}</span><span class="pay-row-note">{{ row.r.reason }}{{ row.settled }}</span></div>
+                <button type="button" class="btn btn-sm btn-outline-primary" (click)="openDocument.emit({ kind: 'debit', billId: b.id, noteId: row.r.id })">PDF</button>
+                @if (deleting() === row.r.id) {
+                  <div class="pay-row-confirm"><span>Delete?</span><button type="button" class="btn btn-sm btn-danger" (click)="remove(row.r.id)">Yes</button><button type="button" class="btn btn-sm btn-outline-secondary" (click)="deleting.set('')">No</button></div>
+                } @else {
+                  <button type="button" class="pay-row-delete" title="Delete this debit note (the goods go back into stock)" aria-label="Delete this debit note" (click)="deleting.set(row.r.id)">✕</button>
+                }
+              </div>
+            }
+          </div>
+        }
+        @if (anyLeft()) {
+          @let m = form();
+          @let s = sums();
+          <h3 class="item-detail-heading">{{ saved().length ? 'Return more goods' : 'What are you sending back?' }}</h3>
+          <div class="profile-drawer-grid">
+            <label class="customer-drawer-field">Debit note no.<input class="form-control" [value]="number()" readonly tabindex="-1"></label>
+            <label class="customer-drawer-field">Date<input class="form-control" type="date" data-field="date" [class.is-invalid]="wrong() === 'date'" [value]="m.date" [min]="b.billDate" [max]="today" (change)="set({ date: $any($event.target).value })"></label>
+            <label class="customer-drawer-field profile-drawer-wide">Reason
+              <select class="form-select" (change)="set({ reason: $any($event.target).value })">
+                @for (r of reasons; track r) { <option [value]="r" [selected]="r === m.reason">{{ r }}</option> }
+              </select>
+            </label>
+          </div>
+          <div class="pb-lines-wrap">
+            <table class="table table-sm dn-lines">
+              <thead><tr><th>Item</th><th class="text-end">On bill</th><th class="text-end">Return qty</th><th class="text-end">Rate</th><th class="text-end">GST</th><th class="text-end">Amount</th></tr></thead>
+              <tbody>
+                @for (r of rows(); track r.index) {
+                  <tr>
+                    <td data-label="Item"><b>{{ r.line.name }}</b>@if (r.returned) { <div class="cn-sub">{{ qty(r.returned) }} already returned</div> }</td>
+                    <td class="text-end text-nowrap" data-label="On bill">{{ qty(+r.line.qty) }} {{ r.line.unit || 'Nos' }}</td>
+                    <td class="text-end" data-label="Return qty">
+                      @if (r.left > 0) {
+                        <input class="form-control form-control-sm text-end dn-qty" inputmode="decimal" placeholder="0" aria-label="Quantity to return" [attr.data-field]="'qty:' + r.index" [class.is-invalid]="wrong() === 'qty:' + r.index" [value]="r.typed" (input)="onQuantity(r.index, $event)">
+                        <div class="cn-sub">max {{ qty(r.left) }}</div>
+                      } @else { <span class="text-muted">all returned</span> }
+                    </td>
+                    <td class="text-end text-nowrap" data-label="Rate">{{ money(+r.line.rate) }}</td>
+                    <td class="text-end" data-label="GST">{{ +r.line.gst || 0 }}%</td>
+                    <td class="text-end text-nowrap" data-label="Amount">{{ money(r.amount) }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+
+          <div id="dnTotals">
+            <div class="cn-sum-card pb-totals">
+              <div class="cn-sum-row"><span>Taxable value</span><b>{{ money(s.totals.taxable) }}</b></div>
+              @if (s.igst) {
+                <div class="cn-sum-row"><span>IGST</span><b>{{ money(s.totals.igst) }}</b></div>
+              } @else {
+                <div class="cn-sum-row"><span>CGST</span><b>{{ money(s.totals.cgst) }}</b></div>
+                <div class="cn-sum-row"><span>SGST</span><b>{{ money(s.totals.sgst) }}</b></div>
+              }
+              <div class="cn-sum-row is-total"><span>Debit note total</span><b>{{ money(s.totals.total) }}</b></div>
+            </div>
+            <p class="cn-hint">
+              @if (!s.totals.total) { Enter the quantity you are sending back. }
+              @else if (s.due <= 0) { Bill {{ b.billNo }} is already paid, so the supplier owes you {{ money(s.totals.total) }}. The GST credit goes down by {{ money(s.totals.tax) }}. }
+              @else if (s.due >= s.totals.total) { You owe {{ money(s.totals.total) }} less on bill {{ b.billNo }}. The GST credit goes down by {{ money(s.totals.tax) }}. }
+              @else { You owe nothing more on bill {{ b.billNo }} ({{ money(s.due) }} was left to pay); the supplier owes you the other {{ money(s.extra) }}. The GST credit goes down by {{ money(s.totals.tax) }}. }
+            </p>
+            @if (s.totals.total) { <p class="cn-hint">These quantities are taken off stock when you save.</p> }
+            @if (s.extra > 0) {
+              <div class="dn-settle">
+                <div class="pp-label">{{ money(s.extra) }} of this was already paid. How does the supplier give it back?</div>
+                <label class="cn-check"><input type="radio" class="form-check-input" name="dnSettle" [checked]="m.settle === 'refund'" (change)="set({ settle: 'refund' })"> They gave the money back</label>
+                @if (m.settle === 'refund') {
+                  <div class="dn-refund">
+                    <input class="form-control form-control-sm" type="date" aria-label="Refund date" data-field="refundDate" [class.is-invalid]="wrong() === 'refundDate'" [value]="m.refundDate" [min]="m.date" [max]="today" (change)="set({ refundDate: $any($event.target).value })">
+                    <select class="form-select form-select-sm" aria-label="How" (change)="set({ refundMode: $any($event.target).value })">
+                      @for (mode of modes; track mode[0]) { <option [value]="mode[0]" [selected]="mode[0] === m.refundMode">{{ mode[1] }}</option> }
+                    </select>
+                    <input class="form-control form-control-sm" maxlength="60" placeholder="Ref. (optional)" [value]="m.refundRef" (input)="set({ refundRef: $any($event.target).value })">
+                  </div>
+                }
+                @if (s.others.length) {
+                  <label class="cn-check"><input type="radio" class="form-check-input" name="dnSettle" [checked]="m.settle === 'adjust'" (change)="set({ settle: 'adjust' })"> Take it off another unpaid bill</label>
+                  @if (m.settle === 'adjust') {
+                    <select class="form-select form-select-sm dn-adjust" data-field="adjustBill" [class.is-invalid]="wrong() === 'adjustBill'" (change)="set({ adjustBillId: $any($event.target).value })">
+                      @for (o of s.others; track o.b.id) { <option [value]="o.b.id" [selected]="o.b.id === m.adjustBillId">Bill {{ o.b.billNo }} · {{ date(o.b.billDate) }} · {{ money(o.due) }} due</option> }
+                    </select>
+                  }
+                }
+                <label class="cn-check"><input type="radio" class="form-check-input" name="dnSettle" [checked]="m.settle === 'credit'" (change)="set({ settle: 'credit' })"> Not yet: the supplier owes it to me</label>
+              </div>
+            }
+          </div>
+          <label class="customer-drawer-field cn-note">Note <small class="text-muted">(optional)</small><input class="form-control" maxlength="200" [value]="m.note" (input)="set({ note: $any($event.target).value })"></label>
+        } @else {
+          <p class="text-muted">Everything on this bill has been returned.</p>
+        }
+      }
+    </div>
+    @if (error()) { <div class="customer-drawer-error mx-4" role="alert">{{ error() }}</div> }
+    <footer class="customer-drawer-footer">
+      <button type="button" class="btn btn-outline-secondary" (click)="closed.emit()">Cancel</button>
+      @if (anyLeft()) { <button type="submit" class="btn btn-primary" [disabled]="busy()">Save debit note</button> }
+    </footer>
+  </form>
+</aside>

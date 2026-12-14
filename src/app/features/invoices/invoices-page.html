@@ -1,0 +1,235 @@
+<main id="dashboardPage">
+  <div class="dashboard-page-body" id="edBody">
+  <section class="dashboard-card">
+    @if (!database.data()) {
+      <div class="alert alert-warning" role="status">Connect Database to load and manage saved invoices.</div>
+    }
+    <div class="archive-filter-bar">
+      <label class="archive-filter-label" for="archiveRangeSelect">Period</label>
+      <select class="form-select form-select-sm archive-range-select" id="archiveRangeSelect" (change)="choosePeriod($any($event.target).value)">
+        @for (p of periods; track p[0]) { <option [value]="p[0]" [selected]="p[0] === period()">{{ p[1] }}</option> }
+      </select>
+      @if (period() === 'custom') {
+        <div class="archive-custom-range">
+          <input type="date" class="form-control form-control-sm" aria-label="From date" [value]="custom()[0]" [max]="custom()[1]" (input)="setDate(0, $any($event.target).value)">
+          <span>to</span>
+          <input type="date" class="form-control form-control-sm" aria-label="To date" [value]="custom()[1]" [min]="custom()[0]" (input)="setDate(1, $any($event.target).value)">
+        </div>
+      }
+    </div>
+
+    @let f = figures();
+    <div class="kpi-grid" id="invoiceArchiveKpis">
+      <div class="kpi-card kpi-blue">
+        <span class="kpi-label">Total Invoiced</span><span class="kpi-value">{{ money(f.invoiced) }}</span>
+        <span class="kpi-sub">{{ f.saved }} saved invoice{{ f.saved === 1 ? '' : 's' }} · {{ periodName() }}{{ f.credited > 0 ? ' · less ' + money(f.credited) + ' credit notes' : f.credited < 0 ? ' · plus ' + money(-f.credited) + ' debit notes' : '' }}</span>
+      </div>
+      <div class="kpi-card kpi-green">
+        <span class="kpi-label">This Month's Sales</span><span class="kpi-value">{{ money(f.thisMonth) }}</span>
+        <span class="kpi-sub"><span class="kpi-trend" [class]="trend().cls">{{ trend().text }}</span></span>
+      </div>
+      <div class="kpi-card kpi-violet">
+        <span class="kpi-label">Average Invoice Value</span><span class="kpi-value">{{ money(f.average) }}</span>
+        <span class="kpi-sub">{{ f.saved ? 'Per saved invoice' : 'No saved invoices' }}</span>
+      </div>
+      <div class="kpi-card kpi-rose">
+        <span class="kpi-label">Top Customer</span><span class="kpi-value">{{ f.top ? f.top.name : '—' }}</span>
+        <span class="kpi-sub">{{ f.top ? money(f.top.total) + ' · ' + f.top.count + ' invoice' + (f.top.count === 1 ? '' : 's') : 'No customer data yet' }}</span>
+      </div>
+      <button type="button" class="kpi-card kpi-amber is-clickable" data-invoice-pay-kpi [class.is-selected]="owedSelected()" [attr.aria-pressed]="owedSelected()"
+        [title]="owedSelected() ? 'Show all saved invoices again' : 'Show the invoices not paid or part paid'" (click)="showOwed('due', tabBar)">
+        <span class="kpi-label">Money Owed</span><span class="kpi-value">{{ money(f.owed) }}</span>
+        <span class="kpi-sub">{{ f.owing ? f.owing + ' invoice' + (f.owing === 1 ? '' : 's') + ' not paid or part paid' : 'Every invoice is paid' }}</span>
+        @if (f.overdue) {
+          <span class="kpi-overdue" role="link" title="Show only the overdue invoices" (click)="$event.stopPropagation(); showOwed('overdue', tabBar)">{{ f.overdue }} overdue</span>
+        }
+      </button>
+    </div>
+
+    <div #tabBar>
+      <div class="archive-tabs" role="tablist" aria-label="Invoice type">
+        @for (t of tabs(); track t[0]) {
+          <button type="button" class="archive-tab" role="tab" [class.is-active]="tab() === t[0]" [attr.aria-selected]="tab() === t[0]" (click)="chooseTab(t[0])">{{ t[1] }}<span class="archive-tab-count">{{ counts()[t[0]] }}</span></button>
+        }
+      </div>
+    </div>
+
+    @if (flagged().length) {
+      <details class="invoice-check">
+        <summary><span class="invoice-check-title">⚠ {{ flagged().length }} saved {{ flagged().length === 1 ? 'invoice needs' : 'invoices need' }} a look</span><span class="invoice-check-hint">Tap to see which and why</span></summary>
+        <p class="invoice-check-note">These were saved before the app checked for these mistakes. Nothing has been changed. To correct one, create it again on Generate Invoice with the same invoice number and save it: the app asks before it replaces the saved one. For an invoice already sent to a customer, ask your accountant whether a credit note is needed.</p>
+        <ul class="invoice-check-list">
+          @for (entry of flagged(); track entry.record) {
+            <li class="invoice-check-row">
+              <div><strong>{{ entry.record.invoiceNo || 'No number' }}</strong> · {{ entry.record.customerName || 'No customer' }}{{ entry.record.invoiceDate ? ' · ' + date(entry.record.invoiceDate) : '' }}
+                <ul class="invoice-check-issues">@for (issue of entry.issues; track issue) { <li>{{ issue }}</li> }</ul></div>
+              <button type="button" class="btn btn-sm btn-outline-primary" (click)="preview.set(entry.record)">View</button>
+            </li>
+          }
+        </ul>
+      </details>
+    }
+
+    <div class="invoice-archive-heading">
+      <div>
+        <strong>{{ heading()[0] }}</strong>
+        <div class="form-text">{{ heading()[1] }}</div>
+      </div>
+      <div class="customer-directory-tools" [class.eway-tools]="tab() === 'eway'">
+        <label class="visually-hidden" for="invoiceArchiveSearch">Search invoices</label>
+        <div class="directory-search-control invoice-archive-search-control">
+          <input class="form-control form-control-sm invoice-archive-search" id="invoiceArchiveSearch" type="search" placeholder="Type invoice number or customer name"
+            [value]="search()" (input)="search.set($any($event.target).value)">
+          <svg class="directory-search-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"></circle><path d="m10.5 10.5 3 3"></path></svg>
+        </div>
+        @if (tab() === 'eway') {
+          <select class="form-select form-select-sm customer-filter-select invoice-pay-filter" data-eway-filter aria-label="E-way bill status" (change)="ewayFilter.set($any($event.target).value)">
+            @for (f of ewayFilters; track f[0]) { <option [value]="f[0]" [selected]="f[0] === ewayFilter()">{{ f[1] }}</option> }
+          </select><button type="button" class="btn btn-primary btn-sm eway-bulk-btn" data-eway-download-picked [disabled]="!ewayPicked().size" title="A file for the e-way bill portal" (click)="downloadPicked()">Download file for the portal <span class="eway-picked-count">{{ ewayPicked().size ? ewayPicked().size + ' ticked' : '' }}</span></button>
+        }
+        @if (tab() === 'creditnote') { <button type="button" class="btn btn-primary directory-add-btn" (click)="openNote('credit')">+ Credit note</button> }
+        @if (tab() === 'debitnote') { <button type="button" class="btn btn-primary directory-add-btn" (click)="openNote('debit')">+ Debit note</button> }
+        @if (tab() === 'saved') {
+          <select class="form-select form-select-sm customer-filter-select invoice-pay-filter" aria-label="Payment status" (change)="choosePay($any($event.target).value)">
+            @for (p of payFilters; track p[0]) { <option [value]="p[0]" [selected]="p[0] === payFilter()">{{ p[1] }}</option> }
+          </select>
+        }
+      </div>
+    </div>
+
+    @if (tab() === 'eway') {
+      @if (ewayFilter() === 'below') { <div class="eway-below-note" role="note">Invoices going in one vehicle together may add up to more than the limit. For goods going to another state the transporter then has to make an e-way bill, so tell them. Goods sent to another state for job work need an e-way bill whatever the value. Check the rules in your state.</div> }
+      <div class="customer-directory-table-wrap">
+        <table appMobileCards class="table table-sm table-striped table-hover table-bordered align-middle customer-directory-table eway-tab-table">
+          <thead class="table-light"><tr><th scope="col"><span class="visually-hidden">Tick</span></th><th scope="col">Invoice No.</th><th scope="col">Customer Name</th><th scope="col">Total Amount</th><th scope="col">E-way bill</th><th scope="col">Invoice Date</th><th scope="col">Actions</th></tr></thead>
+          <tbody>
+            @for (row of ewayRows(); track row.record) {
+              @let r = row.record;
+              <tr>
+                <td class="eway-pick-cell"><input type="checkbox" class="form-check-input" [disabled]="!row.ready" [checked]="ewayPicked().has(r.invoiceNo)" (change)="tick(r.invoiceNo, $any($event.target).checked)" aria-label="Tick for the portal file"></td>
+                <td class="invoice-number-cell">{{ r.invoiceNo }}</td>
+                <td>{{ r.customerName }}</td>
+                <td>{{ money(r.total) }}</td>
+                <td class="eway-status-cell">
+                  @if (row.state === 'done') { <span class="eway-ok">Done · {{ row.number }}</span> }
+                  @else if (row.state === 'below') { <span class="eway-below">Below the limit</span> }
+                  @else if (row.ready) { <span class="eway-ok">Ready for the file</span> }
+                  @else { <span class="eway-bad" [title]="row.problems.join(' ')">Details missing</span><small class="eway-why">{{ row.problems[0] }}@if (row.problems.length > 1) {&ngsp;<span class="eway-more">and {{ row.problems.length - 1 }} more</span>}</small> }
+                </td>
+                <td class="invoice-date-cell">{{ date(r.invoiceDate) }}</td>
+                <td class="directory-row-actions"><div class="invoice-archive-actions"><button type="button" class="btn btn-sm btn-outline-primary" (click)="ewayFor.set({ record: r, fromTab: true })">Details</button><button type="button" class="btn btn-sm btn-outline-secondary" (click)="preview.set(r)">View</button></div></td>
+              </tr>
+            } @empty {
+              <tr><td colspan="7" class="customer-directory-empty">{{ ewayEmpty() }}</td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else {
+      <div class="customer-directory-table-wrap">
+        <table appMobileCards class="table table-sm table-striped table-hover table-bordered align-middle customer-directory-table invoice-archive-table"
+          [class.has-payment]="showPayment()" [class.is-creditnote]="tab() === 'creditnote'">
+          <colgroup>
+            <col class="invoice-row-number-column"><col class="invoice-number-column"><col class="invoice-customer-column"><col class="invoice-total-column">
+            @if (showPayment()) { <col class="invoice-payment-column"><col class="invoice-balance-column"> }
+            <col class="invoice-date-column"><col class="invoice-actions-column">
+          </colgroup>
+          <thead class="table-light">
+            <tr>
+              <th scope="col">#</th>
+              @for (col of columns(); track col[0]) {
+                <th scope="col" [attr.aria-sort]="sort().key === col[0] ? (sort().dir === 'asc' ? 'ascending' : 'descending') : 'none'">
+                  <button type="button" class="sort-header" [class.is-sorted]="sort().key === col[0]" (click)="sortBy(col[0])">
+                    {{ col[1] }}<span class="sort-icon" aria-hidden="true">{{ sort().key === col[0] ? (sort().dir === 'asc' ? '▲' : '▼') : '⇅' }}</span>
+                  </button>
+                </th>
+              }
+              <th scope="col">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of pageRows(); track row.record; let i = $index) {
+              @let r = row.record;
+              @let m = row.money;
+              <tr [class.row-cancelled]="isCancelled(r)">
+                <th scope="row" class="directory-row-number">{{ (page() - 1) * pageSize() + i + 1 }}</th>
+                <td class="invoice-number-cell">
+                  @if (isCancelled(r)) { <s>{{ r.invoiceNo }}</s>&ngsp;<span class="badge cancelled-badge">CANCELLED</span> }
+                  @else if (r.status === 'draft') { <span class="badge text-bg-warning">Draft</span> }
+                  @else { {{ r.invoiceNo }} }
+                  @if (r.status === 'quotation' && $any(r.snapshot).convertedTo) { <span class="badge text-bg-success" [title]="'Converted to invoice ' + $any(r.snapshot).convertedTo">Invoiced</span> }
+                  @if (r.status === 'creditnote') {
+                    <div class="cn-against">Against {{ $any(r.snapshot).creditNote?.against }}</div>
+                    <div class="cn-against cn-reason">{{ $any(r.snapshot).creditNote?.reasonText }}</div>
+                  }
+                </td>
+                <td>{{ r.customerName }}</td>
+                <td>@if (r.status === 'cancelled') { <s class="text-muted">{{ money(r.total) }}</s> } @else { {{ money(r.total) }} }</td>
+                @if (showPayment()) {
+                  <td class="invoice-payment-cell"><div class="pay-cell">
+                    @if (m) {
+                      @let state = m.state.state;
+                      <button type="button" class="badge pay-badge" [class]="state === 'part' ? 'is-part' : state === 'notpaid' ? 'is-notpaid' : state === 'credited' ? 'is-credited' : 'is-paid'"
+                        title="See the payments received for this invoice" (click)="openPayments(r)">{{ state === 'part' ? 'Part paid' : state === 'notpaid' ? 'Not paid' : state === 'credited' ? 'Credited' : 'Paid' }}</button>
+                      @if (m.tag && (state === 'part' || state === 'notpaid')) { <span class="due-tag" [class]="m.tag.cls" [title]="m.tag.title">{{ m.tag.text }}</span> }
+                      @if (state === 'part') { <div class="pay-sub">{{ money(m.state.paid) }} of {{ money(m.net) }}</div> }
+                      @if (m.credited) { <div class="pay-sub cn-pay-sub">Credit note −{{ money(m.credited) }}</div> }
+                      @if (m.state.due > 0) { <button type="button" class="pay-record-link" (click)="openPayments(r)">+ Record payment</button> }
+                    } @else {
+                      <span class="badge pay-badge is-cancelled">Cancelled</span><div class="pay-sub">{{ $any(r.snapshot).cancelled?.reason }}</div>
+                    }
+                  </div></td>
+                  <td class="invoice-balance-cell">
+                    @if (m && m.state.due > 0) { <b class="pay-due">{{ money(m.state.due) }}</b> } @else { <span class="text-muted">—</span> }
+                  </td>
+                }
+                <td class="invoice-date-cell">{{ date(r.invoiceDate) }}</td>
+                <td class="directory-row-actions">
+                  <div class="invoice-archive-actions">
+                    <button type="button" class="btn btn-sm btn-outline-primary" (click)="preview.set(r)">View</button>
+                    @if (r.status === 'saved' || (isNote(r) && !isCancelled(r))) {
+                      <button type="button" class="btn btn-sm btn-outline-danger" title="A numbered document cannot be deleted. Cancel it instead: the number is kept." (click)="openCancel(r)">Cancel</button>
+                    } @else if (isCancelled(r)) {
+                      <button type="button" class="btn btn-sm btn-outline-success" title="Bring this invoice back (its payments come back too)." (click)="restore(r)">Restore</button>
+                    }
+                    @if (r.status !== 'draft') { <button type="button" class="btn btn-sm btn-outline-secondary" (click)="sharing.set(r)">Share</button> }
+                    @if (canDelete(r)) {
+                      <button type="button" class="btn btn-sm btn-outline-danger" (click)="remove(r, row.index)">Delete</button>
+                    } @else {
+                      <button type="button" class="btn btn-sm btn-outline-danger test-delete-btn" title="For testing only: delete this numbered document for good. Removed before production." aria-label="Delete (testing only)" (click)="remove(r, row.index)">🗑</button>
+                    }
+                  </div>
+                </td>
+              </tr>
+            } @empty {
+              <tr><td [attr.colspan]="showPayment() ? 8 : 6" class="customer-directory-empty">{{ emptyText() }}</td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+    <app-pager [total]="rows().length" [(page)]="page" [(pageSize)]="pageSize" />
+  </section>
+  </div>
+</main>
+
+<!-- outside the page card, so it does not take its text size -->
+@if (sharing(); as record) {
+  <app-share-dialog [record]="record" (closed)="sharing.set(null)" />
+}
+@if (preview(); as record) {
+  <app-invoice-preview [record]="record" (closed)="preview.set(null)" (finished)="finished($event)" (cancel)="openCancel($event)" (restore)="restore($event)" (note)="openNote($event.kind, $event.record)" (eway)="ewayFor.set({ record: $event, fromTab: false })" />
+}
+@if (open(); as drawer) {
+  @if (drawer.view === 'payments') {
+    <app-payment-drawer [record]="drawer.record" (closed)="open.set(null)" />
+  } @else {
+    <app-cancel-drawer [record]="drawer.record" (closed)="open.set(null)" (cancelled)="onCancelled($event)" (toNote)="openNote('credit', $event)" />
+  }
+}
+@if (noting(); as n) {
+  <app-note-drawer [kind]="n.kind" [invoice]="n.invoice" (closed)="noting.set(null)" (saved)="noteSaved($event)" />
+}
+@if (ewayFor(); as e) {
+  <app-eway-dialog [record]="e.record" (closed)="ewayFor.set(null)" (saved)="ewaySaved($event)" />
+}

@@ -1,0 +1,65 @@
+@let data = source.data();
+<app-return-controls [full]="true" />
+@if (data.empty) {
+  <div class="gstr1-status is-empty">No saved invoices or credit notes in {{ data.period.label }}. Choose another {{ quarterly() ? 'quarter' : 'month' }}.</div>
+  <app-nil-note form="GSTR-1" />
+} @else {
+  @let v = summary();
+  <div class="kpi-grid gstr1-kpis">
+    @for (c of v.cards; track $index) {
+      <div class="kpi-card" [class]="c.cls"><span class="kpi-label">{{ c.label }}</span><span class="kpi-value">{{ c.value }}</span><span class="kpi-sub">{{ c.sub }}</span></div>
+    }
+  </div>
+  @if (v.errors) {
+    <div class="gstr1-status is-error"><b>{{ v.errors }} problem{{ v.errors === 1 ? '' : 's' }} to fix before filing</b>{{ v.warnings ? ' · ' + v.warnings + ' thing' + (v.warnings === 1 ? '' : 's') + ' to check' : '' }}</div>
+  } @else if (v.warnings) {
+    <div class="gstr1-status is-warning"><b>{{ v.warnings }} thing{{ v.warnings === 1 ? '' : 's' }} to check</b> · no errors found</div>
+  } @else {
+    <div class="gstr1-status is-ok"><b>No problems found.</b> Check the totals below with your records.</div>
+  }
+  @if (data.problems.length) {
+    <ul class="gstr1-problems">
+      @for (p of problems(); track p.level + p.text) {
+        <li [class]="'is-' + p.level"><span class="gstr1-level">{{ p.level === 'error' ? 'Fix' : 'Check' }}</span><span class="gstr1-text">{{ p.text }}</span>
+          @if (p.view) {<button type="button" class="btn btn-sm btn-outline-primary" data-invoice-view (click)="view.emit(p.view)">View</button>}
+          @else if (p.edit) {<button type="button" class="btn btn-sm btn-outline-primary" data-edit="seller" (click)="editSeller()">Open</button>}
+        </li>
+      }
+    </ul>
+    @if (data.problems.length > 6) {
+      <button type="button" class="btn btn-sm btn-link" data-gstr1-all (click)="showAll.set(!showAll())">{{ showAll() ? 'Show fewer' : 'Show all ' + data.problems.length }}</button>
+    }
+  }
+  @if (data.zeroItems.length) {
+    <div class="rp-card gstr1-zero"><div class="rp-card-head"><strong>Items sold at 0%: what are they?</strong></div>
+      <p class="form-text">GST asks for these three separately. Ask your accountant if you are not sure. Your choice is remembered.</p>
+      @for (z of data.zeroItems; track z.key) {
+        <label class="gstr1-zero-row"><span><b>{{ z.name }}</b><small>{{ money(z.taxable) }}</small></span><select class="form-select form-select-sm" [class.is-invalid]="!z.type" [attr.data-gstr1-zero]="z.key" (change)="setZero(z.key, $any($event.target).value)"><option value="" [selected]="!z.type">Choose…</option>@for (t of zeroTypes; track t[0]) {<option [value]="t[0]" [selected]="z.type === t[0]">{{ t[1] }}</option>}</select></label>
+      }
+    </div>
+  }
+  <div class="gstr1-download" [class.has-errors]="v.errors">
+    <div class="gstr1-download-text"><strong>Download for {{ data.period.label }}</strong>
+      <span>{{ v.errors ? 'Fix the ' + v.errors + ' problem' + (v.errors === 1 ? '' : 's') + ' above first: the GST tool may reject the files as they are.' : files() + ' CSV file' + (files() === 1 ? '' : 's') + ' for the GST Offline Tool, with steps inside. Or one Excel file for your accountant.' }}</span></div>
+    <div class="gstr1-download-buttons">
+      <button type="button" class="btn btn-primary" data-gstr1-download="csv" [disabled]="!files()" (click)="download('csv')">Files for GST tool (ZIP)</button>&ngsp;
+      <button type="button" class="btn btn-outline-primary" data-gstr1-download="xlsx" [disabled]="!files()" (click)="download('xlsx')">Excel for accountant</button>
+    </div>
+  </div>
+  <h3 class="gstr1-heading">Return sections · {{ data.period.label }}</h3>
+  <p class="form-text">Usually due {{ due() }}. Click a section to see its rows.</p>
+  @for (x of sections(); track x.key) {
+    <details class="gstr1-section" [class.is-none]="x.none" [attr.data-gstr1-section]="x.key" [open]="open().has(x.key)" (toggle)="toggle(x.key, $event)">
+      <summary><span class="gstr1-name"><b>{{ x.name }}</b><small>{{ x.table }} · {{ x.help }}</small></span><span class="gstr1-figures">
+        @if (x.key === 'docs') {<span><b>{{ x.count }}</b> number{{ x.count === 1 ? '' : 's' }}</span><span><b>{{ x.cancelled }}</b> cancelled</span>}
+        @else {<span><b>{{ x.count }}</b> {{ x.unit + (x.count === 1 ? '' : 's') }}</span><span>Taxable <b>{{ x.taxable }}</b></span>@if (x.key !== 'nil') {<span>GST <b>{{ x.gst }}</b></span>}}
+      </span></summary>
+      <div class="gstr1-body">
+        @if (x.none) {<p class="gstr1-none">Nothing for this section in this period.</p>}
+        @else {<app-gstr-table [head]="x.head" [rows]="x.rows" (view)="view.emit($event)" />}
+      </div>
+    </details>
+  }
+  <div class="gstr1-foot"><b>Not covered yet:</b> exports, SEZ sales, reverse charge, sales through online marketplaces, advances and changes to earlier returns. If you have any of these, tell your accountant.<br>
+    The app does not file the return: check the figures, then you or your accountant upload them.</div>
+}

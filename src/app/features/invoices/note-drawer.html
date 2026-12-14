@@ -1,0 +1,126 @@
+@let r = record();
+@let debit = kind() === 'debit';
+@let p = problem();
+<div class="customer-drawer-backdrop no-print credit-note-backdrop is-open" (click)="closed.emit()"></div>
+<aside class="customer-drawer profile-drawer credit-note-drawer no-print is-open" id="creditNoteDrawer" role="dialog" aria-modal="true" aria-labelledby="creditNoteTitle">
+  <form id="creditNoteForm" class="customer-drawer-form" novalidate (submit)="save($event)">
+    <header class="customer-drawer-header">
+      <div>
+        <h2 id="creditNoteTitle">{{ debit ? 'New debit note' : 'New credit note' }}</h2>
+        <p id="creditNoteIntro">{{ r ? 'Against invoice ' + r.invoiceNo + ' (' + date(r.invoiceDate) + ') · ' + (r.customerName || 'No customer') : 'Choose the invoice this ' + word() + ' is for.' }}</p>
+      </div>
+      <button type="button" class="btn-close" aria-label="Close" (click)="closed.emit()"></button>
+    </header>
+    <div class="customer-drawer-body" id="creditNoteBody">
+      @if (!invoice()) {
+        <div class="profile-drawer-grid">
+          <label class="customer-drawer-field">Customer<select class="form-select" name="cnCustomer" (change)="chooseCustomer($any($event.target).value)">
+            <option value="" [selected]="!customer()">Choose a customer…</option>
+            @for (name of customers(); track name) { <option [value]="name" [selected]="name.toLowerCase() === customer().toLowerCase()">{{ name || '(no customer)' }}</option> }
+          </select></label>
+          <label class="customer-drawer-field">Against invoice<select class="form-select" name="cnInvoice" [disabled]="!customer()" (change)="chooseInvoice($any($event.target).value)">
+            <option value="" [selected]="!r">{{ pickHint() }}</option>
+            @for (x of invoices(); track x.invoiceNo) { <option [value]="x.invoiceNo" [selected]="x.invoiceNo === r?.invoiceNo">{{ x.invoiceNo }} · {{ date(x.invoiceDate) }} · {{ money(x.total) }}</option> }
+          </select></label>
+        </div>
+        @if (!customers().length) { <p class="cn-hint">There are no saved invoices to {{ debit ? 'add to' : 'credit' }} yet.</p> }
+      }
+      @if (r && figures(); as f) {
+        <div class="profile-drawer-grid">
+          <label class="customer-drawer-field">{{ Word() }} date<input class="form-control" type="date" name="cnDate" [class.is-invalid]="p?.field === 'date'" [value]="noteDate()" [attr.min]="r.invoiceDate || ''" (input)="chooseDate($any($event.target).value)"></label>
+          <label class="customer-drawer-field">Reason<select class="form-select" name="cnReason" (change)="chooseReason($any($event.target).value)">
+            @for (x of reasons(); track x[0]) { <option [value]="x[0]" [selected]="x[0] === reason()">{{ x[1] }}</option> }
+          </select></label>
+        </div>
+        @if (deadline(); as d) {
+          @if (d.late) {
+            <div id="cnDeadline" class="cn-deadline is-late" role="alert"><b>This credit note is dated after {{ d.last }}.</b> That is the last date for a credit note against an invoice of this financial year (section 34(2)). After it, the credit note cannot reduce your tax. You can still save it, but ask your accountant first.</div>
+          } @else {
+            <div id="cnDeadline" class="cn-deadline">Last date for a credit note against this invoice: <b>{{ d.last }}</b> (section 34(2)). A registered buyer must also reduce the credit they claimed.</div>
+          }
+        }
+        @if (askTax()) {
+          <div id="cnBuyer" class="cn-deadline">
+            <label class="customer-drawer-field mb-1">The buyer has no GSTIN. Was the GST on this note given back to the buyer (refunded, or taken off what they owe)?<select class="form-select" name="cnTaxReturned" [class.is-invalid]="p?.field === 'tax'" (change)="taxReturned.set($any($event.target).value)">
+              <option value="" [selected]="!taxReturned()">Choose…</option>
+              <option value="yes" [selected]="taxReturned() === 'yes'">Yes, given back</option>
+              <option value="no" [selected]="taxReturned() === 'no'">No, not given back</option>
+            </select></label>
+            @if (taxReturned() === 'no') { <div class="mt-1 text-danger-emphasis">If the GST was not given back, this note cannot reduce your tax (section 34(2)). Ask your accountant.</div> }
+            @else { <div class="mt-1">Keep proof, such as the refund record or a cash memo.</div> }
+          </div>
+        }
+        <div class="cn-lines-wrap">
+          <table class="table table-sm cn-lines">
+            <thead><tr>
+              <th>Item</th>
+              <th class="text-end">{{ mode() === 'return' ? 'Sold' : 'Billed' + (before() ? ' (' + before().trim() + ')' : '') }}</th>
+              <th class="text-end cn-col-input">{{ mode() === 'return' ? 'Qty returned' : (debit ? 'Add' : 'Credit') + (before() ? ' (' + before().trim() + ')' : '') }}</th>
+            </tr></thead>
+            <tbody>
+              @for (l of lines(); track l.i) {
+                @if (mode() === 'return') {
+                  <tr [class.is-done]="l.qtyLeft <= 0">
+                    <td><b>{{ l.name }}</b><div class="cn-sub">{{ money(l.unitValue) }} per {{ l.unit || 'unit' }}{{ before() }}{{ taxWord() ? ' · ' + taxWord() + ' ' + l.gst + '%' : '' }}</div></td>
+                    <td class="text-end">{{ quantity(l.sold) }} {{ l.unit }}@if (l.returnedQty) {<div class="cn-sub">{{ quantity(l.returnedQty) }} returned earlier</div>}</td>
+                    <td class="text-end"><input class="form-control form-control-sm cn-input" inputmode="decimal" autocomplete="off" [attr.data-cn-qty]="l.i" [attr.data-cn-field]="'qty-' + l.i" [class.is-invalid]="p?.field === 'qty-' + l.i" [value]="l.qtyText" (input)="typed($event, l.i, 'qty')" placeholder="0" [disabled]="l.qtyLeft <= 0" [attr.aria-label]="'Quantity returned: ' + l.name"><div class="cn-sub">max {{ quantity(l.qtyLeft) }}</div></td>
+                  </tr>
+                } @else {
+                  <tr [class.is-done]="!debit && l.valueLeft <= 0">
+                    <td><b>{{ l.name }}</b><div class="cn-sub">{{ taxWord() ? taxWord() + ' ' + l.gst + '%' : '' }}</div></td>
+                    <td class="text-end">{{ money(l.value) }}@if (!debit && l.creditedValue) {<div class="cn-sub">{{ money(l.creditedValue) }} credited earlier</div>}</td>
+                    <td class="text-end"><input class="form-control form-control-sm cn-input" inputmode="decimal" autocomplete="off" [attr.data-cn-amt]="l.i" [attr.data-cn-field]="'amount-' + l.i" [class.is-invalid]="p?.field === 'amount-' + l.i" [value]="l.amountText" (input)="typed($event, l.i, 'amount')" placeholder="0.00" [disabled]="!debit && l.valueLeft <= 0" [attr.aria-label]="'Amount to ' + (debit ? 'add' : 'credit') + before() + ': ' + l.name">@if (!debit) {<div class="cn-sub">max {{ money(l.valueLeft) }}</div>}</td>
+                  </tr>
+                }
+              }
+            </tbody>
+          </table>
+          @if (mode() === 'return') {
+            <label class="cn-check"><input type="checkbox" class="form-check-input" name="cnRestock" [checked]="restock()" (change)="restock.set($any($event.target).checked)">&ngsp;Put the returned items back in stock</label>
+          } @else if (taxWord() === 'GST') {
+            <p class="cn-hint">Enter the amount to {{ debit ? 'add to' : 'take off' }} each item, before GST. The GST on it is worked out at the item's rate.</p>
+          } @else {
+            <p class="cn-hint">Enter the amount to {{ debit ? 'add to' : 'take off' }} each item{{ before() }}.{{ taxWord() ? ' The ' + taxWord() + " on it is worked out at the item's rate." : '' }}</p>
+          }
+        </div>
+        <div id="cnSummary">
+          <div class="cn-summary">
+            <div class="cn-sum-card is-credit">
+              <div><span>Taxable value</span><b>{{ money(f.taxable) }}</b></div>
+              @if (taxWord()) { <div><span>{{ taxWord() }}</span><b>{{ money(f.tax) }}</b></div> }
+              <div class="is-total"><span>{{ Word() }} total</span><b>{{ money(f.total) }}</b></div>
+            </div>
+            <div class="cn-sum-card">
+              <div><span>Invoice total</span><b>{{ money(r.total) }}</b></div>
+              @if (f.already) { <div><span>Earlier credit notes</span><b>−{{ money(f.already) }}</b></div> }
+              @if (f.debitedBefore) { <div><span>Earlier debit notes</span><b>+{{ money(f.debitedBefore) }}</b></div> }
+              <div><span>Received</span><b>{{ money(f.paid) }}</b></div>
+              <div [class]="f.dueAfter > 0 ? 'is-due' : 'is-nil'"><span>Balance due after this</span><b>{{ f.dueAfter > 0 ? money(f.dueAfter) : 'Nil' }}</b></div>
+            </div>
+          </div>
+          @if (f.excess > 0) {
+            <div class="cn-excess">
+              <div class="cn-excess-head">The customer has paid <b>{{ money(f.excess) }}</b> more than the invoice is now worth.</div>
+              <label class="cn-radio"><input type="radio" name="cnExcess" value="credit" [checked]="excess() === 'credit'" (change)="excess.set('credit')">&ngsp;Keep it as the customer's credit <small>(use it to pay another invoice)</small></label>
+              <label class="cn-radio"><input type="radio" name="cnExcess" value="refund" [checked]="excess() === 'refund'" (change)="excess.set('refund')">&ngsp;Refund {{ money(f.excess) }} now</label>
+              @if (excess() === 'refund') {
+                <div class="profile-drawer-grid cn-refund-grid">
+                  <label class="customer-drawer-field">Refunded by<select class="form-select" name="cnRefundMode" (change)="refundMode.set($any($event.target).value)">
+                    @for (m of payChoices; track m[0]) { <option [value]="m[0]" [selected]="m[0] === refundMode()">{{ m[1] }}</option> }
+                  </select></label>
+                  <label class="customer-drawer-field">Reference no.<input class="form-control" name="cnRefundRef" maxlength="60" autocomplete="off" placeholder="Optional" [value]="refundRef()" (input)="refundRef.set($any($event.target).value)"></label>
+                </div>
+              }
+            </div>
+          }
+        </div>
+        <label class="customer-drawer-field cn-note">Note <small class="text-muted">(optional, printed on the {{ word() }})</small><input class="form-control" name="cnNote" maxlength="200" autocomplete="off" [value]="note()" (input)="note.set($any($event.target).value)"></label>
+        @if (p) { <div class="customer-drawer-error" id="creditNoteError" role="alert">{{ p.message }}</div> }
+      }
+    </div>
+    <footer class="customer-drawer-footer">
+      <button type="button" class="btn btn-outline-secondary" (click)="closed.emit()">Cancel</button>
+      <button type="submit" class="btn btn-primary" id="creditNoteSubmit" [disabled]="!r || busy()">{{ debit ? 'Save debit note' : 'Save credit note' }}</button>
+    </footer>
+  </form>
+</aside>

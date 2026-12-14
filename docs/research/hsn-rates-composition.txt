@@ -1,0 +1,190 @@
+GST RESEARCH REPORT FOR INVOICEGEN, as of 10 December 2026. No files were edited. I only read items A8, A9, A10, G1-G8, H1-H5 and L1(f), L1(j), L1(k).
+
+SUMMARY: WHERE THE APP IS WRONG OR PARTLY WRONG
+1. A10 / L1(f): The app asks for 4 digits of HSN on every GST item. Notification 78/2020 says a seller with turnover up to Rs 5 crore does not need the digits on invoices to unregistered buyers. The app is stricter than the law there. The 6-digit rule above Rs 5 crore is right.
+2. A8 / G4: The app cannot invoice jewellery and gold (3%), rough diamonds (0.25%) or cut diamonds (1.5%). Blocking 12% and 28% by invoice date alone is also too blunt, because the rate follows time of supply.
+3. G1 / G5: The rate chart in the app (dated 31 March 2026) is already out of date. Rate notifications changed goods rates on 1 May 2026 and 1 Nov 2026, and tobacco and pan masala changed on 1 Feb 2026.
+4. H2 / H3: A registered "No tax" or "own tax or fee" seller is left out of GSTR-1. That hides supplies that must be reported, at least exempt and nil-rated ones in table 8 and the HSN table 12. "My own tax or fee" for a GSTIN holder should be refused.
+5. H4: "CASH MEMO" or "BILL" is not an acceptable title for a registered seller. The law knows only "tax invoice", "bill of supply" and (for unregistered buyers only) "invoice-cum-bill of supply".
+(Also: the portal's HSN list page and its update frequency could not be checked, because the page does not load without JavaScript.)
+
+--------------------------------------------------
+A8. GST RATES THE APP ACCEPTS
+1. VERDICT: PARTLY WRONG.
+2. RULE NOW:
+- For supplies from 22 Sep 2025, the CGST rates in Notification 9/2025-CT(Rate) dated 17 Sep 2025 (it supersedes 1/2017) are 2.5%, 9% and 20% per half of CGST, so 5%, 18% and 40% in total. There is no 12% or 28% slab left in it, except the tobacco and pan masala schedule, which was 28% until 31 Jan 2026.
+- The special schedules are: gold, silver, platinum and jewellery (Chapter 71) 3%; rough or simply sawn diamonds and coloured stones 0.25%; other diamonds 1.5%. The state-tax mirror shows 1.5%, 0.125% and 0.75% as the state half, which doubles to 3%, 0.25% and 1.5%.
+- 0.1% total (0.05% CGST + 0.05% SGST, or 0.1% IGST) applies to goods supplied to a registered merchant exporter for export under Notifications 40/2017-CT(Rate) and 41/2017-IT(Rate), with conditions. I did not open the notification itself for this one.
+- The 12% and 28% slabs are gone from supplies made on or after 22 Sep 2025. The PIB FAQ says the rate follows time of supply (Section 14 CGST Act). An invoice dated after 22 Sep for a supply made or paid for before it may still carry the old rate.
+- From 1 Feb 2026, pan masala, cigarettes and similar tobacco goods moved to 40% (Notification 19/2025-CT(Rate); secondary source). Beedis are reported at 18%, from one source only.
+- Notification 01/2026-CT(Rate), 30 Apr 2026, effective 1 May 2026, moved some HSN 2202 beverages to 5% and others to 40%.
+- Nine rate notifications 2/2026 to 10/2026, effective 1 Nov 2026, changed few goods: retreaded tractor tyres 5%, psyllium seeds exempt, other retreaded tyres 18%.
+3. SOURCE: I opened the Maharashtra state-tax copy of Notification 9/2025 (mirror of the central rates): https://www.mahagst.gov.in/public/uploads/mvatservices/1770972247MGST%20Rate%20Noti.%209%20of%202025%20dt.17.09.2025%20(1).pdf . I also opened the PIB FAQ of 3 Sep 2025 (https://gstcouncil.gov.in/sites/default/files/2025-09/faq.pdf), https://taxguru.in/?p=1097734, https://lookuptax.com/tax-changes/india/cbic-notification-01-2026 and https://www.livelaw.in/amp/tax-cases/new-rsp-based-valuation-mechanism-40-gst-rate-on-pan-masala-cigarettes-cigars-tobacco-products-from-february-01-516688 . The last three are commentary. I did not open the central notification text.
+4. CONFIDENCE: HIGH for the 5/18/40 slabs and the 3, 0.25 and 1.5 schedules; MEDIUM for the tobacco and 2026 changes and for 0.1%.
+5. BETTER: Add a free "special rate" choice (3, 1.5, 0.25, 0.1, 40). Block 12% and 28% for new supplies dated on or after 22 Sep 2025, but allow an override with a typed reason, because the time-of-supply rule can allow the old rate.
+6. CA NEEDED: Yes. "How do we treat advances received before 22 Sep 2025 or goods supplied before it but invoiced after?"
+
+A9. CESS
+1. VERDICT: CORRECT for supplies made now. PARTLY WRONG only for invoices dated before the cut-off.
+2. RULE NOW:
+- Compensation cess was cut to nil for most goods from 22 Sep 2025 (Notification 2/2025-Compensation Cess (Rate), 17 Sep 2025).
+- The cess on pan masala and tobacco stayed until 31 Jan 2026. It became nil from 1 Feb 2026 (Notification 03/2025-Compensation Cess (Rate), per LiveLaw).
+- I found no goods still carrying compensation cess today.
+- Tobacco now pays extra central excise duty. Pan masala pays a separate Health Security se National Security Cess, charged on manufacturing capacity. Neither is shown on a seller's GST invoice. The Business Today article on this did not say whether any other goods keep cess.
+3. SOURCE: https://www.pib.gov.in/PressReleasePage.aspx?PRID=2163560 content via https://gstcouncil.gov.in/sites/default/files/2025-09/faq.pdf (FAQ 1: tobacco cess continues until the loan is repaid). The Feb 2026 change is from https://www.livelaw.in/amp/tax-cases/new-rsp-based-valuation-mechanism-40-gst-rate-on-pan-masala-cigarettes-cigars-tobacco-products-from-february-01-516688 and https://www.businesstoday.in/personal-finance/tax/story/tobacco-tax-regime-from-february-1-excise-duty-health-cess-replace-gst-compensation-levy-513811-2026-01-31 (commentary).
+4. CONFIDENCE: MEDIUM. I did not read the cess notification text.
+5. BETTER: No cess field is needed for new sales. Add one only if the app must correct returns for periods up to 31 Jan 2026 for tobacco or pan masala sellers.
+6. CA NEEDED: No, unless a client sells tobacco or pan masala or has old periods to amend.
+
+A10. HSN/SAC DIGITS ON THE INVOICE
+1. VERDICT: PARTLY WRONG. The app is stricter than the law for small sellers.
+2. RULE NOW: Notification 78/2020-CT dated 15 Oct 2020, in force from 1 Apr 2021, was made under the first proviso to Rule 46. It requires 4 digits if aggregate turnover in the preceding year is up to Rs 5 crore, and 6 digits if above. A proviso says a seller up to Rs 5 crore "may not mention" the digits on a tax invoice for supplies to unregistered persons. So up to Rs 5 crore, 4 digits are needed on B2B invoices only. Above Rs 5 crore, 6 digits are needed on all invoices. Rule 49 applies the Rule 46 provisos to bills of supply as well. I found no 2025-26 change to the invoice digits. For the return (table 12): up to Rs 5 crore means at least 4 digits, above means at least 6, and from the May 2025 tax period the code must be picked from a dropdown. The GSTN advisory says the B2C tab of table 12 is not mandatory and may be left empty. The portal FAQ says "minimum 4 digits under the B2B/B2C tabs". Those two portal texts do not fully agree.
+3. SOURCE: https://www.gstcouncil.gov.in/sites/default/files/2024-05/notfctn-78-central-tax-english-2020.pdf (read), https://tutorial.gst.gov.in/downloads/news/updated_advisory_hsn_table12_25042025.pdf (read), https://tutorial.gst.gov.in/userguide/returns/GSTR_1.htm (read) and https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/rules/cgst_rules/active/chapter6/rule46_v1.00.html .
+4. CONFIDENCE: HIGH for the invoice rule; MEDIUM for table 12 B2C (the portal texts differ).
+5. BETTER: For a seller up to Rs 5 crore, require 4 digits only when the buyer has a GSTIN, and make it optional (with a hint) for unregistered buyers. For a seller above Rs 5 crore, require 6 digits always. Keep the GSTR-1 check at the minimum for the tab.
+6. CA NEEDED: No.
+
+G1. RATE SUGGESTIONS FROM A CHART
+1. VERDICT: PARTLY WRONG. Suggesting is acceptable, but the chart in the app is stale.
+2. RULE NOW:
+- Only the Gazette notifications have legal force. The chart is a convenience copy.
+- The West Bengal compilation (a Central Tax (Rate) 9/2025 and 10/2025 compilation dated 16 Apr 2026) says: "for reference only. The original notifications may be referred for authenticity."
+- The CBIC rates page says only that the information is "purely as a measure of public facilitation" and shows it was last updated on 18 Nov 2026.
+- The app chart says "amended up to 31 March 2026". It misses 01/2026 (1 May 2026) and the 1 Nov 2026 changes.
+- The "other than ..." conditions matter. The user, not the app, must decide the facts.
+3. SOURCE: https://cbic-gst.gov.in/gst-goods-services-rates.html (opened). The "for reference only" wording is from the West Bengal PDF at comtax.wb.gov.in, which I saw in search results but did not open.
+4. CONFIDENCE: HIGH that the chart carries no legal force. MEDIUM on the exact disclaimer wording, because I did not open the West Bengal PDF.
+5. BETTER: Keep the suggestion but label it a suggestion and show the chart date. Update the chart (CBIC page dated 18 Nov 2026). Show the notification number beside each rate.
+6. CA NEEDED: No.
+
+G2. RATES THAT DEPEND ON TYPE OR PRICE
+1. VERDICT: CORRECT (user decides).
+2. RULE NOW:
+- Notification 9/2025 Explanation (a)(ii): "pre-packaged and labelled" means a retail commodity of not more than 25 kg or 25 litre that is "pre-packed" under Section 2(l) of the Legal Metrology Act 2009, where the package or its label must carry Legal Metrology declarations.
+- A "unit container" is also defined (Explanation (a)(i)).
+- Clothes, footwear and made-up textile goods are 5% if the sale value is not above Rs 2,500 per piece (per pair for footwear), and 18% above.
+- The facts decide the rate, so only the user can answer.
+3. SOURCE: the Maharashtra copy of Notification 9/2025 (URL in A8), read in full. This is the state-tax mirror of the central rates, not the central text itself.
+4. CONFIDENCE: HIGH.
+5. BETTER: Show the 25 kg/25 litre and "Legal Metrology declaration" conditions in plain words beside the choice.
+6. CA NEEDED: No.
+
+G3. GOODS THE CHART DOES NOT NAME (18%)
+1. VERDICT: CORRECT.
+2. RULE NOW: Notification 9/2025 has a residual entry in the 9% (18% total) schedule: "Goods which are not specified in Schedule I, III, IV, V, VI or VII". It is a rate default only. It does not cover goods that are exempt under Notification 10/2025.
+3. SOURCE: the Maharashtra copy of Notification 9/2025 (URL in A8). This is the state mirror of the central rates.
+4. CONFIDENCE: HIGH for the catch-all existing; MEDIUM for it matching the central text exactly.
+5. BETTER: Keep the default and mark it "unconfirmed, check". The risk is an exempt item that the catch-all would tax.
+6. CA NEEDED: No.
+
+G4. RATES NOT IN THE APP
+1. VERDICT: PARTLY WRONG. See A8.
+2. RULE NOW: The 3%, 0.25% and 1.5% rates are in force. They cover Chapter 71 goods, gold and silver jewellery, and rough and cut diamonds.
+3. SOURCE: as in A8.
+4. CONFIDENCE: HIGH.
+5. BETTER: As in A8.
+6. CA NEEDED: No.
+
+G5. KEEPING THE CHART UP TO DATE
+1. VERDICT: PARTLY WRONG. The chart is already behind.
+2. RULE NOW:
+- Notifications since the chart date: 30 Apr 2026 (effective 1 May 2026, corrigendum G.S.R. 339(E) of 6 May 2026), then 27 Oct 2026 (effective 1 Nov 2026).
+- The CBIC page itself is dated 18 Nov 2026.
+- Between 2017 and now, Council rate changes ran several times a year. That is a general observation, not a sourced figure.
+3. SOURCE: https://lookuptax.com/tax-changes/india/cbic-notification-01-2026 , https://taxguru.in/?p=1097734 (commentary), https://cbic-gst.gov.in/gst-goods-services-rates.html .
+4. CONFIDENCE: MEDIUM.
+5. BETTER: Show "chart dated ..." next to every suggestion, and warn when the date is older than about 60 days.
+6. CA NEEDED: No.
+
+G6. DIRECTORY OF CODES
+1. VERDICT: UNCLEAR.
+2. RULE NOW:
+- GSTN says the Search HSN page offers the "entire list of HSN Codes along with their technical descriptions" as an Excel download.
+- GSTR-1 table 12 has a separate "Download HSN Codes List" button giving "the updated list of HSN & SAC codes".
+- The table 12 dropdown uses the "HSN master". No document states that the Excel list and the master are the same file.
+- HSN data coming from e-invoices is not checked against the HSN database.
+- How often the list is updated: NOT FOUND. The Search HSN page (https://services.gst.gov.in/services/searchhsnsac) loads only by JavaScript and showed no date.
+3. SOURCE: https://tutorial.gst.gov.in/downloads/news/advisory_on_search_hsn_code_functionality_final.pdf , https://tutorial.gst.gov.in/downloads/news/updated_advisory_hsn_table12_25042025.pdf , https://tutorial.gst.gov.in/userguide/returns/GSTR_1.htm (all read).
+4. CONFIDENCE: LOW.
+5. BETTER: Say "checked against the list downloaded on 7 Dec 2026; the portal may differ". Treat a mismatch as a warning, not a blocking error. Re-download the list from time to time.
+6. CA NEEDED: No.
+
+G7. SERVICES
+1. VERDICT: CORRECT. Not a legal requirement.
+2. RULE NOW: Service rates are in the services rate notification (Notification 11/2017-CT(Rate), amended in Sept 2025 and again by 07/2026 effective 1 Nov 2026). I did not read their texts.
+3. SOURCE: NOT FOUND as primary text. Commentary only: https://taxguru.in/?p=1097734 .
+4. CONFIDENCE: LOW.
+5. BETTER: Leave the rate to the user, with a note.
+6. CA NEEDED: No.
+
+G8. EVERYDAY NAMES
+1. VERDICT: UNCLEAR. I did not test the app's name list.
+2. RULE NOW: GSTN's own Search HSN tool maps trade names using e-invoice declarations. GSTN says it is "not legally binding".
+3. SOURCE: https://tutorial.gst.gov.in/downloads/news/advisory_on_search_hsn_code_functionality_final.pdf (read).
+4. CONFIDENCE: HIGH for the disclaimer.
+5. BETTER: Keep the user confirming. Show "suggestion, not legal advice".
+6. CA NEEDED: No.
+
+H1. COMPOSITION SELLER
+1. VERDICT: CORRECT.
+2. RULE NOW:
+- Section 10(1): the limit is Rs 1.5 crore in the preceding year (Notification 14/2019-CT, 7 Mar 2019). It is Rs 75 lakh in Arunachal Pradesh, Manipur, Meghalaya, Mizoram, Nagaland, Sikkim, Tripura and Uttarakhand.
+- Section 10(2A): service providers who cannot use 10(1) may opt up to Rs 50 lakh. A goods supplier may supply services up to the higher of 10% of turnover or Rs 5 lakh.
+- Rates (Rule 7): manufacturers 1% total (0.5% CGST + 0.5% SGST); restaurants (Schedule II para 6(b)) 5%; other suppliers/traders 1%; Section 10(2A) service providers 6% (3% + 3%).
+- Barred: Section 10(2)(c) bars any inter-state outward supply of goods or services (services added from 1 Jan 2021). Also barred are casual and non-resident taxable persons, and people supplying services through an e-commerce operator that must collect tax at source (goods through such an operator are allowed since 1 Oct 2023). Also barred are suppliers of goods not liable to tax (alcohol) and manufacturers of ice cream, pan masala and tobacco. All GSTINs of one PAN must opt together.
+- Rule 5(1)(f): the bill of supply must say "composition taxable person, not eligible to collect tax on supplies" at the top. Rule 5(1)(g): "composition taxable person" must be on notices and signboards.
+- CMP-08 is due on the 18th after each quarter. GSTR-4 is due 30 June after the year for FY 2024-25 onwards (Notification 12/2024-CT). Rule 62(5) (a person leaving the scheme) was also changed to June by Notification 05/2026-CT dated 26 Oct 2026, effective 1 Nov 2026.
+3. SOURCE: https://www.cggst.com/uploads/document/1752317902-section-10.pdf (Chhattisgarh GST department's copy of the Act), https://www.gstcouncil.gov.in/sites/default/files/2024-05/notfctn-14-central-tax-english-2019.pdf , https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/rules/cgst_rules/active/chapter2/rule7_v1.00.html , https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/rules/cgst_rules/active/chapter8/rule62_v1.00.html , https://cbic-gst.gov.in/pdf/01012020-CGST-Rules-2017-Part-A-Rules.pdf (CBIC's January 2020 Rules, for Rule 5) and https://www.caclubindia.com/articles/composition-scheme-under-gst-legal-framework-eligibility-rates-and-compliance-for-fy-202627-55901.asp (commentary).
+4. CONFIDENCE: HIGH. The notified-manufacturer list was only partly read; ice cream, pan masala and tobacco are in 14/2019, and the commentary article says aerated water and fly ash bricks were added later.
+5. BETTER: Keep the block. Add a signboard reminder. If the signboard words are needed on printed documents, put them in the footer only as a note.
+6. CA NEEDED: No.
+
+H2. "NO TAX" SELLER WITH A GSTIN
+1. VERDICT: PARTLY WRONG.
+2. RULE NOW:
+- Section 31(3)(c): a registered person supplying exempt goods or services, or paying tax under Section 10, issues a bill of supply instead of a tax invoice. A bill may be skipped below Rs 200.
+- Rule 49 lists the particulars: supplier name, address and GSTIN; a serial number of up to 16 characters, unique per financial year; date; recipient name and address, plus GSTIN or UIN if registered; HSN; description; value after discount; signature.
+- Exempt and nil-rated supplies by a registered person are still reported in GSTR-1 table 8. The GSTN advisory counts table 8 in the table 12 value checks.
+- Rule 46A (invoice-cum-bill of supply) is allowed only for a sale of taxable and exempt goods to an unregistered buyer. A mixed sale to a registered buyer needs a separate tax invoice and bill of supply.
+3. SOURCE: https://www.cggst.com/uploads/document/1753688395-section-31.pdf (Section 31), https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/rules/cgst_rules/active/chapter6/rule49_v1.00.html , https://cbic-gst.gov.in/pdf/01012020-CGST-Rules-2017-Part-A-Rules.pdf (Rule 46A) and https://tutorial.gst.gov.in/downloads/news/updated_advisory_hsn_table12_25042025.pdf . The table 8 point comes from that advisory plus my reading of the GSTR-1 layout; I did not open the GSTR-1 instructions.
+4. CONFIDENCE: HIGH on the bill of supply; MEDIUM on the GSTR-1 reporting.
+5. BETTER: Include these sales in GSTR-1 table 8, table 12 and the documents list. Block "No tax" for a GSTIN holder who also sells taxable goods.
+6. CA NEEDED: Yes. "Should a bill of supply series be shown as its own row in GSTR-1 table 13?"
+
+H3. "MY OWN TAX OR FEE" SELLER
+1. VERDICT: WRONG for anyone who has a GSTIN.
+2. RULE NOW: A registered person supplying taxable goods must issue a tax invoice (Section 31(1)), and one supplying exempt goods a bill of supply with GSTIN (Section 31(3)(c), Rule 49). A fee named by the user does not remove that duty. A seller without a GSTIN is outside the GST invoice rules, but must not collect GST.
+3. SOURCE: https://www.cggst.com/uploads/document/1753688395-section-31.pdf .
+4. CONFIDENCE: HIGH.
+5. BETTER: Refuse this tax type when a GSTIN is entered. For unregistered sellers keep it, but never print "GST".
+6. CA NEEDED: No.
+
+H4. BILL TITLE
+1. VERDICT: WRONG for a registered seller. OK for a seller with no GSTIN.
+2. RULE NOW: The Act and Rules name only "tax invoice", "bill of supply" and "invoice-cum-bill of supply". I searched the text of the CGST Act (2021 update) and the CGST Rules (2020) and found no "cash memo" in either. Other documents can be deemed a tax invoice only for categories the Government notifies (Section 31(2) proviso, e.g. some services). Title wording itself is not spelled out in Rule 46 or 49, so the risk is about calling a taxable sale something that is not a tax invoice.
+3. SOURCE: https://cbic-gst.gov.in/pdf/CGST-Act-Updated-31082021.pdf and https://cbic-gst.gov.in/pdf/01012020-CGST-Rules-2017-Part-A-Rules.pdf (both downloaded and searched).
+4. CONFIDENCE: MEDIUM. The searched versions are 2021 and 2020; later amendments were not checked.
+5. BETTER: For a seller with a GSTIN, force the title to "TAX INVOICE" or "BILL OF SUPPLY". Allow "CASH MEMO" or "BILL" only for sellers with no GSTIN.
+6. CA NEEDED: No.
+
+H5. COMPOSITION LIMITS
+1. VERDICT: PARTLY WRONG. The app can ignore the rate, but not the limits.
+2. RULE NOW: The limits are in H1 (Rs 1.5 crore, Rs 75 lakh in 8 states, Rs 50 lakh under 10(2A)), tested on the preceding year. Section 10(3): the option lapses from the day turnover crosses the limit during the year. A tax invoice must then be issued from that day.
+3. SOURCE: https://www.cggst.com/uploads/document/1752317902-section-10.pdf , https://www.gstcouncil.gov.in/sites/default/files/2024-05/notfctn-14-central-tax-english-2019.pdf .
+4. CONFIDENCE: HIGH.
+5. BETTER: Add a warning on the composition seller's page when the year's sales approach the limit; the rate is not needed.
+6. CA NEEDED: No.
+
+L1(f). HSN DIGITS ON INVOICES BY TURNOVER
+Answered in A10. Up to Rs 5 crore: 4 digits, not needed on invoices to unregistered buyers. Above Rs 5 crore: 6 digits on all invoices. Source: Notification 78/2020-CT. Confidence: HIGH. No 2026 change found.
+
+L1(j). UNIT CODES (CRATE, BUNCH, SET, PACKET)
+1. VERDICT: PARTLY CORRECT. The app's crate = OTH is right; "packet = PAC" is right.
+2. RULE NOW: The list has 43 codes in the source I read. There is no crate code (OTH is the fallback). BUN is Bunches and PAC is Packs. SET is Sets. CTN is Cartons. BDL is Bundles. BKL is Buckles. BAG, BOX, BTL, CAN, DOZ, DRM, KGS, NOS, PCS, PRS and ROL also exist. Sources note OTH is not accepted for services.
+3. SOURCE: commentary only: https://www.mastersindia.co/blog/uqc-unit-quantity-code-in-gst/ . I did not find the official GSTN list. Quicko's list shows a different reading of BKL. The app's own GSTR1_UQC mapping already uses BUN for bunch and OTH for crate.
+4. CONFIDENCE: MEDIUM. The Masters India list omits LTR, which the app uses, so treat the list as incomplete.
+5. BETTER: Check the offline tool's own UQC dropdown. Show a warning, not an error, for OTH.
+6. CA NEEDED: No.
+
+L1(k). IS THE PORTAL'S HSN MASTER THE SAME AS THE DOWNLOADABLE DIRECTORY
+Answered in G6. UNCLEAR. GSTN calls both an "updated" or "entire" list but never says they are the same file. Update frequency: NOT FOUND. Confidence: LOW.

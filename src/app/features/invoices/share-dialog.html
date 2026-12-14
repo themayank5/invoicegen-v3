@@ -1,0 +1,21 @@
+<div class="modal-backdrop fade show no-print"></div>
+<div class="modal fade show d-block no-print" id="shareInvoiceModal" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="shareInvoiceTitle" (click)="$event.target === $event.currentTarget && closed.emit()">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="shareInvoiceTitle">Share {{ word() }} {{ record().invoiceNo }}</h5>
+        <button type="button" class="btn-close" aria-label="Close" (click)="closed.emit()"></button>
+      </div>
+      <div class="modal-body">
+        <p class="share-image-help">Copy the invoice as a picture, then paste it into the WhatsApp chat (or any app) with Ctrl+V.</p>
+        @if (loading()) { <div class="share-image-loading" id="shareImageLoading"><span class="spinner-border spinner-border-sm" aria-hidden="true"></span>&ngsp;Preparing the invoice picture…</div> }
+        <div class="share-image-frame">@if (url()) { <img id="shareImagePreview" alt="Invoice picture" [src]="url()" /> }</div>
+        @if (status().text) { <div class="share-image-status" [class]="status().type" id="shareImageStatus" role="status">{{ status().text }}</div> }
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" (click)="closed.emit()">Close</button>
+        <button type="button" class="btn btn-primary" id="btnShareCopyImage" [disabled]="!url()" (click)="copy()">{{ copied() ? 'Copied ✓' : 'Copy as image' }}</button>
+      </div>
+    </div>
+  </div>
+</div>

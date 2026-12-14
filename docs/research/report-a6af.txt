@@ -1,0 +1,161 @@
+GST RESEARCH REPORT FOR INVOICEGEN, as of 10 Dec 2026. No files edited or written.
+
+SUMMARY (where the app is WRONG or PARTLY WRONG)
+1. A2 and A3 are WRONG. Rule 46(a) and 46(d) make the supplier's GSTIN, and a registered buyer's GSTIN, compulsory on a tax invoice. The "hide GSTIN" options should go for GST sellers and registered buyers.
+2. A1 is PARTLY WRONG. The reverse-charge "Yes/No" line (Rule 46(p)) is missing. The delivery address, state name and code for unregistered buyers, and the HSN clause are also needed.
+3. A6 is PARTLY WRONG. Defaulting to the ship-to state is wrong in a bill-to/ship-to deal. IGST Act s.10(1)(b) makes the bill-to party's state the place of supply. Ship-to wins only when it is the same recipient.
+4. A7 and A16 are PARTLY WRONG. The invoice must say "UTGST" for Chandigarh, Ladakh, Lakshadweep, Andaman & Nicobar and Dadra & NH and Daman & Diu. Service invoices need only 2 copies (Original for Recipient, Duplicate for Supplier).
+5. News: s.15(3)(b) was replaced from 1 Nov 2026 (post-sale discounts), which affects A11. A18 is PARTLY WRONG: the e-invoice test is "any year since 2017-18", and the 30-day limit applies only from Rs 10 crore. The Rs 50,000 "or more" rule in A4 is CORRECT.
+
+Source note: taxinformation.cbic.gov.in rule and section pages were opened for Rules 46, 46A, 47, 48, 49, 50, 51 and CGST s.15 and s.31 (HIGH). The page text came back through a summariser, so the exact lettering of Rule 46 clauses should be checked against the page. Some CBIC URLs were rejected, as noted below.
+
+A1 Rule 46 fields. VERDICT: PARTLY WRONG.
+RULE: Rule 46 CGST Rules, clauses (a) to (s). They cover:
+- supplier name, address and GSTIN;
+- a consecutive serial number of up to 16 characters, unique for the financial year;
+- date;
+- recipient name, address and GSTIN/UIN if registered;
+- name, address, delivery address and state name and code for an unregistered buyer (see A4);
+- HSN/SAC (digits set by notification);
+- description, quantity and unit, total value, taxable value after discount, rate and amount of each tax (central, State, integrated, UT, cess);
+- place of supply (with state if inter-state), and delivery address if different;
+- (p) "whether tax is payable on reverse charge basis";
+- signature (not needed for e-invoices);
+- QR code and IRN for e-invoices.
+Amount in words, bank details and terms are NOT required.
+SOURCE: https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/rules/cgst_rules/active/chapter6/rule46_v1.00.html
+CONFIDENCE: HIGH.
+BETTER: Print "Reverse charge: Yes/No" on every tax invoice. Add delivery address, state and state code, and a place-of-supply line.
+CA NEEDED: No.
+
+A2 Supplier GSTIN hidden. VERDICT: WRONG.
+RULE: Rule 46(a) makes the supplier's GSTIN mandatory. I found no option to omit it. Rule 49 (bill of supply) also needs the supplier's GSTIN.
+SOURCE: same Rule 46 page, and https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/rules/cgst_rules/active/chapter6/rule49_v1.00.html
+CONFIDENCE: HIGH.
+BETTER: Remove the option for sellers who have a GSTIN, on tax invoices and bills of supply. It is harmless only for unregistered sellers, who have none.
+CA NEEDED: No.
+
+A3 Customer GSTIN hidden. VERDICT: WRONG.
+RULE: Rule 46(d) requires the recipient's GSTIN or UIN "if registered". Rule 49(d) says the same for a bill of supply. No omission is allowed.
+SOURCE: same Rule 46 and Rule 49 pages.
+CONFIDENCE: HIGH.
+BETTER: Force it on whenever the customer record has a GSTIN, and remove the toggle.
+CA NEEDED: No.
+
+A4 Rs 50,000 buyer details. VERDICT: CORRECT.
+RULE: Rule 46(e) applies to an unregistered recipient where "the value of the taxable supply is fifty thousand rupees or more". The invoice must then show name, address, delivery address, and state name and code. Under Rule 46(f), below Rs 50,000 these details are needed only if the recipient asks. Online money gaming, e-commerce services and online information services to unregistered buyers must always show the recipient's state. The e-way bill limit is a separate rule, "more than Rs 50,000" (Rule 138). I did not open that one, so confirm it under F1.
+SOURCE: Rule 46 page above (the rule text is mirrored at https://cbic-gst.gov.in/gst-invoice-rules.html).
+CONFIDENCE: HIGH.
+BETTER: Also collect delivery address and state name and code at the Rs 50,000 mark.
+CA NEEDED: Yes. Does "value of the taxable supply" include the tax? Common practice uses the invoice total, which is the safer reading.
+
+A5 Tax invoice vs bill of supply. VERDICT: PARTLY WRONG.
+RULE: Under s.31(3)(c), a supplier of exempt goods or services, or a composition person, issues a bill of supply "instead of a tax invoice". Rule 46A (inserted by Notif 45/2017-CT, proviso added by 26/2022-CT) allows a single "invoice-cum-bill of supply" when a registered person supplies taxable and exempt goods or services to an UNREGISTERED person. That document must carry the Rule 46 and Rule 49 particulars. For a registered buyer, issue a separate tax invoice and bill of supply. Under s.31 no invoice is needed below Rs 200 on prescribed conditions.
+SOURCE: https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/rules/cgst_rules/active/chapter6/rule46a_v1.00.html and https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/acts/2017_CGST_act/active/chapter7/section31_v1.00.html
+CONFIDENCE: HIGH.
+BETTER: If every line is exempt or nil-rated, the title should be "Bill of Supply". For a mixed bill to an unregistered buyer, use "Invoice-cum-Bill of Supply". For a registered buyer, split into two documents.
+CA NEEDED: Yes. Is a 0%-taxed line (as opposed to an exempt line) ever a "taxable" supply that needs a tax invoice? Exports and zero-rated supplies are separate.
+
+A6 Place of supply for goods. VERDICT: PARTLY WRONG (the suggested default).
+RULE: IGST s.10(1)(a): where goods move, the place of supply is where the movement ends, for delivery to the recipient. IGST s.10(1)(b): where the supplier delivers to "any other person on the direction of a third person", the third person (the bill-to party) is deemed to have received the goods. The place of supply is that third person's principal place of business, so bill-to state, not ship-to. For services, s.12 IGST (recipient's location, or supplier's if the recipient's address is not on record) applies. I did not open s.12.
+SOURCE: only secondary and flyer text was found for s.10, not the Act itself. The CBIC URL was rejected. Examples: https://www.gstcouncil.gov.in/sites/default/files/e-version-gst-flyers/51_GST_Flyer_Chapter21.pdf and https://www.avalara.com/blog/en/apac/2017/06/gst-place-supply-complexities-transaction-involves-3-parties.html
+CONFIDENCE: MEDIUM.
+BETTER: Ask "Is the ship-to party a different person who receives on the buyer's direction?" If yes, use the bill-to state. If ship-to is the same buyer's own branch, use the ship-to state. Show both addresses on the invoice.
+CA NEEDED: Yes, to confirm the wording and the services default.
+
+A7 UTGST. VERDICT: PARTLY WRONG.
+RULE: Rule 46(l) wants each tax shown as central, State, integrated, Union territory tax or cess. The UTGST Act covers UTs without a legislature: Andaman and Nicobar, Lakshadweep, Dadra and Nagar Haveli and Daman and Diu, Chandigarh, and Ladakh. Intra-UT sales there carry CGST + UTGST. Delhi, Puducherry and J&K have legislatures, so SGST applies there. Sources conflict on J&K after 2019.
+SOURCE: https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/acts/2017_ut_gst_act/documents/Union_Territory_Goods_And_Services_Tax_Act,_2017_27-March-2020.html (was not read in full); the rest from commentary and India Code snippets.
+CONFIDENCE: MEDIUM (LOW for J&K).
+BETTER: Print "UTGST" in place of "SGST" for a seller whose state code is 04, 07-excluded, 26, 25-merged, 31, 35 or Ladakh. Look up the exact codes from the state-code table before coding.
+CA NEEDED: Yes, only to confirm J&K.
+
+A11 Discounts. VERDICT: CORRECT, with a change from 1 Nov 2026.
+RULE: s.15(3)(a): a discount given before or at the time of supply is excluded from value if "duly recorded in the invoice". s.15(3)(b) was substituted from 1 Nov 2026 (Finance Act 2026 s.153, Notif 03/2026-CT dated 26 Oct 2026). A post-supply discount is now excluded from value if the supplier issues a credit note under s.34 and the recipient reverses the ITC attributable to it. Per commentary, the earlier need for a prior agreement tied to specific invoices has been dropped. s.34(1) was amended to allow the credit note. The CBIC page confirms the substitution, but my read of the exact wording was unclear.
+SOURCE: https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/acts/2017_CGST_act/active/chapter4/section15_v1.00.html and commentary https://www.lkslaw.com/insights/updates/indirect-tax-update/cgst-act-2017-amendments-by-sections-153-to-155-of-the-finance-act-2026-effective-from-1-november-2026
+CONFIDENCE: HIGH for the 15(3)(a) point, MEDIUM for the new 15(3)(b) wording.
+BETTER: The credit-note route is right. Add a line: "buyer must reverse the credit".
+CA NEEDED: No.
+
+A12 Prices including GST. VERDICT: CORRECT.
+RULE: No rule fixes line-level or invoice-level rounding. Value is the transaction value excluding tax, and back-calculation by dividing by (1 + rate) is standard practice. s.170 rounding applies to amounts payable and refunds, not to line items. I found no official text on this.
+SOURCE: NOT FOUND (no primary source).
+CONFIDENCE: LOW.
+BETTER: Keep per-line rounding to paise, so that printed tax = taxable value x rate. Printing the base price is fine.
+CA NEEDED: No.
+
+A13 Round-off. VERDICT: CORRECT.
+RULE: Nothing in Rule 46 forbids a separate round-off line. s.170 CGST: tax, interest, penalty and refunds payable are rounded to the nearest rupee (50 paise or more goes up), each component separately. The invoice value in GSTR-1 should include the round-off, as in the app. This GSTR-1 point is from practice, not from a primary source.
+SOURCE: commentary only, e.g. https://lawgist.in/central-goods-and-services-tax-act-2017/170 (CBIC page not retrieved).
+CONFIDENCE: MEDIUM.
+BETTER: Keep tax lines un-rounded on the invoice and round only the final total.
+CA NEEDED: No.
+
+A14 Invoice numbers. VERDICT: CORRECT.
+RULE: Rule 46(b): "a consecutive serial number not exceeding sixteen characters, in one or multiple series", using letters, numbers, hyphen and slash, unique for a financial year. Multiple series are allowed (for example per branch or per document type). "Consecutive" means no gaps by design. The rule does not itself penalise a gap, but gaps should be explained. INV/26-27/ plus 6 digits is exactly 16 characters.
+SOURCE: Rule 46 page above (the "multiple series" wording was seen via search excerpt).
+CONFIDENCE: HIGH.
+BETTER: Keep a log reason for any cancelled number. Warn at 99999 invoices.
+CA NEEDED: No.
+
+A15 Invoice date. VERDICT: PARTLY WRONG (nothing is enforced).
+RULE: Rule 47: a services invoice is due within 30 days of the supply (45 days for insurers, banks and financial institutions including NBFCs). s.31(1): for goods, issue before or at removal if goods move, otherwise at delivery. s.31 also has special timing for continuous supplies and goods on approval (earlier of supply or six months). No rule names a future-date limit, but the date drives the tax period and time of supply.
+SOURCE: https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/rules/cgst_rules/active/chapter6/rule47_v1.00.html and the s.31 page above.
+CONFIDENCE: HIGH.
+BETTER: Warn on a future date, and for a service invoice dated more than 30 days before today.
+CA NEEDED: No.
+
+A16 Copies and labels. VERDICT: PARTLY WRONG.
+RULE: Rule 48(1): goods invoices in triplicate (Original for Recipient, Duplicate for Transporter, Triplicate for Supplier). Rule 48(2): services in duplicate (Original for Recipient, Duplicate for Supplier). Rule 48(6): e-invoices are exempt from the copy rules.
+SOURCE: https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/rules/cgst_rules/active/chapter6/rule48_v1.00.html
+CONFIDENCE: HIGH.
+BETTER: For service-only invoices offer 2 copies, with the second labelled "Duplicate for Supplier".
+CA NEEDED: Yes. Which labels apply to a mixed goods-and-services invoice?
+
+A17 Unregistered and no-tax sellers. VERDICT: PARTLY WRONG (not researched in depth).
+RULE: Rule 49 requires the supplier's GSTIN and HSN on a bill of supply for a registered supplier. This points to H3 being WRONG for a seller who holds a GSTIN. The composition wording "composition taxable person, not eligible to collect tax on supplies" is from memory (composition rules) and I did not open it.
+SOURCE: Rule 49 page above.
+CONFIDENCE: LOW for the H3 point.
+BETTER: Refuse "own tax or fee" for sellers with a GSTIN.
+CA NEEDED: Yes, see H3.
+
+A18 E-invoicing notice. VERDICT: PARTLY WRONG (see L1(g)).
+RULE: The test is aggregate turnover above Rs 5 crore in ANY year since 2017-18, not only last year. Rs 5 crore exactly is not "above". See L1(g) for the 30-day limit.
+SOURCE: see L1(g).
+CONFIDENCE: MEDIUM.
+BETTER: Reword the tick to "turnover above Rs 5 crore in any year from 2017-18 up to last year".
+CA NEEDED: No.
+
+A19 Amount in words. VERDICT: CORRECT.
+RULE: Rule 46 does not list amount in words. It is optional and harmless.
+SOURCE: Rule 46 page above.
+CONFIDENCE: HIGH.
+BETTER: Keep it.
+CA NEEDED: No.
+
+A20 Advances and refund vouchers. VERDICT: PARTLY WRONG (a gap, not an error).
+RULE: s.31(3)(d): on receiving an advance, the supplier must issue a receipt voucher. Rule 50 fixes the contents:
+- supplier name, address and GSTIN;
+- a serial number of up to 16 characters, unique for the year;
+- date;
+- recipient;
+- description;
+- advance amount;
+- rate and tax amount;
+- place of supply if inter-state;
+- the reverse-charge Yes/No line;
+- signature.
+If the rate is unknown, charge 18%. If the supply type is unknown, treat it as inter-state. s.31(3)(e) and Rule 51: if no supply follows, the supplier may issue a refund voucher quoting the receipt voucher number and date. From memory (not opened), Notif 66/2017-CT exempts tax on advances for goods, so the tax effect falls mainly on services.
+SOURCE: https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/rules/cgst_rules/active/chapter6/rule50_v1.00.html and rule51_v1.00.html (same path).
+CONFIDENCE: HIGH for the Rule 50 and 51 text. LOW for the goods point.
+BETTER: Add a receipt voucher (RV/26-27/001 series) and a refund voucher. Prioritise by how often clients take advances for services.
+CA NEEDED: Yes. Is an advance receipt voucher needed for goods advances after Notif 66/2017?
+
+L1(g) E-invoice limit and reporting time for 2026-27. VERDICT: CORRECT as far as the Rs 5 crore figure; the reporting time is not shown.
+RULE: Rule 48(4) leaves the classes of persons to notification. Notif 13/2020-CT, as amended by 10/2023-CT (10 May 2023, effective 1 Aug 2023), covers aggregate turnover above Rs 5 crore in any preceding financial year from 2017-18. I found no 2026 notification lowering it. The Rs 2 crore proposal is not implemented.
+Time limit: from 1 Apr 2025, taxpayers with turnover of Rs 10 crore and above cannot report invoices, credit notes or debit notes older than 30 days (GSTN advisory dated 5 Nov 2024). The portal rejects them. There is no such limit for Rs 5 to 10 crore.
+Also, per TaxGuru only: Notif 04/2026-CT (26 Oct 2026) extends e-invoicing from 1 Jan 2027 to reverse-charge self-invoices and imports of services. The turnover limit is unchanged.
+SOURCE: https://einvoice6.gst.gov.in/content/revised-time-limit-for-e-invoice-reporting-for-businesses-with-aato-of-%E2%82%B910-crores-above/ (GSTN-authorised IRP page, opened). The 10/2023 text was seen via https://gstcouncil.gov.in/node/4365 and https://egazette.gov.in/WriteReadData/2023/245793.pdf (search listing only, not opened). Notif 04/2026: https://taxguru.in/goods-and-service-tax/invoice-reverse-charge-invoices-import-services-1-january-2027.html (secondary).
+CONFIDENCE: HIGH for the 30-day rule at Rs 10 crore, MEDIUM for the Rs 5 crore notification, LOW for Notif 04/2026.
+BETTER: Add to the notice: "report within 30 days of the invoice date if turnover is Rs 10 crore or more".
+CA NEEDED: No.

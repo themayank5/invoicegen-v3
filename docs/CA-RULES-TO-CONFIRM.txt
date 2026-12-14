@@ -1,0 +1,806 @@
+INVOICEGEN: GST RULES TO CONFIRM WITH A CHARTERED ACCOUNTANT
+============================================================
+Prepared 9 December 2026 (version 1). Keep this file with the app's feature list (docs/FEATURES.md).
+
+WHY THIS FILE EXISTS
+Every rule below is either a rule the app ALREADY applies, a rule the app is ABOUT to apply (GSTR-3B), or a thing the
+app does NOT do. None of them has been reviewed by a chartered accountant yet. They were taken from published sources
+(the GST portal, CBIC notifications, and commentary), and where sources disagreed this file says so. A wrong rule in a
+GST app can cost a user a penalty, interest or a rejected return, so nothing here should reach real users until it has
+been answered.
+
+HOW TO USE IT
+- Go through it with your CA. For each item write OK, WRONG or CHANGE on the "CA answer" line, with the date.
+- Priority: [HIGH] = a wrong answer could mean tax, interest, a penalty or a rejected return.
+             [MED]  = a wrong answer could mean a wrong figure, a confusing screen or a notice.
+             [LOW]  = wording, convenience, or something the CA may simply accept.
+- "What the app does" is written from the app's behaviour on 9 December 2026 (see docs/FEATURES.md).
+- Please also keep the app's own wording in mind: the app says "the app helps; it is not a filing system" and shows an
+  "estimate, confirm with your CA" note on GSTR-3B. Is that wording enough?
+
+CONTENTS
+  A. Tax invoices and bills                    (items A1 to A20)
+  B. Credit notes, debit notes, cancelling      (items B1 to B8)
+  C. GSTR-1                                     (items C1 to C20)
+  D. GSTR-3B: built now (tables 3.1 and 3.2)    (items D1 to D8)
+  E. GSTR-3B: not built yet (credit, payment)   (items E1 to E14)
+  F. E-way bill                                 (items F1 to F7)
+  G. HSN codes and GST rates                    (items G1 to G8)
+  H. Composition, no-tax and own-fee sellers    (items H1 to H5)
+  I. Purchases, expenses, credit and reports    (items I1 to I7)
+  J. Records, privacy, security, terms of use   (items J1 to J9)
+  K. Things the app does not do at all          (item K1)
+  L. Things the developer could NOT verify      (item L1)
+
+
+============================================================
+A. TAX INVOICES AND BILLS
+============================================================
+
+A1 [HIGH] Required details on a tax invoice (Rule 46)
+  What the app does: prints supplier name, address, GSTIN, invoice number and date, customer name, address and GSTIN,
+  place of supply, item description, HSN/SAC, quantity, unit, rate, discount, taxable value, tax rate and amount
+  (CGST + SGST or IGST), total, amount in words, signature, bank details and terms.
+  Ask the CA: is anything missing from the list the law requires? One known gap: the line "whether tax is payable on
+  reverse charge: Yes/No" is NOT printed. Should every tax invoice print it?
+  CA answer: ______________________________________________
+
+A2 [HIGH] Supplier GSTIN can be hidden
+  What the app does: a tick box "Show my GSTIN on invoices" (per seller profile) lets a GST seller leave the GSTIN off
+  the printed invoice, the customer statement and the supplier documents.
+  Ask the CA: a tax invoice must carry the supplier's GSTIN. Should the app remove this option for GST sellers? (The
+  developer's view: yes, remove or limit it.)
+  CA answer: ______________________________________________
+
+A3 [HIGH] Customer GSTIN can be hidden
+  What the app does: a "Show GSTIN" tick (default on) leaves the customer's GSTIN off the printed invoice for that
+  customer. The GSTIN stays in the data, so GSTR-1 is unchanged. A short note warns that a registered buyer needs it.
+  Ask the CA: for a sale to a registered buyer the GSTIN must be on the invoice. Should the app force it on whenever
+  the customer has a GSTIN?
+  CA answer: ______________________________________________
+
+A4 [HIGH] Buyer details on sales to unregistered customers
+  What the app does: refuses to save a GST tax invoice without the customer's name and billing address when the
+  customer has a GSTIN, or when the total is Rs 50,000 or MORE to a customer without a GSTIN.
+  Ask the CA: is the limit "Rs 50,000 or more" or "more than Rs 50,000"? What exactly is required for such a sale (name,
+  address, delivery address, state and state code)? Note the e-way bill limit in the app is "more than Rs 50,000" while
+  this one is "or more". Are both right?
+  CA answer: ______________________________________________
+
+A5 [HIGH] Tax invoice versus bill of supply
+  What the app does: a "GST" seller always gets a tax invoice, even for lines taxed at 0%. A "No tax" seller gets a plain
+  bill or bill of supply.
+  Ask the CA: a registered person who sells only exempt or nil-rated goods must issue a bill of supply; a mixed sale needs
+  an "invoice-cum-bill of supply". Should the app change the title and layout when every line on an invoice is 0%? And
+  when only some lines are?
+  CA answer: ______________________________________________
+
+A6 [HIGH] Place of supply (decides CGST + SGST versus IGST)
+  What the app does: the user (or the customer's record) sets the place of supply; the seller's state and the place of
+  supply decide the tax: same state = CGST + SGST, different state = IGST.
+  Ask the CA: for goods, the place of supply is where delivery ends. If the billing address is in one state and the
+  ship-to address in another, which state should the app default to? For services, what is the default? Should the app
+  default to the ship-to state when it differs from the bill-to state?
+  CA answer: ______________________________________________
+
+A7 [MED] Union territories (UTGST)
+  What the app does: shows "CGST + SGST" or "IGST". The GSTR-1 files call the second column "State/UT Tax".
+  Ask the CA: for a seller in a union territory without a legislature (for example Chandigarh, Ladakh), the tax is CGST +
+  UTGST, not SGST. Does the invoice need to say UTGST? How about Delhi, Puducherry and Jammu & Kashmir?
+  CA answer: ______________________________________________
+
+A8 [HIGH] GST rates the app accepts
+  What the app does: new items can use 0%, 5%, 18% and 40% (the rates after the 22 September 2025 changes). Old items
+  and old invoices may still carry 12% and 28%. The rates 3% (gold, silver), 0.25% (rough diamonds), 1.5% (cut diamonds,
+  jewellery), and any special rate or cess cannot be chosen.
+  Ask the CA: (1) Is it a problem that a jeweller, a diamond trader or a tobacco / pan masala seller cannot invoice
+  correctly in the app? (2) Should the app block 12% and 28% on any invoice dated on or after 22 September 2025? (3) Which
+  other rates must be supported (0.1%, 1%, 6%, 7.5%...)?
+  CA answer: ______________________________________________
+
+A9 [HIGH] Cess
+  What the app does: the GSTR-1 files leave the Cess column blank. The invoice has no cess line.
+  Ask the CA: which clients will sell goods that carry cess? Is a cess field required before the app goes live?
+  CA answer: ______________________________________________
+
+A10 [MED] HSN/SAC digits on the invoice
+  What the app does: asks for at least 4 digits on every GST item, or 6 if the seller says last year's turnover was over
+  Rs 5 crore. Services use a 99xxxx code.
+  Ask the CA: what do the notifications require on the INVOICE (not the return) by turnover and by B2B / B2C? Is 4 digits
+  on every item stricter than the law (so it may annoy small sellers) or correct? Do sellers up to a certain turnover
+  need no HSN on B2C invoices at all? This question is still open from the first review.
+  CA answer: ______________________________________________
+
+A11 [HIGH] Discounts
+  What the app does: a discount before GST lowers the taxable value; a rupee discount can be "before GST" or "on final
+  amount" (the app works out the smaller discount before GST); the discount is shared across the GST slabs in proportion
+  to taxable value. A discount given after the sale is made through a credit note.
+  Ask the CA: (1) Section 15(3) says a discount reduces the value only if it was agreed before or at the time of supply
+  and is shown on the invoice. Does the app's "discount before GST" meet this? (2) For a discount given later, is a credit
+  note with GST adjustment right, and does the buyer's credit need to be reversed?
+  CA answer: ______________________________________________
+
+A12 [MED] Prices that include GST
+  What the app does: a "GST included in rate" mode divides the amount by (1 + rate) to get the taxable value.
+  Ask the CA: is rounding at line level or invoice level acceptable? Any issue with printing the base price?
+  CA answer: ______________________________________________
+
+A13 [MED] Round-off
+  What the app does: an optional "Round off total" to the nearest rupee, shown as a separate amount.
+  Ask the CA: is rounding of the invoice total allowed, and how should the round-off appear in GSTR-1 (the invoice value
+  includes it)?
+  CA answer: ______________________________________________
+
+A14 [MED] Invoice numbers
+  What the app does: one series per financial year, INV/26-27/001, restarting each April; the number box is read-only; at
+  most 16 characters, only letters, numbers, / and -; the number is never reused; credit notes use CN/..., debit notes DN/...,
+  quotations QTN/....
+  Ask the CA: is a single series for all invoices acceptable, or are separate series needed for a seller with more than
+  one place of business or one kind of document? Must the series be consecutive with no gaps? What does the CA want done
+  with a gap?
+  CA answer: ______________________________________________
+
+A15 [MED] Invoice date
+  What the app does: uses the computer's date; the user can change it.
+  Ask the CA: should the app block a date in the future, or a date older than a set number of days? What is the time
+  limit for issuing a tax invoice for goods and for services?
+  CA answer: ______________________________________________
+
+A16 [LOW] Copies and labels
+  What the app does: "Original for Recipient", "Duplicate for Transporter", "Triplicate for Supplier", 1 to 3 copies.
+  Ask the CA: for services an invoice needs only the original and the duplicate. Should the app change the labels for
+  service-only invoices?
+  CA answer: ______________________________________________
+
+A17 [MED] Pre-GST-registered / unregistered sellers
+  What the app does: a "No tax" seller without a GSTIN can print a plain bill. A "My own tax or fee" seller can name a tax
+  (for example Mandi fee).
+  Ask the CA: see section H, item H3.
+  CA answer: ______________________________________________
+
+A18 [MED] E-invoicing notice
+  What the app does: when the user says last year's turnover was above Rs 5 crore, a yellow notice says invoices to
+  registered businesses must be reported to the government e-invoice portal for an IRN and that the app cannot do it.
+  Ask the CA: confirm the turnover limit, the test (any year since 2017-18), and the time limit to report an invoice, for
+  the year 2026-27. Is the wording correct and enough?
+  CA answer: ______________________________________________
+
+A19 [LOW] Amount in words
+  What the app does: Indian style (crore, lakh, thousand), rupees and paise.
+  Ask the CA: nothing special, but is it required for every invoice?
+  CA answer: ______________________________________________
+
+A20 [MED] Advance receipts and refund vouchers
+  What the app does: nothing. There is no receipt voucher for an advance and no refund voucher.
+  Ask the CA: how common is a customer paying in advance among the clients? Is a receipt voucher needed before launch?
+  CA answer: ______________________________________________
+
+
+============================================================
+B. CREDIT NOTES, DEBIT NOTES, CANCELLING
+============================================================
+
+B1 [HIGH] Time limit for a credit note (Section 34)
+  What the app does: lets the user make a credit note against any saved invoice, with no time limit.
+  Ask the CA: a credit note must be declared by a date (the 30 November after the financial year or the date of the
+  annual return, whichever is earlier) to reduce the tax. Should the app warn, or block, after that date? What does it
+  say about the buyer's credit?
+  CA answer: ______________________________________________
+
+B2 [HIGH] Credit note to a customer without a GSTIN
+  What the app does: reduces the tax in GSTR-1 (the B2C Small total is netted for such notes) with no extra condition.
+  Ask the CA: the tax can be reduced only if the tax was not passed on to the buyer (unjust enrichment, Section 34(2)).
+  Is it enough to record the reason? What should the app say to the user?
+  CA answer: ______________________________________________
+
+B3 [HIGH] Cancelling an invoice
+  What the app does: a saved numbered invoice is never deleted. "Cancel" keeps the number, marks it CANCELLED, puts items
+  back into stock and leaves it out of sales and GST. The cancel screen says: if the invoice was already sent to the
+  customer or reported in GSTR-1, issue a credit note instead.
+  Ask the CA: (1) is that the right guidance? (2) Up to when may an invoice be cancelled (same month, before filing)? (3)
+  Should the app refuse a cancel after the customer has paid or after a stated number of days?
+  CA answer: ______________________________________________
+
+B4 [HIGH] Correcting a mistake after filing
+  What the app does: when a month is marked "filed", the invoice is locked and the message says to make a credit or debit
+  note dated in an open month instead.
+  Ask the CA: for a wrong customer GSTIN, a wrong place of supply, a wrong HSN or a wrong invoice value, the correct way is
+  usually an AMENDMENT in the next return (tables 9A and others), not a credit note. The app does not support amendments.
+  What should the message say? Is the credit-note advice wrong for these cases?
+  CA answer: ______________________________________________
+
+B5 [MED] "I have filed this month" lock
+  What the app does: the user ticks it; the app cannot check the portal. Documents dated in that month are locked against
+  cancelling, restoring, changing or dating a note in it.
+  Ask the CA: acceptable? What if the user ticks it by mistake or forgets to tick it?
+  CA answer: ______________________________________________
+
+B6 [MED] Debit notes
+  What the app does: a debit note adds to a saved invoice (money only), is added to sales and GST, goes to GSTR-1 table 9B
+  with note type D, and has its own tab.
+  Ask the CA: time of supply and the period a debit note belongs to (note date or original invoice date)? Any rule on
+  debit notes raised for goods not billed?
+  CA answer: ______________________________________________
+
+B7 [MED] Missing numbers in a series
+  What the app does: a gap in the numbers is counted as "cancelled" in GSTR-1 table 13, with a warning.
+  Ask the CA: is it right to report an unexplained gap as cancelled? What does the CA want done with a gap?
+  CA answer: ______________________________________________
+
+B8 [MED] Notes in a later month than the invoice
+  What the app does: a credit note is reported in the month of the note date.
+  Ask the CA: confirm. Also confirm that a note to an invoice of the previous financial year is reported in the current
+  return.
+  CA answer: ______________________________________________
+
+
+============================================================
+C. GSTR-1
+============================================================
+
+C1 [HIGH] The app does not file; it prepares CSV files and an Excel file
+  What the app does: makes CSV files in the layout of the GST Offline Tool (release 3.2.4) and one Excel file for the
+  accountant. It does not write the portal's JSON file; the offline tool does that.
+  Ask the CA: please try the CSV files in the offline tool on your own computer and make the JSON file. (On the
+  developer's test computer the tool accepted every file but did not write a JSON file at all, even as administrator.)
+  Please also upload one generated file to the portal's "prepare offline" step with a real GSTIN and tell the developer
+  what the portal says.
+  CA answer: ______________________________________________
+
+C2 [HIGH] Which month a document belongs to
+  What the app does: invoices by invoice date; credit and debit notes by note date; drafts and quotations are left out.
+  Ask the CA: confirm. What about an invoice dated in one month but issued late?
+  CA answer: ______________________________________________
+
+C3 [MED] Filing frequency and due dates
+  What the app does: monthly or quarterly (QRMP); shows "usually due" the 11th of the next month for monthly and the 13th
+  after the quarter for quarterly. Quarterly is allowed only if last year's turnover was up to Rs 5 crore.
+  Ask the CA: are these the due dates in force for 2026-27? Who may choose QRMP and how (the choice is made on the
+  portal)? The app does not prepare the IFF (the invoice furnishing facility for the first two months).
+  CA answer: ______________________________________________
+
+C4 [HIGH] B2B (table 4)
+  What the app does: lists invoices to customers with a GSTIN, one row per invoice per rate; reverse charge is always "N";
+  the type is always "Regular B2B" (no SEZ, deemed export or reverse charge sale).
+  Ask the CA: is that acceptable for the clients? Which of the other types will clients need?
+  CA answer: ______________________________________________
+
+C5 [HIGH] B2C Large (table 5)
+  What the app does: an invoice to a customer without a GSTIN, to another state, with an invoice value MORE than Rs 1 lakh
+  (Rs 2.5 lakh for invoices dated before 1 August 2024), goes in table 5; everything else without a GSTIN goes in table 7.
+  Ask the CA: confirm the limit, the date, "more than" (not "or more"), and whether the invoice value includes tax.
+  CA answer: ______________________________________________
+
+C6 [HIGH] B2C Small (table 7)
+  What the app does: sums sales to customers without a GSTIN by state and rate, net of credit notes and plus debit notes
+  that belong to such sales.
+  Ask the CA: confirm that credit notes to these buyers are netted here and not listed in table 9B.
+  CA answer: ______________________________________________
+
+C7 [HIGH] Nil-rated, exempt and non-GST (table 8)
+  What the app does: every item sold at 0% must be marked by the user as nil-rated, exempt or non-GST once. The marks are
+  remembered for the business. The totals are split four ways: inter-state or intra-state, to registered or unregistered.
+  Ask the CA: how should typical goods be classified (loose rice, packed rice, unbranded atta, salt, notebooks, fresh
+  vegetables, milk, medicines)? Which classification is right for goods that are exempt only when they are not
+  pre-packed and labelled? The app asks the user; is that acceptable or should it suggest an answer?
+  CA answer: ______________________________________________
+
+C8 [MED] Credit and debit notes (table 9B)
+  What the app does: notes to registered customers go in the registered table; notes to unregistered customers go in the
+  "unregistered" table only when the original was a large inter-state invoice; all others are netted in table 7.
+  Ask the CA: confirm.
+  CA answer: ______________________________________________
+
+C9 [HIGH] HSN summary (table 12)
+  What the app does: one table for sales to registered customers and one for the others; one row per code, unit and rate;
+  the description is cut at 30 characters; credit notes subtract and debit notes add; services use unit NA.
+  Ask the CA: is the split into two tables right for the clients? Is a description of 30 characters fine? What should the
+  user do when the total for a code is below zero (the app stops and asks the accountant)?
+  CA answer: ______________________________________________
+
+C10 [HIGH] HSN code must be in the government's list (checked since 10 December 2026)
+  What the app does: the GSTR-1 page flags an HSN or SAC code that is not in the official list the app holds (downloaded
+  from the portal on 7 December 2026) as an error and suggests the nearest real codes. It matched exactly the two codes the
+  government offline tool refused (110310 and 853950).
+  Ask the CA: does the portal check the same list, and is an 8-digit code accepted when the item was entered with 6? How
+  often does the list change? What should happen to invoices already saved with a wrong code (the app says: cancel and
+  make the invoice again, or ask the accountant)? Is that right?
+  CA answer: ______________________________________________
+
+C11 [MED] Units of quantity
+  What the app does: maps units to the GST unit codes (Nos = NOS, Kg = KGS, Packet = PAC, Dozen = DOZ, crate = OTH...). A
+  unit with no code is shown as OTH with a warning.
+  Ask the CA: confirm the mapping. Is OTH acceptable?
+  CA answer: ______________________________________________
+
+C12 [MED] Documents issued (table 13)
+  What the app does: lists each number series from first to last, with cancelled and missing numbers; drafts and
+  quotations are left out.
+  Ask the CA: are credit notes and debit notes in separate rows? What about a delivery challan (not built)?
+  CA answer: ______________________________________________
+
+C13 [MED] Tables the app does not prepare
+  What the app does: nothing for exports, SEZ sales, supplies through online marketplaces (tables 14 and 15), advances
+  (table 11), and amendments to earlier returns (tables 9A, 9C, 10). The page says so.
+  Ask the CA: which of these will the first clients need?
+  CA answer: ______________________________________________
+
+C14 [LOW] Rounding in the files
+  What the app does: each row (invoice and rate) is rounded to paise. The sum of rows can differ from an unrounded total by
+  a paisa (November test data: 10,448.20 in the files, 10,448.19 unrounded).
+  Ask the CA: acceptable?
+  CA answer: ______________________________________________
+
+C15 [MED] Place of supply codes
+  What the app does: uses the GST state codes and the names the offline tool lists; code 97 is "Other Territory".
+  Ask the CA: nothing expected; confirm for union territories (for example the merged Dadra and Nagar Haveli and Daman and
+  Diu).
+  CA answer: ______________________________________________
+
+C16 [MED] "Turnover above Rs 5 crore" tick
+  What the app does: sets 6-digit HSN and monthly filing and shows the e-invoice notice.
+  Ask the CA: confirm the test (turnover in the preceding financial year, aggregate across all GSTINs of one PAN?). The app
+  asks about one business only.
+  CA answer: ______________________________________________
+
+C17 [MED] More than one GSTIN
+  What the app does: a business with more than one GSTIN picks one on the page; each return is made for one GSTIN.
+  Ask the CA: confirm. Is a stock transfer between two GSTINs of the same person (a supply under Section 25) handled? The
+  app has no such document.
+  CA answer: ______________________________________________
+
+C18 [MED] GSTR-1A
+  What the app does: nothing.
+  Ask the CA: since corrections to some tables now go through GSTR-1A, does the app need it?
+  CA answer: ______________________________________________
+
+C19 [LOW] Late fee and interest on GSTR-1
+  What the app does: nothing.
+  Ask the CA: confirm that the app should not state any amount.
+  CA answer: ______________________________________________
+
+C20 [MED] Nil return
+  What the app does: shows "No saved invoices or credit notes in this month" and nothing else.
+  Ask the CA: should the page say a nil return still has to be filed?
+  CA answer: ______________________________________________
+
+
+============================================================
+D. GSTR-3B: BUILT NOW (tables 3.1 and 3.2 only)
+============================================================
+What was built: a tab "GSTR-3B" beside GSTR-1. It is a CHECK SHEET. On the portal, GSTR-3B is filled in from the filed
+GSTR-1 (tables 3.1(a), (b), (c), (e), 3.1.1 and 3.2) and from GSTR-2B (3.1(d) and table 4). The tab works out what the
+user's invoices say for 3.1 and 3.2 and lets the user type the portal's figure to see the difference. It does not file,
+send or change anything. It was tested against the government offline tool's own accepted files.
+
+D1 [HIGH] 3.1(a) Outward taxable supplies
+  What the app does: sales taxed at more than 0%, to registered and unregistered buyers, less credit notes and plus debit
+  notes, added up from the same rounded rows as GSTR-1 (taxable value, IGST, CGST, SGST). Cess is not shown.
+  Ask the CA: confirm that this is how 3.1(a) is made on the portal (all taxable outward supplies, including B2C, net of
+  notes). Confirm the treatment of notes dated in a later month than the invoice.
+  CA answer: ______________________________________________
+
+D2 [HIGH] 3.1(c) Nil-rated and exempt, 3.1(e) Non-GST
+  What the app does: 3.1(c) = nil-rated + exempt; 3.1(e) = non-GST; each is the taxable value only; from the same marks
+  as GSTR-1 table 8. Sales at 0% that are not marked are shown separately and left out.
+  Ask the CA: confirm the mapping. Does 3.1(c) also contain anything else?
+  CA answer: ______________________________________________
+
+D3 [HIGH] 3.2 Inter-state sales to unregistered buyers
+  What the app does: lists taxable value and IGST by place of supply for inter-state sales to buyers without a GSTIN
+  (large and small), with credit notes. It cannot show supplies to composition taxpayers or UIN holders (it cannot tell
+  them apart).
+  Ask the CA: (1) Confirm that small B2C inter-state sales are included. (2) The portal made 3.2 non-editable from a
+  tax period in 2025 and corrections go through GSTR-1A. Sources differ on the first period (April 2025, July 2025 or
+  November 2025). What is correct? (3) How should the user report composition and UIN supplies?
+  CA answer: ______________________________________________
+
+D4 [HIGH] The portal figure is the one that counts
+  What the app does: shows its own figure next to a box for the portal's figure and the difference. It never tells the
+  user to file its numbers.
+  Ask the CA: is this the right approach, now that the portal fills most of GSTR-3B and locks the liability?
+  CA answer: ______________________________________________
+
+D5 [MED] Self-check inside the page
+  What the app does: checks that the 3.1 totals equal the GSTR-1 totals to within Rs 1 (rounding). If not, the page says
+  "do not rely on this page".
+  Ask the CA: is Rs 1 an acceptable tolerance?
+  CA answer: ______________________________________________
+
+D6 [MED] GSTR-1 first
+  What the app does: if GSTR-1 for the month has errors, the 3B tab says to fix them first.
+  Ask the CA: confirm that GSTR-1 must be filed before GSTR-3B is filed (the portal builds 3.1 from it).
+  CA answer: ______________________________________________
+
+D7 [MED] Quarterly (QRMP) filers
+  What the app does: shows the quarter's figures and a note that tax for the first two months is paid with challan PMT-06;
+  it does not work out those payments.
+  Ask the CA: is the note right? Is the 35% fixed-sum method or the self-assessment method used by the clients?
+  CA answer: ______________________________________________
+
+D8 [HIGH] Wording on the page and in the Excel file
+  What the app does: "A check sheet, not your return... It is an estimate: confirm it with your chartered accountant.
+  Nothing is filed or sent from here." The Excel file has a "Read me" sheet with the same words and says the rules were
+  last checked on 9 December 2026 and have not been reviewed by a chartered accountant.
+  Ask the CA: is the wording enough? (This line will change once you have reviewed it.)
+  CA answer: ______________________________________________
+
+
+============================================================
+E. GSTR-3B: NOT BUILT YET (credit side, tax to pay)
+============================================================
+Nothing below is built. Please answer these BEFORE the developer starts the credit side. The sources the developer found
+disagree or are commentary, so each item says what he understood.
+
+E1 [HIGH] Which credit rules should the tab CHECK and which should it only MENTION?
+  Ask the CA for a short list of the rules to check automatically (for example a purchase bill from a supplier with no
+  GSTIN) and the rules the app should only mention in a note.
+  CA answer: ______________________________________________
+
+E2 [HIGH] Credit only from GSTR-2B (Rule 36(4))
+  Understood: credit may be taken only for invoices that appear in the buyer's GSTR-2B. The portal fills table 4(A) from
+  GSTR-2B.
+  Ask the CA: the app has purchase bills typed by the user. How should the tab treat a bill not in GSTR-2B? Do we need to
+  import the GSTR-2B file the user downloads and match it with the purchase bills?
+  CA answer: ______________________________________________
+
+E3 [HIGH] Time limit to claim credit (Section 16(4))
+  Understood (NOT verified from a source): the credit for an invoice must be claimed by a date linked to the 30 November
+  (or the annual return) after the end of the financial year of the invoice.
+  Ask the CA: the exact date for 2026-27 and how it should show in the app (a warning on old purchase bills?).
+  CA answer: ______________________________________________
+
+E4 [HIGH] 180 days unpaid supplier (Rule 37)
+  Understood: if the supplier is not paid within 180 days of the invoice date, the credit must be reversed, and interest at
+  18% a year applies from the date the credit was taken; it is reported in the month after the 180 days end; the credit
+  can be taken back when the supplier is paid.
+  Ask the CA: confirm each point and the table in which it is shown (4(B)(2), then reclaimed in 4(A)(5) or 4(D)).
+  CA answer: ______________________________________________
+
+E5 [HIGH] Credit on both taxable and exempt sales (Rules 42 and 43)
+  Understood: a seller who makes both taxable and exempt or nil-rated sales must reverse part of the credit on common
+  inputs by a formula. The test business in the app (a grocery trader) sells both.
+  Ask the CA: how should the app calculate or flag this (table 4(B)(1))? Is it enough to show a note?
+  CA answer: ______________________________________________
+
+E6 [HIGH] Blocked credit (Section 17(5))
+  What the app does today: any GST on a purchase bill or expense that carries the supplier's GSTIN counts as credit. The
+  Reports page calls it "GST Credit (ITC)" and the Purchase Bills page "GST paid (ITC)".
+  Ask the CA: credit is blocked for items such as motor vehicles (with exceptions), food and beverages, club fees, personal
+  use, and works contracts for immovable property. Should the app ask the user to mark such bills, and should the label
+  change to "GST on purchases (claimable only if conditions are met)"?
+  CA answer: ______________________________________________
+
+E7 [HIGH] Supplier did not file (Rule 37A)
+  Understood: credit may be reversed if the supplier has not filed or paid.
+  Ask the CA: is this to be checked or mentioned? The app cannot see the supplier's returns.
+  CA answer: ______________________________________________
+
+E8 [MED] Reverse charge
+  What the app does: nothing. There is no reverse charge field on invoices, purchases or expenses.
+  Ask the CA: which purchases are common among the clients (transport, legal, purchases from unregistered sellers in
+  some cases)? Tables 3.1(d) and 4(A)(3) depend on this.
+  CA answer: ______________________________________________
+
+E9 [HIGH] Using credit to pay tax (table 6.1 and 6.2)
+  Understood: IGST credit is used first against IGST, then CGST, then SGST; CGST credit cannot pay SGST and the reverse.
+  The "GST to pay" report does not follow this order today.
+  Ask the CA: confirm the order and how the tab should show tax payable in cash.
+  CA answer: ______________________________________________
+
+E10 [HIGH] Interest on late payment (Section 50)
+  Understood: 18% a year on unpaid tax, from the due date to the payment date, counted for each day. Sources do not agree
+  on whether it applies to the gross tax or only to the part paid in cash.
+  Ask the CA: the correct base and rate. Should the app only mention interest, not compute it? (The developer proposes:
+  mention only.)
+  CA answer: ______________________________________________
+
+E11 [HIGH] Late fee (Section 47)
+  Understood: a daily fee for late filing, lower for a nil return, with different caps by turnover. The amounts and caps
+  differ between the sources the developer read, so no amount is shown or stored anywhere.
+  Ask the CA: the amounts and caps now in force, and whether the app should mention them at all.
+  CA answer: ______________________________________________
+
+E12 [MED] Cash payment restriction (Rule 86B)
+  Understood (NOT verified from a source): a business with a large monthly taxable turnover must pay a part of its tax in
+  cash even if it has credit.
+  Ask the CA: the turnover limit and the percentage now in force, and whether to mention it.
+  CA answer: ______________________________________________
+
+E13 [MED] Hard-locked liability
+  Understood: since the tax period of July 2025 the liability that the portal fills in cannot be reduced in GSTR-3B. If
+  GSTR-1 was wrong, the correction goes through GSTR-1A.
+  Ask the CA: confirm, and tell the user how to react when the app's figure is lower than the portal's.
+  CA answer: ______________________________________________
+
+E14 [MED] Invoice Management System (IMS)
+  Understood: buyers accept or reject supplier invoices on the portal and this feeds GSTR-2B.
+  Ask the CA: does the app need to tell sellers anything about it?
+  CA answer: ______________________________________________
+
+
+============================================================
+F. E-WAY BILL
+============================================================
+What the app does: it cannot make an e-way bill (that is done on the government portal). It shows a notice, keeps the
+details and the 12-digit number, prints the number on the invoice, lists invoices in an E-way Bills tab, and writes the
+portal's bulk-upload file (EWB attributes, version 1.1.1026). Nothing has been uploaded to the portal.
+
+F1 [HIGH] Limit
+  What the app does: "may need an e-way bill" when a saved GST invoice with goods is MORE than Rs 50,000 (a setting the
+  user can change). Based on one invoice only.
+  Ask the CA: confirm "more than Rs 50,000" and that the value is the invoice total including tax. Several invoices in one
+  vehicle can add up to more than the limit even when each is below it: the app only says so in a note under "Below the
+  limit". Is that note enough?
+  CA answer: ______________________________________________
+
+F2 [HIGH] State limits and exemptions
+  What the app does: a single limit for all states; no list of exempt goods.
+  Ask the CA: which states set a different limit for movement inside the state? Should the app hold a list of exempt
+  goods and movements so the notice does not show for them?
+  CA answer: ______________________________________________
+
+F3 [MED] HSN on the e-way file
+  What the app does: warns when an HSN is not 4 or 8 digits (the portal's sheet says 4 or 8); offers to send the first
+  4 digits of a 6-digit code.
+  Ask the CA: what does the portal accept now?
+  CA answer: ______________________________________________
+
+F4 [MED] The file for the portal
+  What the app does: for an invoice with all details it writes the JSON file for "Generate Bulk".
+  Ask the CA: please upload one file for a real invoice (or a test one) and tell the developer what the portal says.
+  CA answer: ______________________________________________
+
+F5 [LOW] Validity and consolidated bills
+  What the app does: nothing about validity, vehicle changes or consolidated e-way bills.
+  Ask the CA: needed before launch?
+  CA answer: ______________________________________________
+
+F6 [MED] Goods without an invoice
+  What the app does: nothing (a delivery challan, a stock transfer and goods for job work are not covered).
+  Ask the CA: how common are these among the clients?
+  CA answer: ______________________________________________
+
+F7 [LOW] Notice only
+  What the app does: the notice text says "may need" and "check your state's limit".
+  Ask the CA: wording fine?
+  CA answer: ______________________________________________
+
+
+============================================================
+G. HSN CODES AND GST RATES (the suggestion box in Item Details)
+============================================================
+
+G1 [HIGH] Rate suggestions come from a reference chart
+  What the app does: the HSN/SAC box suggests codes from the government portal's directory and a GST rate from the
+  consolidated rate chart of goods (effective 22 September 2025, amended up to 31 March 2026; CBIC notifications 9/2025
+  and 10/2025 (Central Tax (Rate))). The chart says it is for reference only. The user always confirms. Rates are matched
+  to a code by the chart's headings.
+  Ask the CA: is it acceptable to suggest a rate at all? The matching does not read conditions such as "other than ...".
+  Should the app only suggest the code and leave the rate to the user?
+  CA answer: ______________________________________________
+
+G2 [HIGH] Rates that depend on the type or price
+  What the app does: shows each row of the chart and the condition in words (for example loose and packed rice, clothes
+  up to or above Rs 2,500) and sets the rate only when the user picks a row.
+  Ask the CA: is the reading of "pre-packaged and labelled" and of the price slabs right? Who decides, the app or the
+  user?
+  CA answer: ______________________________________________
+
+G3 [HIGH] Goods the chart does not name
+  What the app does: sets 18% (the chart's catch-all) and marks the row with *.
+  Ask the CA: is defaulting to 18% safe? Should the app refuse to set any rate for such goods?
+  CA answer: ______________________________________________
+
+G4 [HIGH] Rates not in the app
+  What the app does: 3%, 0.25% and 1.5% cannot be chosen; the app says so and changes nothing.
+  Ask the CA: see item A8.
+  CA answer: ______________________________________________
+
+G5 [MED] Keeping the chart up to date
+  What the app does: the chart is stored in the app (dated 31 March 2026). A new chart means a new version of the app.
+  Ask the CA: how often do the rates change in practice? Is a date on the screen enough, or must users be warned when
+  the chart is old?
+  CA answer: ______________________________________________
+
+G6 [MED] The directory of codes
+  What the app does: holds the portal's HSN and SAC directory downloaded on 7 December 2026 (21,933 goods codes, 681
+  service codes) and checks codes against it in GSTR-1.
+  Ask the CA: is the directory in the Excel download the same as the master used by the portal and the offline tool? How
+  often is it updated?
+  CA answer: ______________________________________________
+
+G7 [MED] Services
+  What the app does: lists SAC codes but gives no rate for services.
+  Ask the CA: is a service rate suggestion needed before launch?
+  CA answer: ______________________________________________
+
+G8 [LOW] Everyday names
+  What the app does: a list of about 120 groups of everyday names (laptop, shoes, ghee) points to a heading.
+  Ask the CA: any name that points to the wrong heading? (The rate always comes from the chart, never from the names.)
+  CA answer: ______________________________________________
+
+
+============================================================
+H. COMPOSITION, NO-TAX AND OWN-FEE SELLERS
+============================================================
+
+H1 [HIGH] Composition seller
+  What the app does: a bill of supply with "Composition taxable person, not eligible to collect tax on supplies" printed
+  above the items; no tax anywhere; the GSTIN is required; a sale whose place of supply is another state is blocked; the
+  seller is left out of GSTR-1; the GST Return page says CMP-08 and GSTR-4 apply (not prepared by the app).
+  Ask the CA: is blocking an inter-state sale right for every composition seller, including service providers? Is the
+  wording right?
+  CA answer: ______________________________________________
+
+H2 [HIGH] "No tax" seller with a GSTIN
+  What the app does: prints a bill or bill of supply (the user chooses the title) with the GSTIN, HSN/SAC and the customer's
+  GSTIN, and leaves the sale out of the GST reports and GSTR-1.
+  Ask the CA: is this correct for a registered seller whose goods are all exempt? What if the seller is registered and
+  also sells taxable goods?
+  CA answer: ______________________________________________
+
+H3 [HIGH] "My own tax or fee" seller
+  What the app does: lets a seller name any levy (for example Mandi fee), print a bill without HSN/SAC or GSTIN, and leaves
+  the sale out of the GST reports and GSTR-1.
+  Ask the CA: this could hide taxable sales from GSTR-1. Should the app refuse this tax type for a seller who has a GSTIN?
+  CA answer: ______________________________________________
+
+H4 [MED] Bill title
+  What the app does: for the last two tax types the title is the user's choice (BILL, CASH MEMO, BILL OF SUPPLY...).
+  Ask the CA: is "CASH MEMO" acceptable for a registered seller?
+  CA answer: ______________________________________________
+
+H5 [LOW] Composition limits
+  What the app does: nothing about the turnover limits or the rate.
+  Ask the CA: not needed?
+  CA answer: ______________________________________________
+
+
+============================================================
+I. PURCHASES, EXPENSES, CREDIT AND REPORTS
+============================================================
+
+I1 [HIGH] "GST to pay" report
+  What the app does: GST collected on sales (after credit notes) less GST credit on purchase bills (less debit notes) and
+  on expenses, by month; a minus figure is "credit carried forward"; bills from suppliers without a GSTIN are shown as
+  GST that cannot be claimed.
+  Ask the CA: is calling it "GST to pay" safe? It does not apply the order of using credit, blocked credit, reversals, or
+  reverse charge. Should it be renamed "rough estimate"?
+  CA answer: ______________________________________________
+
+I2 [HIGH] Credit on expenses
+  What the app does: an expense with a GST bill and the supplier's GSTIN counts all of the GST as credit.
+  Ask the CA: see item E6.
+  CA answer: ______________________________________________
+
+I3 [MED] Supplier GSTIN
+  What the app does: checks the format and the check digit of a GSTIN; it does not check that the GSTIN is active.
+  Ask the CA: should the app tell users to check the supplier on the portal? Is a link to the portal's "search taxpayer"
+  page enough?
+  CA answer: ______________________________________________
+
+I4 [MED] Purchase bills
+  What the app does: the user types each line and its GST rate; stock goes up; returns to a supplier make a debit note
+  that lowers the credit.
+  Ask the CA: is a "debit note to a supplier" the right name and form for returned goods? Must it also carry the GST?
+  CA answer: ______________________________________________
+
+I5 [MED] Purchase bills from composition suppliers
+  What the app does: nothing special; such a bill has no GST so no credit is taken.
+  Ask the CA: confirm.
+  CA answer: ______________________________________________
+
+I6 [MED] Profit and loss
+  What the app does: cost of goods sold = quantity sold x TODAY'S purchase price from Item Details (not the price on the
+  day each item was bought); expenses by category; sales before GST.
+  Ask the CA: this is a management estimate, not accounts. Is a note on the report enough, or must it be changed?
+  CA answer: ______________________________________________
+
+I7 [LOW] Reports and exports
+  What the app does: every report downloads as CSV, Excel or PDF.
+  Ask the CA: anything to add that the CA would expect in a monthly pack (a stock report, a sales register, a purchase
+  register)?
+  CA answer: ______________________________________________
+
+
+============================================================
+J. RECORDS, PRIVACY, SECURITY, TERMS OF USE
+============================================================
+
+J1 [HIGH] How long records must be kept (Section 36)
+  What the app does: says records must be kept for 72 months (6 years) and shows a backup reminder.
+  Ask the CA: the law counts the period from the due date of the annual return for the year; is "72 months (6 years)" safe
+  wording? Longer for a dispute?
+  CA answer: ______________________________________________
+
+J2 [HIGH] Records on the user's own computer
+  What the app does: all business data is saved in CSV files in a folder the user chooses (on the user's computer or in the
+  user's own Google Drive). The developer holds no business data.
+  Ask the CA: records must be producible on demand and be kept in a form the officer can read. Is a folder of CSV files
+  plus the invoice PDFs enough? Anything else (a print of every invoice)?
+  CA answer: ______________________________________________
+
+J3 [MED] Audit trail
+  What the app does: a saved invoice keeps a history of what was done to it (cancelled, restored, e-way bill, reasons).
+  Ask the CA: for a company, accounting software must keep an audit trail of changes. Do the clients need that? The app does
+  not log edits to customers, items or purchases.
+  CA answer: ______________________________________________
+
+J4 [MED] Customer details and data protection (DPDP Act 2023)
+  What the app does: stores customer names, addresses, phone, email and GSTIN in the user's own files. A GSTIN holds a
+  PAN, which is personal data for a sole proprietor. There is no privacy notice, no consent flow and no rule for
+  deleting a customer while invoices must be kept for 72 months.
+  Ask the CA (or a lawyer): what must the app and the user do? When do the main duties begin?
+  CA answer: ______________________________________________
+
+J5 [MED] Backups and passwords
+  What the app does: a backup can be locked with a password (AES-GCM); if the password is lost the backup cannot be opened
+  by anyone. The password is typed once each time the app is opened.
+  Ask the CA: any concern about records locked by a lost password?
+  CA answer: ______________________________________________
+
+J6 [MED] Google Drive copy
+  What the app does: nothing built into the app. A user may keep the data folder inside Google Drive for desktop.
+  Ask the CA: any concern about business records in a personal Google account?
+  CA answer: ______________________________________________
+
+J7 [MED] The exports the app creates
+  What the app does: GSTR-1 and GSTR-3B files and reports contain business and tax details. The GSTR-3B file name has no
+  GSTIN and no amounts; the GSTR-1 file name has the GSTIN. Text in exported files is never a formula.
+  Ask the CA: any objection to the GSTIN in a file name?
+  CA answer: ______________________________________________
+
+J8 [HIGH] Terms of use and limits of liability (for the paid version)
+  What the app does: shows notes like "the app helps; it is not a filing system", "estimate, confirm with your CA".
+  Ask the CA (or a lawyer): what must the terms of use say so that the developer is not liable for a user's wrong return?
+  Is the note enough on its own?
+  CA answer: ______________________________________________
+
+J9 [MED] Test tools in the app
+  What the app does: a "Reset invoice number (testing)" button and a "Clear browser data (testing)" menu item exist while a
+  switch is on. They must be removed before real use.
+  Ask the CA: nothing to ask; this is a reminder to remove them.
+  CA answer: (developer to do)
+
+
+============================================================
+K. THINGS THE APP DOES NOT DO AT ALL
+============================================================
+
+K1 [HIGH] Please say which of these the clients need before launch, in order
+  - Reverse charge (invoice field, purchases, GSTR-1 and GSTR-3B)
+  - Receipt vouchers for advances and refund vouchers
+  - Export and SEZ invoices, LUT, zero-rated supplies (GSTR-3B 3.1(b))
+  - E-invoicing (IRN and QR), dynamic QR (turnover above Rs 5 crore)
+  - Delivery challan, proforma invoice, purchase order
+  - Extra charges on an invoice (freight, packing)
+  - Cess
+  - Gold, silver and diamond rates (3%, 0.25%, 1.5%)
+  - GSTR-3B credit side, GSTR-2B matching, interest and late fee
+  - GSTR-9, GSTR-9C, CMP-08, GSTR-4, GSTR-1A, amendments (9A, 9C), IFF
+  - TDS and TCS (GSTR-7, GSTR-8), input service distributor, job work (ITC-04)
+  - Stock transfer between two GSTINs of one person
+  - Several users with roles; sign-in; subscription (the paid version)
+  CA answer: ______________________________________________
+
+
+============================================================
+L. THINGS THE DEVELOPER COULD NOT VERIFY
+============================================================
+
+L1 Please confirm or correct each of these, because the developer found them only in commentary, or not at all:
+  a) The first tax period for the non-editable GSTR-3B table 3.2 (April, July or November 2025?).
+  b) The late fee amounts and caps for GSTR-1 and GSTR-3B (sources disagree).
+  c) The rule on interest: gross tax or net cash tax.
+  d) Rule 86B (limit and percentage).
+  e) Section 16(4), the exact date for the 2026-27 year.
+  f) The HSN digits required on invoices by turnover.
+  g) The e-invoice turnover limit and reporting time limit for 2026-27.
+  h) The B2C Large limit (Rs 1 lakh from 1 August 2024) and whether it is "more than" or "or more".
+  i) The e-way bill limit rules by state.
+  j) The unit codes for units such as crate, bunch and set.
+  k) Whether the portal's HSN master is the same as the downloadable directory.
+  CA answer: ______________________________________________
+
+END OF FILE

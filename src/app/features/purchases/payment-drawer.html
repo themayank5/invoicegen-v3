@@ -1,0 +1,79 @@
+<div class="customer-drawer-backdrop no-print credit-note-backdrop is-open" (click)="closed.emit()"></div>
+<aside class="customer-drawer profile-drawer payment-drawer credit-note-drawer is-open no-print" role="dialog" aria-modal="true" aria-labelledby="billPayTitle">
+  <form class="customer-drawer-form" novalidate (submit)="save($event)">
+    <header class="customer-drawer-header">
+      <div>
+        <h2 id="billPayTitle">{{ title() }}</h2>
+        <p>{{ intro() }}</p>
+      </div>
+      <button type="button" class="btn-close" aria-label="Close" (click)="closed.emit()"></button>
+    </header>
+    <div class="customer-drawer-body">
+      @if (target(); as t) {
+        @let p = t.state;
+        @let m = model();
+        <div class="pay-summary">
+          <div><span>{{ isSupply() ? 'Supply value' : 'Bill total' }}</span><b>{{ money(t.record.total) }}</b></div>
+          @if (bill() && returned(bill()!)) { <div><span>Goods returned</span><b class="text-danger">− {{ money(returned(bill()!)) }}</b></div> }
+          <div><span>{{ isSupply() ? 'Paid in advance' : 'Paid so far' }}</span><b class="text-success">{{ money(p.paid) }}</b></div>
+          <div><span>{{ isSupply() ? 'Still to pay' : p.excess > 0 ? 'Supplier owes you' : 'You owe' }}</span><b [class]="p.due > 0 ? 'text-danger' : 'text-success'">{{ p.due > 0 ? money(p.due) : p.excess > 0 ? money(p.excess) : 'Fully paid' }}</b></div>
+        </div>
+        @if (isSupply()) { <p class="cn-hint">An advance is counted on the supplier's final bill when you make it.</p> }
+
+        <div class="profile-drawer-grid">
+          @if (refunding() || p.due > 0) {
+            <label class="customer-drawer-field">{{ refunding() ? 'Amount received back (₹)' : 'Amount paid (₹)' }}
+              <input #amountBox class="form-control" data-field="amount" [class.is-invalid]="wrong() === 'amount'" inputmode="decimal" autocomplete="off" [value]="m.amount" (input)="onAmount($event)">
+            </label>
+            <label class="customer-drawer-field">Date
+              <input class="form-control" type="date" data-field="date" [class.is-invalid]="wrong() === 'date'" [min]="refunding() ? firstReturn() : t.date" [max]="today" [value]="m.date" (input)="set({ date: $any($event.target).value })">
+            </label>
+            <label class="customer-drawer-field">Mode
+              <select class="form-select" (change)="set({ mode: $any($event.target).value })">
+                @for (mode of modes; track mode[0]) { <option [value]="mode[0]" [selected]="mode[0] === m.mode">{{ mode[1] }}</option> }
+              </select>
+            </label>
+            <label class="customer-drawer-field">Reference no.
+              <input class="form-control" maxlength="60" autocomplete="off" placeholder="UPI ref. or cheque no. (optional)" [value]="m.reference" (input)="set({ reference: $any($event.target).value })">
+            </label>
+            <label class="customer-drawer-field profile-drawer-wide">Note
+              <input class="form-control" maxlength="200" autocomplete="off" placeholder="Optional" [value]="m.note" (input)="set({ note: $any($event.target).value })">
+            </label>
+          } @else {
+            <p class="pay-legacy">This {{ isSupply() ? 'supply' : 'bill' }} is <b>fully paid</b>. Delete a payment below if it was recorded by mistake.</p>
+          }
+        </div>
+        @if (error()) { <div class="customer-drawer-error" role="alert">{{ error() }}</div> }
+
+        @if (rows().length) {
+          <div class="pay-history">
+            <div class="pay-history-title">Payments made</div>
+            @for (x of rows(); track x.id) {
+              <div class="pay-row">
+                <div class="pay-row-main">
+                  <b [class.text-danger]="x.amount < 0">{{ x.amount < 0 ? '− ' + money(-x.amount) : money(x.amount) }}</b>
+                  <span>{{ date(x.date) }} · {{ modeLabel(x.mode) }}{{ x.reference ? ' · Ref. ' + x.reference : '' }}</span>
+                  @if (x.from) { <span class="pay-row-note">Advance on supply · challan {{ x.from }}</span> }
+                  @else if (x.note) { <span class="pay-row-note">{{ x.note }}</span> }
+                </div>
+                @if (x.removable) {
+                  @if (deleting() === x.id) {
+                    <div class="pay-row-confirm"><span>Delete?</span><button type="button" class="btn btn-sm btn-danger" (click)="remove(x.id)">Yes</button><button type="button" class="btn btn-sm btn-outline-secondary" (click)="deleting.set('')">No</button></div>
+                  } @else {
+                    <button type="button" class="pay-row-delete" [title]="x.isRefund ? 'Delete this refund' : 'Delete this payment'" [attr.aria-label]="x.isRefund ? 'Delete this refund' : 'Delete this payment'" (click)="deleting.set(x.id)">✕</button>
+                  }
+                }
+              </div>
+            }
+          </div>
+        }
+      }
+    </div>
+    <footer class="customer-drawer-footer">
+      <button type="button" class="btn btn-outline-secondary" (click)="closed.emit()">Cancel</button>
+      @if ((target()?.state?.due ?? 0) > 0 || refunding()) {
+        <button type="submit" class="btn btn-primary" [disabled]="busy()">{{ refunding() ? 'Save refund' : 'Save payment' }}</button>
+      }
+    </footer>
+  </form>
+</aside>
